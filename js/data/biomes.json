@@ -14,12 +14,12 @@
     },
     "wild": {
       "1-8": [
-        "Weedle",
-        "Wurmple",
+        "Cottonee",
+        "Buizel",
         "Seedot",
         "Deerling",
         "Pidgey",
-        "Venipede",
+        "Ralts",
         "Nincada"
       ],
       "9-16": [
@@ -133,8 +133,8 @@
     "wild": {
       "1-8": [
         "Sunkern",
-        "Sentret",
-        "Zigzagoon",
+        "Oddish",
+        "Bellsprout",
         "Combee",
         "Togepi",
         "Hoppip",
@@ -243,30 +243,37 @@
       "1-8": [
         "Feebas",
         "Magikarp",
-        "Wooper",
-        "Lotad",
-        "Bidoof",
-        "Surskit",
+        "Mantyke",
+        "Horsea",
+        "Remoraid",
+        "Krabby",
         "Wingull"
       ],
-      "9-16": ["Marill", "Dratini", "Ducklett", "Shellder", "Krabby", "Seel"],
-      "17-25": [
-        "Palpitoad",
-        "Sealeo",
-        "Azumarill",
-        "Pelipper",
-        "Seadra",
-        "Swanna"
+      "9-16": [
+        "Omanyte",
+        "Shellos",
+        "Kabuto",
+        "Shellder",
+        "Corphish",
+        "Goldeen"
       ],
-      "26-36": ["Huntail", "Mantine", "Relicanth", "Floatzel", "Golduck"],
-      "37-50": ["Cloyster", "Vaporeon", "Empoleon", "Walrein", "Gyarados"]
+      "17-25": [
+        "Gastrodon",
+        "Dewgong",
+        "Kingler",
+        "Pelipper",
+        "Seaking",
+        "Crawdaunt"
+      ],
+      "26-36": ["Omastar", "Mantine", "Kabutops", "Gastrodon", "Dewgong"],
+      "37-50": ["Cloyster", "Vaporeon", "Seaking", "Walrein", "Gyarados"]
     },
     "leaders": {
-      "1-8": ["Barboach", "Spheal", "Tympole", "Horsea"],
-      "9-16": ["Shellos", "Buizel", "Staryu", "Mantyke"],
-      "17-25": ["Dewgong", "Gastrodon", "Kingler"],
-      "26-36": ["Politoed", "Wailord", "Seismitoad"],
-      "37-50": ["Kingdra", "Milotic"]
+      "1-8": ["Pelipper", "Kingler", "Crawdaunt", "Omastar"],
+      "9-16": ["Omastar", "Gastrodon", "Kabutops"],
+      "17-25": ["Dewgong", "Lapras", "Kingler"],
+      "26-36": ["Blastoise", "Kingdra", "Lapras"],
+      "37-50": ["Suicune", "Lugia"]
     },
     "_probabilidadPorOferta": {
       "1-8": "5.600%",
