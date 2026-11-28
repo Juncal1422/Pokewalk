@@ -13,51 +13,30 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Cottonee",
-        "Buizel",
-        "Seedot",
-        "Deerling",
-        "Pidgey",
-        "Ralts",
-        "Nincada"
-      ],
-      "9-16": [
-        "Cascoon",
-        "Shedinja",
-        "Venonat",
-        "Sewaddle",
-        "Bulbasaur",
-        "Turtwig"
-      ],
-      "17-25": [
-        "Swadloon",
-        "Dustox",
-        "Beautifly",
-        "Grotle",
-        "Grovyle",
-        "Ivysaur"
-      ],
-      "26-36": ["Pidgeot", "Shiftry", "Ambipom", "Raichu", "Scolipede"],
-      "37-50": ["Roserade", "Leafeon", "Torterra", "Venusaur", "Serperior"]
+      "1-8": ["Taillow", "Cherubi", "Lillipup", "Budew", "Cottonee", "Petilil", "Slakoth"],
+      "9-16": ["Snover", "Lombre", "Nuzleaf", "Lileep", "Herdier", "Swadloon"],
+      "17-25": ["Munchlax", "Gloom", "Porygon", "Roselia", "Togetic", "Tangela"],
+      "26-36": ["Vigoroth", "Chansey", "Jumpluff", "Ludicolo", "Shiftry"],
+      "37-50": ["Ambipom", "Clefable", "Bellossom", "Victreebel", "Vileplume"]
     },
     "leaders": {
-      "1-8": ["Cherubi", "Slakoth", "Pineco", "Shroomish"],
-      "9-16": ["Nuzleaf", "Pidgeotto", "Aipom", "Whirlipede"],
-      "17-25": ["Parasect", "Cherrim", "Venomoth"],
-      "26-36": ["Pinsir", "Scizor", "Scyther"],
-      "37-50": ["Celebi", "Shaymin"]
+      "1-8": ["Cherrim", "Carnivine", "Girafarig", "Tropius"],
+      "9-16": ["Abomasnow", "Cradily", "Leavanny", "Stoutland"],
+      "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
+      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "37-50": ["Celebi", "Slaking"]
     },
     "paletteStepMs": 200,
     "sparkleStepMs": 100,
     "_probabilidadPorOferta": {
-      "1-8": "10.907%",
-      "9-16": "3.425%",
-      "17-25": "0.781%",
-      "26-36": "0.262%",
-      "37-50": "0.119%"
+      "1-8": "11.117%",
+      "9-16": "3.504%",
+      "17-25": "0.789%",
+      "26-36": "0.251%",
+      "37-50": "0.113%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["normal", "grass"]
   },
   {
     "id": "tiny-meadow",
@@ -73,49 +52,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Sunkern",
-        "Kricketot",
-        "Starly",
-        "Patrat",
-        "Shinx",
-        "Ledyba",
-        "Lillipup"
-      ],
-      "9-16": [
-        "Jigglypuff",
-        "Minccino",
-        "Snubbull",
-        "Doduo",
-        "Eevee",
-        "Staravia"
-      ],
-      "17-25": [
-        "Kricketune",
-        "Ledian",
-        "Munchlax",
-        "Ponyta",
-        "Furret",
-        "Watchog"
-      ],
-      "26-36": ["Kangaskhan", "Miltank", "Tauros", "Rapidash", "Stoutland"],
-      "37-50": ["Luxray", "Jolteon", "Blaziken", "Blissey", "Snorlax"]
+      "1-8": ["Skitty", "Hoothoot", "Spearow", "Taillow", "Paras", "Meowth", "Snubbull"],
+      "9-16": ["Skiploom", "Staravia", "Buneary", "Rufflet", "Loudred", "Lickitung"],
+      "17-25": ["Munchlax", "Weepinbell", "Grovyle", "Ivysaur", "Togetic", "Tangela"],
+      "26-36": ["Wigglytuff", "Kecleon", "Persian", "Vigoroth", "Lopunny"],
+      "37-50": ["Lopunny", "Staraptor", "Exploud", "Victreebel", "Vileplume"]
     },
     "leaders": {
-      "1-8": ["Nidoran_F", "Mareep", "Meowth", "Electrike"],
-      "9-16": ["Buneary", "Spinda", "Luxio", "Nidorino"],
-      "17-25": ["Girafarig", "Cinccino", "Dodrio"],
-      "26-36": ["Nidoking", "Nidoqueen", "Ampharos"],
-      "37-50": ["Virizion", "Landorus"]
+      "1-8": ["Granbull", "Noctowl", "Swellow", "Zangoose"],
+      "9-16": ["Exploud", "Braviary", "Lickilicky", "Leafeon"],
+      "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
+      "26-36": ["Celebi", "Regigigas", "Slaking"],
+      "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "10.907%",
-      "9-16": "3.425%",
-      "17-25": "0.781%",
-      "26-36": "0.262%",
-      "37-50": "0.119%"
+      "1-8": "11.117%",
+      "9-16": "3.504%",
+      "17-25": "0.789%",
+      "26-36": "0.251%",
+      "37-50": "0.113%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["normal", "grass"]
   },
   {
     "id": "flowers",
@@ -131,49 +89,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Sunkern",
-        "Oddish",
-        "Bellsprout",
-        "Combee",
-        "Togepi",
-        "Hoppip",
-        "Cherubi"
-      ],
-      "9-16": [
-        "Cascoon",
-        "Snubbull",
-        "Snivy",
-        "Doduo",
-        "Bulbasaur",
-        "Chikorita"
-      ],
-      "17-25": [
-        "Gloom",
-        "Roselia",
-        "Bayleef",
-        "Ivysaur",
-        "Sunflora",
-        "Illumise"
-      ],
-      "26-36": ["Lilligant", "Lopunny", "Whimsicott", "Bellossom", "Vileplume"],
-      "37-50": ["Roserade", "Meganium", "Venusaur", "Snorlax", "Togekiss"]
+      "1-8": ["Sunkern", "Hoppip", "Cottonee", "Shroomish", "Bellsprout", "Ferroseed", "Snivy"],
+      "9-16": ["Snover", "Cacnea", "Deerling", "Skiploom", "Lileep", "Swadloon"],
+      "17-25": ["Bayleef", "Grotle", "Grovyle", "Parasect", "Servine", "Wormadam"],
+      "26-36": ["Breloom", "Jumpluff", "Tropius", "Cacturne", "Sawsbuck"],
+      "37-50": ["Ferrothorn", "Bellossom", "Victreebel", "Abomasnow", "Leavanny"]
     },
     "leaders": {
-      "1-8": ["Budew", "Cottonee", "Petilil", "Electrike"],
-      "9-16": ["Oddish", "Teddiursa", "Skiploom", "Buneary"],
-      "17-25": ["Volbeat", "Cherrim", "Jumpluff"],
-      "26-36": ["Heracross", "Stoutland", "Nidoqueen"],
-      "37-50": ["Landorus", "Shaymin"]
+      "1-8": ["Sunflora", "Breloom", "Maractus", "Whimsicott"],
+      "9-16": ["Ferrothorn", "Abomasnow", "Cradily", "Leavanny"],
+      "17-25": ["Meganium", "Serperior", "Sceptile"],
+      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.600%",
-      "9-16": "6.671%",
-      "17-25": "1.522%",
-      "26-36": "0.510%",
-      "37-50": "0.232%"
+      "1-8": "5.708%",
+      "9-16": "6.825%",
+      "17-25": "1.537%",
+      "26-36": "0.488%",
+      "37-50": "0.221%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["grass", "fairy"]
   },
   {
     "id": "autumn-forest",
@@ -189,42 +126,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Caterpie",
-        "Wurmple",
-        "Pichu",
-        "Seedot",
-        "Burmy",
-        "Spinarak",
-        "Hoothoot"
-      ],
-      "9-16": [
-        "Metapod",
-        "Shedinja",
-        "Treecko",
-        "Karrablast",
-        "Chikorita",
-        "Oddish"
-      ],
-      "17-25": ["Dustox", "Gloom", "Mothim", "Wormadam", "Ninjask", "Breloom"],
-      "26-36": ["Pidgeot", "Shiftry", "Raichu", "Escavalier", "Pinsir"],
-      "37-50": ["Roserade", "Leafeon", "Meganium", "Venusaur", "Serperior"]
+      "1-8": ["Venipede", "Ledyba", "Nincada", "Surskit", "Pineco", "Venonat", "Glameow"],
+      "9-16": ["Clefairy", "Staravia", "Pidgeotto", "Anorith", "Larvesta", "Whirlipede"],
+      "17-25": ["Ledian", "Yanma", "Beautifly", "Beedrill", "Butterfree", "Delcatty"],
+      "26-36": ["Linoone", "Audino", "Chansey", "Granbull", "Venomoth"],
+      "37-50": ["Pidgeot", "Clefable", "Scolipede", "Tauros", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Cherubi", "Slakoth", "Paras", "Pineco"],
-      "9-16": ["Teddiursa", "Deerling", "Nuzleaf", "Whirlipede"],
-      "17-25": ["Forretress", "Stantler", "Sawsbuck"],
-      "26-36": ["Scizor", "Scyther", "Ursaring"],
-      "37-50": ["Sceptile", "Celebi"]
+      "1-8": ["Venomoth", "Purugly", "Masquerain", "Ninjask"],
+      "9-16": ["Scolipede", "Staraptor", "Armaldo", "Volcarona"],
+      "17-25": ["Lickilicky", "Yanmega", "Volcarona"],
+      "26-36": ["Volcarona", "Genesect", "Arceus"],
+      "37-50": ["Genesect", "Regigigas"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.600%",
-      "9-16": "6.671%",
-      "17-25": "1.522%",
-      "26-36": "0.510%",
-      "37-50": "0.232%"
+      "1-8": "5.708%",
+      "9-16": "6.825%",
+      "17-25": "1.537%",
+      "26-36": "0.488%",
+      "37-50": "0.221%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["normal", "bug"]
   },
   {
     "id": "purity-beach",
@@ -240,49 +163,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Feebas",
-        "Magikarp",
-        "Mantyke",
-        "Horsea",
-        "Remoraid",
-        "Krabby",
-        "Wingull"
-      ],
-      "9-16": [
-        "Omanyte",
-        "Shellos",
-        "Kabuto",
-        "Shellder",
-        "Corphish",
-        "Goldeen"
-      ],
-      "17-25": [
-        "Gastrodon",
-        "Dewgong",
-        "Kingler",
-        "Pelipper",
-        "Seaking",
-        "Crawdaunt"
-      ],
-      "26-36": ["Omastar", "Mantine", "Kabutops", "Gastrodon", "Dewgong"],
-      "37-50": ["Cloyster", "Vaporeon", "Seaking", "Walrein", "Gyarados"]
+      "1-8": ["Wingull", "Barboach", "Spheal", "Tympole", "Carvanha", "Goldeen", "Finneon"],
+      "9-16": ["Clamperl", "Mantyke", "Drifloon", "Kabuto", "Omanyte", "Poliwhirl"],
+      "17-25": ["Wailmer", "Archen", "Marshtomp", "Murkrow", "Prinplup", "Sealeo"],
+      "26-36": ["Azumarill", "Pelipper", "Seadra", "Seaking", "Golbat"],
+      "37-50": ["Gorebyss", "Huntail", "Mantine", "Politoed", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Pelipper", "Kingler", "Crawdaunt", "Omastar"],
-      "9-16": ["Omastar", "Gastrodon", "Kabutops"],
-      "17-25": ["Dewgong", "Lapras", "Kingler"],
-      "26-36": ["Blastoise", "Kingdra", "Lapras"],
-      "37-50": ["Suicune", "Lugia"]
+      "1-8": ["Seaking", "Basculin", "Lumineon", "Sharpedo"],
+      "9-16": ["Kabutops", "Omastar", "Drifblim", "Politoed"],
+      "17-25": ["Walrein", "Milotic", "Archeops"],
+      "26-36": ["Thundurus", "Tornadus", "Landorus"],
+      "37-50": ["Dragonite", "Salamence"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.600%",
-      "9-16": "6.671%",
-      "17-25": "1.522%",
-      "26-36": "0.510%",
-      "37-50": "0.232%"
+      "1-8": "5.708%",
+      "9-16": "6.825%",
+      "17-25": "1.537%",
+      "26-36": "0.488%",
+      "37-50": "0.221%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "flying"]
   },
   {
     "id": "lush-prairie",
@@ -298,49 +200,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Sunkern",
-        "Kricketot",
-        "Igglybuff",
-        "Sentret",
-        "Zigzagoon",
-        "Starly",
-        "Rattata"
-      ],
-      "9-16": [
-        "Jigglypuff",
-        "Minccino",
-        "Snubbull",
-        "Torchic",
-        "Eevee",
-        "Skiploom"
-      ],
-      "17-25": [
-        "Herdier",
-        "Lickitung",
-        "Delcatty",
-        "Combusken",
-        "Ponyta",
-        "Linoone"
-      ],
-      "26-36": ["Lopunny", "Staraptor", "Kangaskhan", "Miltank", "Tauros"],
-      "37-50": ["Lickilicky", "Luxray", "Jolteon", "Blaziken", "Snorlax"]
+      "1-8": ["Togepi", "Bidoof", "Pidgey", "Rattata", "Patrat", "Minccino", "Doduo"],
+      "9-16": ["Jigglypuff", "Ditto", "Aipom", "Spinda", "Herdier", "Farfetch_d"],
+      "17-25": ["Munchlax", "Togetic", "Bibarel", "Raticate", "Watchog", "Tangela"],
+      "26-36": ["Wigglytuff", "Girafarig", "Zangoose", "Maractus", "Pidgeot"],
+      "37-50": ["Ambipom", "Bellossom", "Victreebel", "Vileplume", "Stoutland"]
     },
     "leaders": {
-      "1-8": ["Skitty", "Nidoran_M", "Lillipup", "Mareep"],
-      "9-16": ["Buneary", "Flaaffy", "Nidorina", "Nidorino"],
-      "17-25": ["Granbull", "Zangoose", "Manectric"],
-      "26-36": ["Stoutland", "Nidoking", "Nidoqueen"],
-      "37-50": ["Virizion", "Landorus"]
+      "1-8": ["Audino", "Stantler", "Cinccino", "Dodrio"],
+      "9-16": ["Kangaskhan", "Miltank", "Stoutland", "Ursaring"],
+      "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
+      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "37-50": ["Celebi", "Regigigas"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.600%",
-      "9-16": "6.671%",
-      "17-25": "1.522%",
-      "26-36": "0.510%",
-      "37-50": "0.232%"
+      "1-8": "5.708%",
+      "9-16": "6.825%",
+      "17-25": "1.537%",
+      "26-36": "0.488%",
+      "37-50": "0.221%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["normal", "grass"]
   },
   {
     "id": "foggy-forest",
@@ -356,42 +237,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Weedle",
-        "Wurmple",
-        "Seedot",
-        "Burmy",
-        "Spinarak",
-        "Pidgey",
-        "Hoothoot"
-      ],
-      "9-16": ["Kakuna", "Silcoon", "Venonat", "Snivy", "Turtwig", "Oddish"],
-      "17-25": [
-        "Ariados",
-        "Parasect",
-        "Misdreavus",
-        "Venomoth",
-        "Noctowl",
-        "Ninjask"
-      ],
-      "26-36": ["Lopunny", "Scolipede", "Vileplume", "Escavalier", "Mismagius"],
-      "37-50": ["Leafeon", "Meganium", "Torterra", "Umbreon", "Sceptile"]
+      "1-8": ["Spinarak", "Pineco", "Sewaddle", "Treecko", "Karrablast", "Bulbasaur", "Chikorita"],
+      "9-16": ["Cascoon", "Kakuna", "Metapod", "Silcoon", "Anorith", "Kricketune"],
+      "17-25": ["Dustox", "Beautifly", "Butterfree", "Ariados", "Grovyle", "Mothim"],
+      "26-36": ["Carnivine", "Masquerain", "Ninjask", "Breloom", "Forretress"],
+      "37-50": ["Scolipede", "Vileplume", "Armaldo", "Escavalier", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Nincada", "Paras", "Pineco", "Shroomish"],
-      "9-16": ["Pikachu", "Deerling", "Nuzleaf", "Pidgeotto"],
-      "17-25": ["Breloom", "Forretress", "Stantler"],
-      "26-36": ["Heracross", "Scizor", "Scyther"],
-      "37-50": ["Slaking", "Celebi"]
+      "1-8": ["Illumise", "Volbeat", "Forretress", "Durant"],
+      "9-16": ["Armaldo", "Escavalier", "Heracross", "Pinsir"],
+      "17-25": ["Exeggutor", "Sceptile", "Volcarona"],
+      "26-36": ["Celebi", "Genesect", "Shaymin"],
+      "37-50": ["Celebi", "Genesect"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
+      "1-8": "2.930%",
+      "9-16": "3.504%",
+      "17-25": "2.993%",
+      "26-36": "0.951%",
+      "37-50": "0.430%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["bug", "grass"]
   },
   {
     "id": "treeshroud",
@@ -407,109 +274,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Caterpie",
-        "Weedle",
-        "Pichu",
-        "Seedot",
-        "Spinarak",
-        "Venipede",
-        "Cherubi"
-      ],
-      "9-16": [
-        "Kakuna",
-        "Metapod",
-        "Silcoon",
-        "Shedinja",
-        "Sewaddle",
-        "Treecko"
-      ],
-      "17-25": [
-        "Swadloon",
-        "Beedrill",
-        "Butterfree",
-        "Ariados",
-        "Grovyle",
-        "Servine"
-      ],
-      "26-36": ["Lopunny", "Shiftry", "Ambipom", "Bellossom", "Vileplume"],
-      "37-50": ["Leafeon", "Torterra", "Serperior", "Sceptile", "Slaking"]
+      "1-8": ["Burmy", "Petilil", "Ferroseed", "Karrablast", "Turtwig", "Oddish", "Exeggcute"],
+      "9-16": ["Shedinja", "Skorupi", "Snover", "Deerling", "Lombre", "Swadloon"],
+      "17-25": ["Weepinbell", "Yanma", "Beedrill", "Gloom", "Grotle", "Grovyle"],
+      "26-36": ["Mothim", "Wormadam", "Tropius", "Sawsbuck", "Ludicolo"],
+      "37-50": ["Bellossom", "Victreebel", "Vileplume", "Abomasnow", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Slakoth", "Paras", "Pineco", "Shroomish"],
-      "9-16": ["Karrablast", "Pikachu", "Aipom", "Whirlipede"],
-      "17-25": ["Vigoroth", "Cherrim", "Sawsbuck"],
-      "26-36": ["Leavanny", "Scyther", "Ursaring"],
-      "37-50": ["Celebi", "Landorus"]
+      "1-8": ["Lilligant", "Ferrothorn", "Escavalier", "Pinsir"],
+      "9-16": ["Escavalier", "Leavanny", "Shuckle", "Exeggutor"],
+      "17-25": ["Torterra", "Sceptile", "Volcarona"],
+      "26-36": ["Virizion", "Celebi", "Genesect"],
+      "37-50": ["Genesect", "Shaymin"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
+      "1-8": "2.930%",
+      "9-16": "3.504%",
+      "17-25": "2.993%",
+      "26-36": "0.951%",
+      "37-50": "0.430%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
-  },
-  {
-    "id": "guild's-maze",
-    "name": "Laberinto del Gremio",
-    "tileset": "tiled/tilesets/Guild's Maze.png",
-    "terrain": "water",
-    "mediumFrequency": 0.23,
-    "level": 3,
-    "canCross": ["swim", "fly"],
-    "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
-      "cruces": 0
-    },
-    "wild": {
-      "1-8": [
-        "Ralts",
-        "Igglybuff",
-        "Cleffa",
-        "Happiny",
-        "Togepi",
-        "Smeargle",
-        "Skitty"
-      ],
-      "9-16": [
-        "Jigglypuff",
-        "Klink",
-        "Yamask",
-        "Timburr",
-        "Glameow",
-        "Mime_Jr_"
-      ],
-      "17-25": [
-        "Delcatty",
-        "Gurdurr",
-        "Wigglytuff",
-        "Rotom",
-        "Audino",
-        "Chansey"
-      ],
-      "26-36": ["Clefable", "Electrode", "Tauros", "Alakazam", "Muk"],
-      "37-50": ["Gardevoir", "Klinklang", "Espeon", "Lucario", "Porygon_Z"]
-    },
-    "leaders": {
-      "1-8": ["Wynaut", "Ditto", "Meowth", "Solosis"],
-      "9-16": ["Clefairy", "Grimer", "Trubbish", "Voltorb"],
-      "17-25": ["Purugly", "Swalot", "Garbodor"],
-      "26-36": ["Rapidash", "Stoutland", "Conkeldurr"],
-      "37-50": ["Blissey", "Victini"]
-    },
-    "paletteStepMs": 200,
-    "sparkleStepMs": 100,
-    "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
-    },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["bug", "grass"]
   },
   {
     "id": "lake",
@@ -525,49 +311,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Azurill",
-        "Feebas",
-        "Magikarp",
-        "Wooper",
-        "Lotad",
-        "Bidoof",
-        "Surskit"
-      ],
-      "9-16": [
-        "Marill",
-        "Poliwag",
-        "Corphish",
-        "Oshawott",
-        "Mudkip",
-        "Squirtle"
-      ],
-      "17-25": [
-        "Farfetch_d",
-        "Yanma",
-        "Wartortle",
-        "Bibarel",
-        "Dewott",
-        "Quagsire"
-      ],
-      "26-36": ["Ludicolo", "Slowbro", "Slowking", "Toxicroak", "Golduck"],
-      "37-50": ["Yanmega", "Samurott", "Blastoise", "Feraligatr", "Gyarados"]
+      "1-8": ["Wingull", "Barboach", "Horsea", "Poliwag", "Remoraid", "Shellder", "Corphish"],
+      "9-16": ["Finneon", "Cacnea", "Lombre", "Nuzleaf", "Palpitoad", "Poliwhirl"],
+      "17-25": ["Marill", "Gloom", "Croconaw", "Marshtomp", "Wartortle", "Dewott"],
+      "26-36": ["Seadra", "Lumineon", "Cacturne", "Ludicolo", "Shiftry"],
+      "37-50": ["Octillery", "Bellossom", "Vileplume", "Politoed", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Wingull", "Barboach", "Tympole", "Horsea"],
-      "9-16": ["Totodile", "Goldeen", "Psyduck", "Buizel"],
-      "17-25": ["Seaking", "Carnivine", "Whiscash"],
-      "26-36": ["Politoed", "Seismitoad", "Poliwrath"],
-      "37-50": ["Mesprit", "Suicune"]
+      "1-8": ["Pelipper", "Qwilfish", "Crawdaunt", "Whiscash"],
+      "9-16": ["Seismitoad", "Poliwrath", "Vaporeon", "Lapras"],
+      "17-25": ["Samurott", "Feraligatr", "Milotic"],
+      "26-36": ["Suicune", "Manaphy", "Kyogre"],
+      "37-50": ["Manaphy", "Shaymin"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
+      "1-8": "2.930%",
+      "9-16": "3.504%",
+      "17-25": "2.993%",
+      "26-36": "0.951%",
+      "37-50": "0.430%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "grass"]
   },
   {
     "id": "amp-plains",
@@ -583,44 +348,30 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Kricketot",
-        "Pichu",
-        "Sentret",
-        "Combee",
-        "Hoppip",
-        "Skitty",
-        "Shinx"
-      ],
-      "9-16": ["Doduo", "Joltik", "Pikachu", "Eevee", "Magnemite", "Voltorb"],
-      "17-25": [
-        "Minun",
-        "Pachirisu",
-        "Plusle",
-        "Emolga",
-        "Granbull",
-        "Swellow"
-      ],
-      "26-36": ["Raichu", "Electabuzz", "Electrode", "Kangaskhan", "Miltank"],
-      "37-50": ["Luxray", "Jolteon", "Magnezone", "Electivire", "Snorlax"]
+      "1-8": ["Shinx", "Tynamo", "Mareep", "Electrike", "Joltik", "Chinchou", "Deerling"],
+      "9-16": ["Pichu", "Magnemite", "Voltorb", "Elekid", "Luxio", "Flaaffy"],
+      "17-25": ["Pikachu", "Munchlax", "Eelektrik", "Pachirisu", "Plusle", "Togetic"],
+      "26-36": ["Purugly", "Girafarig", "Lanturn", "Magneton", "Galvantula"],
+      "37-50": ["Cinccino", "Galvantula", "Manectric", "Pidgeot", "Lopunny"]
     },
     "leaders": {
-      "1-8": ["Mareep", "Ekans", "Meowth", "Electrike"],
-      "9-16": ["Elekid", "Luxio", "Flaaffy", "Nidorina"],
-      "17-25": ["Magneton", "Galvantula", "Manectric"],
-      "26-36": ["Nidoking", "Nidoqueen", "Ampharos"],
+      "1-8": ["Lanturn", "Galvantula", "Manectric", "Sawsbuck"],
+      "9-16": ["Electrode", "Ampharos", "Luxray", "Jolteon"],
+      "17-25": ["Eelektross", "Snorlax", "Togekiss"],
+      "26-36": ["Raikou", "Thundurus", "Zekrom"],
       "37-50": ["Raikou", "Thundurus"]
     },
     "paletteStepMs": 200,
     "sparkleStepMs": 100,
     "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
+      "1-8": "2.930%",
+      "9-16": "3.504%",
+      "17-25": "2.993%",
+      "26-36": "0.951%",
+      "37-50": "0.430%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["electric", "normal"]
   },
   {
     "id": "lead-beach",
@@ -636,49 +387,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Azurill",
-        "Feebas",
-        "Magikarp",
-        "Wooper",
-        "Bidoof",
-        "Surskit",
-        "Wingull"
-      ],
-      "9-16": [
-        "Remoraid",
-        "Ducklett",
-        "Shellder",
-        "Corphish",
-        "Piplup",
-        "Krabby"
-      ],
-      "17-25": [
-        "Prinplup",
-        "Sealeo",
-        "Pelipper",
-        "Seadra",
-        "Masquerain",
-        "Swanna"
-      ],
-      "26-36": ["Octillery", "Gorebyss", "Mantine", "Floatzel", "Kabutops"],
-      "37-50": ["Cloyster", "Vaporeon", "Empoleon", "Walrein", "Gyarados"]
+      "1-8": ["Beldum", "Oshawott", "Mudkip", "Piplup", "Krabby", "Seel", "Shellos"],
+      "9-16": ["Magnemite", "Aron", "Chinchou", "Luvdisc", "Omanyte", "Poliwhirl"],
+      "17-25": ["Wailmer", "Marshtomp", "Prinplup", "Dewott", "Metang", "Lairon"],
+      "26-36": ["Basculin", "Lanturn", "Magneton", "Dewgong", "Kingler"],
+      "37-50": ["Slowbro", "Slowking", "Omastar", "Politoed", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Barboach", "Spheal", "Tympole", "Horsea"],
-      "9-16": ["Seel", "Shellos", "Buizel", "Mantyke"],
-      "17-25": ["Dewgong", "Gastrodon", "Kingler"],
-      "26-36": ["Omastar", "Golduck", "Seismitoad"],
-      "37-50": ["Kingdra", "Milotic"]
+      "1-8": ["Alomomola", "Dewgong", "Gastrodon", "Kingler"],
+      "9-16": ["Omastar", "Golduck", "Politoed", "Milotic"],
+      "17-25": ["Empoleon", "Lapras", "Metagross"],
+      "26-36": ["Suicune", "Manaphy", "Palkia"],
+      "37-50": ["Metagross", "Kyogre"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
+      "1-8": "2.930%",
+      "9-16": "3.504%",
+      "17-25": "2.993%",
+      "26-36": "0.951%",
+      "37-50": "0.430%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "steel"]
   },
   {
     "id": "cloud-meadow",
@@ -694,42 +424,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Zigzagoon",
-        "Combee",
-        "Starly",
-        "Togepi",
-        "Hoppip",
-        "Pidgey",
-        "Hoothoot"
-      ],
-      "9-16": ["Bagon", "Dratini", "Minccino", "Swablu", "Natu", "Skiploom"],
-      "17-25": [
-        "Ledian",
-        "Chatot",
-        "Castform",
-        "Dragonair",
-        "Emolga",
-        "Swellow"
-      ],
-      "26-36": ["Pidgeot", "Whimsicott", "Staraptor", "Altaria", "Miltank"],
-      "37-50": ["Aerodactyl", "Yanmega", "Togekiss", "Dragonite", "Salamence"]
+      "1-8": ["Whismur", "Combee", "Starly", "Zubat", "Ducklett", "Swablu", "Natu"],
+      "9-16": ["Azurill", "Smeargle", "Staravia", "Mantyke", "Loudred", "Vullaby"],
+      "17-25": ["Archen", "Togetic", "Chatot", "Dunsparce", "Furret", "Gligar"],
+      "26-36": ["Masquerain", "Girafarig", "Golbat", "Ninjask", "Porygon2"],
+      "37-50": ["Mantine", "Staraptor", "Exploud", "Miltank", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Shinx", "Ledyba", "Taillow", "Cottonee"],
-      "9-16": ["Staravia", "Drifloon", "Pidgeotto", "Rufflet"],
-      "17-25": ["Jumpluff", "Xatu", "Vespiquen"],
-      "26-36": ["Drifblim", "Ampharos", "Braviary"],
-      "37-50": ["Thundurus", "Ho_Oh"]
+      "1-8": ["Skarmory", "Xatu", "Swanna", "Vespiquen"],
+      "9-16": ["Mantine", "Altaria", "Mandibuzz", "Gyarados"],
+      "17-25": ["Gyarados", "Togekiss", "Archeops"],
+      "26-36": ["Ho_Oh", "Lugia", "Rayquaza"],
+      "37-50": ["Dragonite", "Salamence"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.875%",
-      "9-16": "3.425%",
-      "17-25": "2.964%",
-      "26-36": "0.993%",
-      "37-50": "0.451%"
+      "1-8": "2.930%",
+      "9-16": "3.504%",
+      "17-25": "2.993%",
+      "26-36": "0.951%",
+      "37-50": "0.430%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["flying", "normal"]
   },
   {
     "id": "dusk-forest",
@@ -745,49 +461,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Caterpie",
-        "Wurmple",
-        "Poochyena",
-        "Burmy",
-        "Pidgey",
-        "Venipede",
-        "Hoothoot"
-      ],
-      "9-16": [
-        "Silcoon",
-        "Venonat",
-        "Snivy",
-        "Karrablast",
-        "Chikorita",
-        "Turtwig"
-      ],
-      "17-25": [
-        "Beautifly",
-        "Butterfree",
-        "Bayleef",
-        "Murkrow",
-        "Pachirisu",
-        "Servine"
-      ],
-      "26-36": ["Skuntank", "Scolipede", "Bellossom", "Vileplume", "Heracross"],
-      "37-50": ["Meganium", "Torterra", "Umbreon", "Venusaur", "Serperior"]
+      "1-8": ["Caterpie", "Wurmple", "Poochyena", "Deino", "Houndour", "Skorupi", "Zorua"],
+      "9-16": ["Joltik", "Stunky", "Nuzleaf", "Pawniard", "Scraggy", "Krokorok"],
+      "17-25": ["Ledian", "Beautifly", "Butterfree", "Ariados", "Mightyena", "Zweilous"],
+      "26-36": ["Illumise", "Sneasel", "Volbeat", "Liepard", "Venomoth"],
+      "37-50": ["Galvantula", "Skuntank", "Shiftry", "Scrafty", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Nincada", "Cherubi", "Paras", "Pineco"],
-      "9-16": ["Stunky", "Zorua", "Buneary", "Aipom"],
-      "17-25": ["Mightyena", "Venomoth", "Noctowl"],
-      "26-36": ["Leavanny", "Honchkrow", "Zoroark"],
-      "37-50": ["Slaking", "Celebi"]
+      "1-8": ["Drapion", "Heracross", "Houndoom", "Zoroark"],
+      "9-16": ["Bisharp", "Drapion", "Houndoom", "Zoroark"],
+      "17-25": ["Umbreon", "Volcarona", "Hydreigon"],
+      "26-36": ["Darkrai", "Genesect", "Hydreigon"],
+      "37-50": ["Darkrai", "Hydreigon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["dark", "bug"]
   },
   {
     "id": "ruby-road",
@@ -803,49 +498,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Slugma",
-        "Spearow",
-        "Diglett",
-        "Litwick",
-        "Meditite",
-        "Roggenrola"
-      ],
-      "9-16": [
-        "Numel",
-        "Tepig",
-        "Charmander",
-        "Cyndaquil",
-        "Darumaka",
-        "Houndour"
-      ],
-      "17-25": [
-        "Lampent",
-        "Quilava",
-        "Pignite",
-        "Dugtrio",
-        "Magcargo",
-        "Hitmonchan"
-      ],
-      "26-36": ["Darmanitan", "Heatmor", "Weezing", "Golem", "Magmar"],
-      "37-50": ["Flareon", "Emboar", "Charizard", "Typhlosion", "Magmortar"]
+      "1-8": ["Slugma", "Vulpix", "Tepig", "Charmander", "Chimchar", "Cyndaquil", "Darumaka"],
+      "9-16": ["Torchic", "Houndour", "Growlithe", "Shieldon", "Larvesta", "Magby"],
+      "17-25": ["Archen", "Charmeleon", "Combusken", "Quilava", "Ponyta", "Pignite"],
+      "26-36": ["Pignite", "Magcargo", "Lunatone", "Solrock", "Darmanitan"],
+      "37-50": ["Bastiodon", "Golem", "Magmar", "Houndoom", "Rapidash"]
     },
     "leaders": {
-      "1-8": ["Chingling", "Riolu", "Bonsly", "Vulpix"],
-      "9-16": ["Spoink", "Koffing", "Larvesta", "Magby"],
-      "17-25": ["Camerupt", "Grumpig", "Torkoal"],
-      "26-36": ["Houndoom", "Machamp", "Ninetales"],
-      "37-50": ["Entei", "Groudon"]
+      "1-8": ["Magcargo", "Torkoal", "Darmanitan", "Heatmor"],
+      "9-16": ["Bastiodon", "Ninetales", "Flareon", "Arcanine"],
+      "17-25": ["Typhlosion", "Volcarona", "Arcanine"],
+      "26-36": ["Entei", "Victini", "Reshiram"],
+      "37-50": ["Heatran", "Victini"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fire", "rock"]
   },
   {
     "id": "boulder-quarry",
@@ -861,35 +535,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Makuhita",
-        "Whismur",
-        "Zubat",
-        "Rattata",
-        "Diglett",
-        "Meditite"
-      ],
-      "9-16": ["Deino", "Geodude", "Gible", "Larvitar", "Ferroseed", "Cubone"],
-      "17-25": ["Nosepass", "Onix", "Fraxure", "Gabite", "Pupitar", "Zweilous"],
-      "26-36": ["Durant", "Ferrothorn", "Exploud", "Bastiodon", "Golem"],
-      "37-50": ["Probopass", "Aggron", "Crobat", "Garchomp", "Hydreigon"]
+      "1-8": ["Roggenrola", "Bonsly", "Baltoy", "Cubone", "Drilbur", "Aron", "Phanpy"],
+      "9-16": ["Hippopotas", "Vibrava", "Rhyhorn", "Cranidos", "Shieldon", "Nosepass"],
+      "17-25": ["Boldore", "Archen", "Marshtomp", "Pupitar", "Sudowoodo", "Marowak"],
+      "26-36": ["Lairon", "Piloswine", "Camerupt", "Whiscash", "Gastrodon"],
+      "37-50": ["Rhydon", "Bastiodon", "Golem", "Rampardos", "Donphan"]
     },
     "leaders": {
-      "1-8": ["Roggenrola", "Riolu", "Bonsly", "Sandile"],
-      "9-16": ["Drilbur", "Cranidos", "Mienfoo", "Loudred"],
-      "17-25": ["Marowak", "Chimecho", "Absol"],
-      "26-36": ["Rampardos", "Shuckle", "Excadrill"],
-      "37-50": ["Tyranitar", "Terrakion"]
+      "1-8": ["Lunatone", "Solrock", "Relicanth", "Claydol"],
+      "9-16": ["Bastiodon", "Rampardos", "Donphan", "Probopass"],
+      "17-25": ["Swampert", "Archeops", "Tyranitar"],
+      "26-36": ["Terrakion", "Landorus", "Tyranitar"],
+      "37-50": ["Landorus", "Groudon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ground"]
   },
   {
     "id": "cobalt-cave",
@@ -905,35 +572,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Cleffa",
-        "Makuhita",
-        "Whismur",
-        "Zubat",
-        "Spearow",
-        "Diglett",
-        "Tynamo"
-      ],
-      "9-16": ["Beldum", "Bronzor", "Klink", "Ferroseed", "Axew", "Magnemite"],
-      "17-25": ["Mawile", "Fraxure", "Gabite", "Dunsparce", "Metang", "Lairon"],
-      "26-36": ["Durant", "Ferrothorn", "Bisharp", "Electrode", "Bastiodon"],
-      "37-50": ["Klinklang", "Aggron", "Magnezone", "Metagross", "Tyranitar"]
+      "1-8": ["Roggenrola", "Bonsly", "Beldum", "Bronzor", "Geodude", "Klink", "Larvitar"],
+      "9-16": ["Magnemite", "Aron", "Pawniard", "Cranidos", "Shieldon", "Mawile"],
+      "17-25": ["Boldore", "Graveler", "Archen", "Pupitar", "Metang", "Lairon"],
+      "26-36": ["Klang", "Lunatone", "Forretress", "Magneton", "Skarmory"],
+      "37-50": ["Durant", "Bisharp", "Bastiodon", "Golem", "Bronzong"]
     },
     "leaders": {
-      "1-8": ["Meditite", "Roggenrola", "Chingling", "Bonsly"],
-      "9-16": ["Aron", "Pawniard", "Cranidos", "Shieldon"],
-      "17-25": ["Klang", "Golbat", "Magneton"],
-      "26-36": ["Rampardos", "Bronzong", "Steelix"],
-      "37-50": ["Cobalion", "Terrakion"]
+      "1-8": ["Corsola", "Sudowoodo", "Bronzong", "Aerodactyl"],
+      "9-16": ["Bastiodon", "Rampardos", "Bronzong", "Excadrill"],
+      "17-25": ["Archeops", "Metagross", "Tyranitar"],
+      "26-36": ["Cobalion", "Heatran", "Jirachi"],
+      "37-50": ["Jirachi", "Metagross"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "steel"]
   },
   {
     "id": "deep-cave",
@@ -949,42 +609,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Makuhita",
-        "Whismur",
-        "Zubat",
-        "Rattata",
-        "Diglett",
-        "Meditite"
-      ],
-      "9-16": ["Beldum", "Deino", "Larvitar", "Axew", "Cubone", "Woobat"],
-      "17-25": [
-        "Sableye",
-        "Gabite",
-        "Metang",
-        "Zweilous",
-        "Marowak",
-        "Swoobat"
-      ],
-      "26-36": ["Durant", "Druddigon", "Ferrothorn", "Bastiodon", "Rampardos"],
-      "37-50": ["Gigalith", "Probopass", "Aggron", "Rhyperior", "Haxorus"]
+      "1-8": ["Diglett", "Nincada", "Sandile", "Sandshrew", "Drilbur", "Hippopotas", "Phanpy"],
+      "9-16": ["Cubone", "Rhyhorn", "Krokorok", "Kabuto", "Lileep", "Omanyte"],
+      "17-25": ["Archen", "Marshtomp", "Corsola", "Gabite", "Dugtrio", "Marowak"],
+      "26-36": ["Piloswine", "Sandslash", "Camerupt", "Whiscash", "Gastrodon"],
+      "37-50": ["Rhydon", "Cradily", "Kabutops", "Omastar", "Donphan"]
     },
     "leaders": {
-      "1-8": ["Roggenrola", "Chingling", "Riolu", "Sandile"],
-      "9-16": ["Drilbur", "Aron", "Rhyhorn", "Loudred"],
-      "17-25": ["Lairon", "Fearow", "Skarmory"],
-      "26-36": ["Machamp", "Shuckle", "Excadrill"],
-      "37-50": ["Tyranitar", "Terrakion"]
+      "1-8": ["Sandslash", "Donphan", "Excadrill", "Hippowdon"],
+      "9-16": ["Cradily", "Kabutops", "Omastar", "Donphan"],
+      "17-25": ["Swampert", "Archeops", "Garchomp"],
+      "26-36": ["Terrakion", "Garchomp", "Landorus"],
+      "37-50": ["Landorus", "Groudon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ground"]
   },
   {
     "id": "steam-cave",
@@ -1000,49 +646,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Makuhita",
-        "Slugma",
-        "Diglett",
-        "Litwick",
-        "Meditite",
-        "Roggenrola",
-        "Chingling"
-      ],
-      "9-16": [
-        "Bagon",
-        "Numel",
-        "Tepig",
-        "Charmander",
-        "Cyndaquil",
-        "Darumaka"
-      ],
-      "17-25": [
-        "Lampent",
-        "Boldore",
-        "Graveler",
-        "Charmeleon",
-        "Quilava",
-        "Pignite"
-      ],
-      "26-36": ["Darmanitan", "Heatmor", "Weezing", "Magmar", "Houndoom"],
-      "37-50": ["Chandelure", "Flareon", "Emboar", "Charizard", "Volcarona"]
+      "1-8": ["Slugma", "Nincada", "Litwick", "Vulpix", "Sandshrew", "Numel", "Torchic"],
+      "9-16": ["Darumaka", "Drilbur", "Houndour", "Phanpy", "Growlithe", "Lampent"],
+      "17-25": ["Charmeleon", "Combusken", "Monferno", "Quilava", "Gabite", "Ponyta"],
+      "26-36": ["Piloswine", "Sandslash", "Camerupt", "Torkoal", "Darmanitan"],
+      "37-50": ["Golurk", "Magmar", "Donphan", "Houndoom", "Rapidash"]
     },
     "leaders": {
-      "1-8": ["Riolu", "Bonsly", "Trapinch", "Vulpix"],
-      "9-16": ["Houndour", "Koffing", "Larvesta", "Magby"],
-      "17-25": ["Camerupt", "Solrock", "Torkoal"],
-      "26-36": ["Rapidash", "Ninetales", "Mienshao"],
-      "37-50": ["Entei", "Groudon"]
+      "1-8": ["Magcargo", "Sandslash", "Camerupt", "Ninetales"],
+      "9-16": ["Heatmor", "Claydol", "Houndoom", "Ninetales"],
+      "17-25": ["Volcarona", "Arcanine", "Garchomp"],
+      "26-36": ["Entei", "Heatran", "Victini"],
+      "37-50": ["Heatran", "Landorus"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fire", "ground"]
   },
   {
     "id": "chasm-cave",
@@ -1058,43 +683,29 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Ralts",
-        "Poochyena",
-        "Rattata",
-        "Wynaut",
-        "Litwick",
-        "Purrloin",
-        "Chingling"
-      ],
-      "9-16": ["Kirlia", "Deino", "Abra", "Gastly", "Drilbur", "Drowzee"],
-      "17-25": [
-        "Gothorita",
-        "Kadabra",
-        "Haunter",
-        "Murkrow",
-        "Swoobat",
-        "Sneasel"
-      ],
-      "26-36": ["Skuntank", "Spiritomb", "Gothitelle", "Mismagius", "Drifblim"],
-      "37-50": ["Gallade", "Gardevoir", "Dusknoir", "Espeon", "Umbreon"]
+      "1-8": ["Litwick", "Roggenrola", "Bonsly", "Duskull", "Shuppet", "Yamask", "Gastly"],
+      "9-16": ["Aron", "Drifloon", "Cranidos", "Shieldon", "Kabuto", "Lampent"],
+      "17-25": ["Boldore", "Archen", "Haunter", "Pupitar", "Sudowoodo", "Lairon"],
+      "26-36": ["Misdreavus", "Banette", "Dusclops", "Solrock", "Froslass"],
+      "37-50": ["Cofagrigus", "Mismagius", "Rampardos", "Drifblim", "Gengar"]
     },
     "leaders": {
-      "1-8": ["Gothita", "Munna", "Duskull", "Shuppet"],
-      "9-16": ["Stunky", "Houndour", "Zorua", "Drifloon"],
-      "17-25": ["Liepard", "Banette", "Dusclops"],
-      "26-36": ["Gengar", "Honchkrow", "Weavile"],
-      "37-50": ["Darkrai", "Giratina"]
+      "1-8": ["Rotom", "Banette", "Cofagrigus", "Shuckle"],
+      "9-16": ["Bastiodon", "Kabutops", "Drifblim", "Chandelure"],
+      "17-25": ["Aggron", "Archeops", "Tyranitar"],
+      "26-36": ["Terrakion", "Tyranitar", "Giratina"],
+      "37-50": ["Tyranitar", "Giratina"]
     },
     "wallMaterial": "void",
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ghost"]
   },
   {
     "id": "mystery-jungle",
@@ -1110,49 +721,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Caterpie",
-        "Weedle",
-        "Pichu",
-        "Venipede",
-        "Nincada",
-        "Cherubi",
-        "Budew"
-      ],
-      "9-16": [
-        "Cascoon",
-        "Metapod",
-        "Bellsprout",
-        "Gulpin",
-        "Mankey",
-        "Sewaddle"
-      ],
-      "17-25": [
-        "Weepinbell",
-        "Chatot",
-        "Tangela",
-        "Kecleon",
-        "Vigoroth",
-        "Carnivine"
-      ],
-      "26-36": ["Lilligant", "Lopunny", "Ambipom", "Raichu", "Victreebel"],
-      "37-50": ["Lickilicky", "Exeggutor", "Sceptile", "Tangrowth", "Slaking"]
+      "1-8": ["Kricketot", "Weedle", "Seedot", "Surskit", "Cherubi", "Venonat", "Exeggcute"],
+      "9-16": ["Oddish", "Skorupi", "Cacnea", "Deerling", "Nuzleaf", "Swadloon"],
+      "17-25": ["Kricketune", "Dustox", "Beedrill", "Gloom", "Bayleef", "Grovyle"],
+      "26-36": ["Cherrim", "Masquerain", "Cacturne", "Sawsbuck", "Shiftry"],
+      "37-50": ["Durant", "Bellossom", "Vileplume", "Leavanny", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Petilil", "Slakoth", "Ekans", "Shroomish"],
-      "9-16": ["Treecko", "Exeggcute", "Deerling", "Aipom"],
-      "17-25": ["Primeape", "Seviper", "Tropius"],
-      "26-36": ["Escavalier", "Leavanny", "Pinsir"],
-      "37-50": ["Mew", "Shaymin"]
+      "1-8": ["Volbeat", "Cherrim", "Venomoth", "Exeggutor"],
+      "9-16": ["Heracross", "Leavanny", "Pinsir", "Shuckle"],
+      "17-25": ["Exeggutor", "Sceptile", "Volcarona"],
+      "26-36": ["Celebi", "Genesect", "Shaymin"],
+      "37-50": ["Celebi", "Genesect"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["bug", "grass"]
   },
   {
     "id": "water-maze",
@@ -1168,49 +758,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Azurill",
-        "Feebas",
-        "Magikarp",
-        "Wooper",
-        "Lotad",
-        "Bidoof",
-        "Surskit"
-      ],
-      "9-16": [
-        "Marill",
-        "Croagunk",
-        "Dratini",
-        "Poliwag",
-        "Oshawott",
-        "Squirtle"
-      ],
-      "17-25": [
-        "Poliwhirl",
-        "Yanma",
-        "Croconaw",
-        "Marshtomp",
-        "Bibarel",
-        "Dewott"
-      ],
-      "26-36": ["Ludicolo", "Slowbro", "Slowking", "Toxicroak", "Floatzel"],
-      "37-50": ["Samurott", "Blastoise", "Feraligatr", "Swampert", "Milotic"]
+      "1-8": ["Feebas", "Magikarp", "Shellder", "Buizel", "Luvdisc", "Tentacool", "Staryu"],
+      "9-16": ["Goldeen", "Krabby", "Seel", "Chinchou", "Clamperl", "Mantyke"],
+      "17-25": ["Palpitoad", "Wailmer", "Croconaw", "Prinplup", "Wartortle", "Bibarel"],
+      "26-36": ["Seaking", "Lanturn", "Crawdaunt", "Dewgong", "Kingler"],
+      "37-50": ["Gorebyss", "Huntail", "Gliscor", "Mamoswine", "Kingdra"]
     },
     "leaders": {
-      "1-8": ["Wingull", "Tynamo", "Barboach", "Tympole"],
-      "9-16": ["Slowpoke", "Goldeen", "Psyduck", "Lombre"],
-      "17-25": ["Quagsire", "Basculin", "Crawdaunt"],
-      "26-36": ["Golduck", "Politoed", "Poliwrath"],
-      "37-50": ["Azelf", "Uxie"]
+      "1-8": ["Floatzel", "Tentacruel", "Starmie", "Cloyster"],
+      "9-16": ["Huntail", "Mantine", "Relicanth", "Floatzel"],
+      "17-25": ["Blastoise", "Gyarados", "Milotic"],
+      "26-36": ["Suicune", "Landorus", "Manaphy"],
+      "37-50": ["Kyogre", "Palkia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "ground"]
   },
   {
     "id": "deep-manglar",
@@ -1226,49 +795,28 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Azurill",
-        "Feebas",
-        "Magikarp",
-        "Wooper",
-        "Lotad",
-        "Venipede",
-        "Surskit"
-      ],
-      "9-16": [
-        "Croagunk",
-        "Carvanha",
-        "Corphish",
-        "Mudkip",
-        "Totodile",
-        "Krabby"
-      ],
-      "17-25": [
-        "Palpitoad",
-        "Yanma",
-        "Croconaw",
-        "Marshtomp",
-        "Quagsire",
-        "Carnivine"
-      ],
-      "26-36": ["Ludicolo", "Slowbro", "Slowking", "Toxicroak", "Cradily"],
-      "37-50": ["Lickilicky", "Tentacruel", "Yanmega", "Vaporeon", "Feraligatr"]
+      "1-8": ["Lotad", "Remoraid", "Squirtle", "Totodile", "Slowpoke", "Psyduck", "Cacnea"],
+      "9-16": ["Krabby", "Seel", "Tentacool", "Lombre", "Nuzleaf", "Staryu"],
+      "17-25": ["Weepinbell", "Roselia", "Croconaw", "Ivysaur", "Parasect", "Wartortle"],
+      "26-36": ["Cherrim", "Basculin", "Dewgong", "Kingler", "Shiftry"],
+      "37-50": ["Ludicolo", "Slowbro", "Slowking", "Victreebel", "Golduck"]
     },
     "leaders": {
-      "1-8": ["Barboach", "Ekans", "Tympole", "Horsea"],
-      "9-16": ["Shellos", "Tentacool", "Lombre", "Lileep"],
-      "17-25": ["Sharpedo", "Crawdaunt", "Whiscash"],
-      "26-36": ["Muk", "Seismitoad", "Poliwrath"],
-      "37-50": ["Swampert", "Kingdra"]
+      "1-8": ["Cacturne", "Octillery", "Slowbro", "Slowking"],
+      "9-16": ["Slowbro", "Slowking", "Floatzel", "Golduck"],
+      "17-25": ["Roserade", "Venusaur", "Milotic"],
+      "26-36": ["Suicune", "Celebi", "Manaphy"],
+      "37-50": ["Manaphy", "Kyogre"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "grass"]
   },
   {
     "id": "miracle-sea",
@@ -1284,49 +832,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Feebas",
-        "Tynamo",
-        "Spheal",
-        "Horsea",
-        "Remoraid",
-        "Shellder",
-        "Piplup"
-      ],
-      "9-16": [
-        "Remoraid",
-        "Chinchou",
-        "Finneon",
-        "Luvdisc",
-        "Staryu",
-        "Clamperl"
-      ],
-      "17-25": [
-        "Wailmer",
-        "Corsola",
-        "Sealeo",
-        "Qwilfish",
-        "Seadra",
-        "Lanturn"
-      ],
-      "26-36": ["Octillery", "Gorebyss", "Mantine", "Relicanth", "Armaldo"],
-      "37-50": ["Tentacruel", "Starmie", "Cloyster", "Lapras", "Kingdra"]
+      "1-8": ["Spearow", "Swablu", "Psyduck", "Woobat", "Buizel", "Tentacool", "Staryu"],
+      "9-16": ["Natu", "Shellos", "Delibird", "Finneon", "Skiploom", "Clamperl"],
+      "17-25": ["Ledian", "Yanma", "Murkrow", "Togetic", "Swoobat", "Emolga"],
+      "26-36": ["Golbat", "Swellow", "Jumpluff", "Lumineon", "Xatu"],
+      "37-50": ["Gorebyss", "Altaria", "Floatzel", "Golduck", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Squirtle", "Krabby", "Seel", "Chinchou"],
-      "9-16": ["Anorith", "Kabuto", "Lileep", "Omanyte"],
-      "17-25": ["Lumineon", "Alomomola", "Dewgong"],
-      "26-36": ["Cradily", "Kabutops", "Wailord"],
-      "37-50": ["Phione", "Manaphy"]
+      "1-8": ["Fearow", "Altaria", "Sigilyph", "Golduck"],
+      "9-16": ["Gorebyss", "Huntail", "Floatzel", "Tentacruel"],
+      "17-25": ["Lapras", "Milotic", "Togekiss"],
+      "26-36": ["Tornadus", "Dragonite", "Salamence"],
+      "37-50": ["Dragonite", "Manaphy"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "flying"]
   },
   {
     "id": "mt.-travail",
@@ -1342,42 +869,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Starly",
-        "Togepi",
-        "Hoppip",
-        "Spearow",
-        "Ledyba",
-        "Taillow"
-      ],
-      "9-16": ["Bagon", "Machop", "Chimchar", "Swablu", "Phanpy", "Spoink"],
-      "17-25": [
-        "Monferno",
-        "Medicham",
-        "Sudowoodo",
-        "Shelgon",
-        "Fearow",
-        "Hitmonchan"
-      ],
-      "26-36": ["Whimsicott", "Altaria", "Donphan", "Machamp", "Braviary"],
-      "37-50": ["Lucario", "Infernape", "Arcanine", "Archeops", "Salamence"]
+      "1-8": ["Tyrogue", "Makuhita", "Riolu", "Croagunk", "Machop", "Mankey", "Timburr"],
+      "9-16": ["Woobat", "Delibird", "Mantyke", "Drifloon", "Pidgeotto", "Mienfoo"],
+      "17-25": ["Archen", "Combusken", "Gurdurr", "Machoke", "Monferno", "Togetic"],
+      "26-36": ["Hitmonchan", "Hitmonlee", "Hitmontop", "Primeape", "Hariyama"],
+      "37-50": ["Dodrio", "Swanna", "Hariyama", "Vespiquen", "Pidgeot"]
     },
     "leaders": {
-      "1-8": ["Cottonee", "Meditite", "Chingling", "Riolu"],
-      "9-16": ["Staravia", "Growlithe", "Mienfoo", "Rufflet"],
-      "17-25": ["Hitmonlee", "Skarmory", "Hariyama"],
-      "26-36": ["Gliscor", "Mandibuzz", "Mienshao"],
-      "37-50": ["Tornadus", "Rayquaza"]
+      "1-8": ["Hitmonchan", "Hitmonlee", "Hitmontop", "Primeape"],
+      "9-16": ["Toxicroak", "Drifblim", "Mienshao", "Lucario"],
+      "17-25": ["Conkeldurr", "Machamp", "Archeops"],
+      "26-36": ["Cobalion", "Thundurus", "Tornadus"],
+      "37-50": ["Dragonite", "Salamence"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fighting", "flying"]
   },
   {
     "id": "mt.-freeze",
@@ -1393,49 +906,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Swinub",
-        "Meditite",
-        "Riolu",
-        "Spheal",
-        "Snorunt",
-        "Cubchoo",
-        "Smoochum"
-      ],
-      "9-16": [
-        "Snorunt",
-        "Cubchoo",
-        "Smoochum",
-        "Vanillite",
-        "Piplup",
-        "Clefairy"
-      ],
-      "17-25": [
-        "Vanillish",
-        "Prinplup",
-        "Sealeo",
-        "Sneasel",
-        "Piloswine",
-        "Jynx"
-      ],
-      "26-36": ["Froslass", "Glalie", "Altaria", "Abomasnow", "Golem"],
-      "37-50": ["Cryogonal", "Glaceon", "Empoleon", "Mamoswine", "Walrein"]
+      "1-8": ["Swinub", "Roggenrola", "Spheal", "Snorunt", "Cubchoo", "Smoochum", "Vanillite"],
+      "9-16": ["Aron", "Delibird", "Snover", "Rhyhorn", "Shieldon", "Anorith"],
+      "17-25": ["Boldore", "Graveler", "Vanillish", "Archen", "Sealeo", "Lairon"],
+      "26-36": ["Piloswine", "Jynx", "Dewgong", "Froslass", "Glalie"],
+      "37-50": ["Sealeo", "Jynx", "Dewgong", "Froslass", "Glalie"]
     },
     "leaders": {
-      "1-8": ["Vanillite", "Piplup", "Seel", "Delibird"],
-      "9-16": ["Seel", "Delibird", "Teddiursa", "Snover"],
-      "17-25": ["Lunatone", "Absol", "Dewgong"],
-      "26-36": ["Ursaring", "Beartic", "Weavile"],
-      "37-50": ["Vanilluxe", "Kyurem"]
+      "1-8": ["Froslass", "Glalie", "Beartic", "Cryogonal"],
+      "9-16": ["Abomasnow", "Armaldo", "Beartic", "Glaceon"],
+      "17-25": ["Lapras", "Vanilluxe", "Archeops"],
+      "26-36": ["Terrakion", "Tyranitar", "Kyurem"],
+      "37-50": ["Terrakion", "Kyurem"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ice", "rock"]
   },
   {
     "id": "concealed-ruins",
@@ -1451,42 +943,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Ralts",
-        "Togepi",
-        "Wynaut",
-        "Litwick",
-        "Chingling",
-        "Ditto",
-        "Gothita"
-      ],
-      "9-16": ["Kirlia", "Baltoy", "Bronzor", "Golett", "Yamask", "Abra"],
-      "17-25": [
-        "Duosion",
-        "Porygon",
-        "Kadabra",
-        "Togetic",
-        "Wobbuffet",
-        "Rotom"
-      ],
-      "26-36": ["Cofagrigus", "Golurk", "Beheeyem", "Gothitelle", "Sigilyph"],
-      "37-50": ["Porygon2", "Gallade", "Gardevoir", "Espeon", "Lucario"]
+      "1-8": ["Ralts", "Wynaut", "Chingling", "Gothita", "Smoochum", "Mime_Jr_", "Spoink"],
+      "9-16": ["Solosis", "Munna", "Abra", "Drowzee", "Elgyem", "Drifloon"],
+      "17-25": ["Kirlia", "Duosion", "Gothorita", "Kadabra", "Wobbuffet", "Metang"],
+      "26-36": ["Chimecho", "Dusclops", "Jynx", "Mr_Mime", "Grumpig"],
+      "37-50": ["Hypno", "Beheeyem", "Gothitelle", "Reuniclus", "Alakazam"]
     },
     "leaders": {
-      "1-8": ["Solosis", "Munna", "Duskull", "Shuppet"],
-      "9-16": ["Natu", "Drowzee", "Elgyem", "Unown"],
-      "17-25": ["Hitmontop", "Lunatone", "Xatu"],
-      "26-36": ["Alakazam", "Bronzong", "Claydol"],
-      "37-50": ["Genesect", "Dialga"]
+      "1-8": ["Chimecho", "Jynx", "Mr_Mime", "Grumpig"],
+      "9-16": ["Musharna", "Sigilyph", "Drifblim", "Espeon"],
+      "17-25": ["Espeon", "Exeggutor", "Metagross"],
+      "26-36": ["Deoxys", "Latios", "Mew"],
+      "37-50": ["Latias", "Metagross"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["psychic", "ghost"]
   },
   {
     "id": "badlands",
@@ -1502,42 +980,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Poochyena",
-        "Patrat",
-        "Nidoran_M",
-        "Nidoran_F",
-        "Meditite",
-        "Riolu"
-      ],
-      "9-16": [
-        "Baltoy",
-        "Sandshrew",
-        "Cubone",
-        "Hippopotas",
-        "Skorupi",
-        "Cacnea"
-      ],
-      "17-25": ["Vullaby", "Machoke", "Watchog", "Marowak", "Gligar", "Arbok"],
-      "26-36": ["Scrafty", "Kangaskhan", "Sigilyph", "Claydol", "Donphan"],
-      "37-50": ["Krookodile", "Flygon", "Hippowdon", "Probopass", "Aggron"]
+      "1-8": ["Wooper", "Diglett", "Purrloin", "Trapinch", "Sandile", "Sandshrew", "Numel"],
+      "9-16": ["Vibrava", "Rhyhorn", "Scraggy", "Krokorok", "Sableye", "Onix"],
+      "17-25": ["Graveler", "Gabite", "Pupitar", "Zweilous", "Dugtrio", "Sneasel"],
+      "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
+      "37-50": ["Golurk", "Rhydon", "Scrafty", "Golem", "Drapion"]
     },
     "leaders": {
-      "1-8": ["Ekans", "Bonsly", "Trapinch", "Sandile"],
-      "9-16": ["Vibrava", "Scraggy", "Krokorok", "Nidorina"],
-      "17-25": ["Sandslash", "Maractus", "Cacturne"],
-      "26-36": ["Drapion", "Gliscor", "Mandibuzz"],
-      "37-50": ["Rhyperior", "Archeops"]
+      "1-8": ["Quagsire", "Liepard", "Sandslash", "Camerupt"],
+      "9-16": ["Scrafty", "Steelix", "Krookodile", "Flygon"],
+      "17-25": ["Garchomp", "Hydreigon", "Tyranitar"],
+      "26-36": ["Darkrai", "Landorus", "Groudon"],
+      "37-50": ["Darkrai", "Hydreigon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ground", "dark"]
   },
   {
     "id": "joyous-tower",
@@ -1553,49 +1017,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Ralts",
-        "Igglybuff",
-        "Happiny",
-        "Smeargle",
-        "Skitty",
-        "Wynaut",
-        "Lillipup"
-      ],
-      "9-16": [
-        "Gulpin",
-        "Golett",
-        "Timburr",
-        "Glameow",
-        "Mime_Jr_",
-        "Clefairy"
-      ],
-      "17-25": [
-        "Porygon",
-        "Gurdurr",
-        "Togetic",
-        "Wobbuffet",
-        "Persian",
-        "Audino"
-      ],
-      "26-36": ["Clefable", "Electrode", "Kangaskhan", "Miltank", "Alakazam"],
-      "37-50": ["Gardevoir", "Klinklang", "Porygon_Z", "Blissey", "Togekiss"]
+      "1-8": ["Igglybuff", "Sentret", "Cleffa", "Happiny", "Zigzagoon", "Eevee", "Teddiursa"],
+      "9-16": ["Clefairy", "Deerling", "Staravia", "Buneary", "Loudred", "Herdier"],
+      "17-25": ["Lickitung", "Munchlax", "Porygon", "Delcatty", "Togetic", "Furret"],
+      "26-36": ["Linoone", "Kecleon", "Persian", "Vigoroth", "Fearow"],
+      "37-50": ["Castform", "Linoone", "Watchog", "Wigglytuff", "Audino"]
     },
     "leaders": {
-      "1-8": ["Ditto", "Meowth", "Solosis", "Electrike"],
-      "9-16": ["Grimer", "Trubbish", "Voltorb", "Unown"],
-      "17-25": ["Chansey", "Mr_Mime", "Garbodor"],
-      "26-36": ["Muk", "Rapidash", "Conkeldurr"],
-      "37-50": ["Victini", "Mewtwo"]
+      "1-8": ["Kangaskhan", "Miltank", "Tauros", "Ursaring"],
+      "9-16": ["Staraptor", "Exploud", "Stoutland", "Ursaring"],
+      "17-25": ["Lickilicky", "Snorlax", "Togekiss"],
+      "26-36": ["Togekiss", "Regigigas", "Slaking"],
+      "37-50": ["Togekiss", "Slaking"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fairy", "normal"]
   },
   {
     "id": "barren-valley",
@@ -1611,42 +1054,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Poochyena",
-        "Makuhita",
-        "Whismur",
-        "Patrat",
-        "Nidoran_M",
-        "Nidoran_F"
-      ],
-      "9-16": [
-        "Baltoy",
-        "Sandshrew",
-        "Cubone",
-        "Hippopotas",
-        "Phanpy",
-        "Skorupi"
-      ],
-      "17-25": ["Vullaby", "Machoke", "Watchog", "Marowak", "Gligar", "Arbok"],
-      "26-36": ["Rhydon", "Scrafty", "Sigilyph", "Claydol", "Donphan"],
-      "37-50": ["Krookodile", "Flygon", "Hippowdon", "Probopass", "Rhyperior"]
+      "1-8": ["Swinub", "Baltoy", "Geodude", "Gible", "Larvitar", "Golett", "Stunky"],
+      "9-16": ["Cubone", "Hippopotas", "Houndour", "Zorua", "Pawniard", "Vibrava"],
+      "17-25": ["Graveler", "Marshtomp", "Gabite", "Pupitar", "Mightyena", "Marowak"],
+      "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
+      "37-50": ["Golurk", "Rhydon", "Bisharp", "Golem", "Houndoom"]
     },
     "leaders": {
-      "1-8": ["Ekans", "Bonsly", "Trapinch", "Sandile"],
-      "9-16": ["Cacnea", "Vibrava", "Rhyhorn", "Krokorok"],
-      "17-25": ["Sandslash", "Maractus", "Cacturne"],
-      "26-36": ["Drapion", "Gliscor", "Mandibuzz"],
-      "37-50": ["Archeops", "Salamence"]
+      "1-8": ["Absol", "Skuntank", "Golurk", "Spiritomb"],
+      "9-16": ["Claydol", "Drapion", "Houndoom", "Umbreon"],
+      "17-25": ["Swampert", "Garchomp", "Tyranitar"],
+      "26-36": ["Swampert", "Darkrai", "Landorus"],
+      "37-50": ["Hydreigon", "Groudon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ground", "dark"]
   },
   {
     "id": "steel",
@@ -1662,42 +1091,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Cleffa",
-        "Whismur",
-        "Zubat",
-        "Spearow",
-        "Diglett",
-        "Tynamo"
-      ],
-      "9-16": ["Beldum", "Bronzor", "Geodude", "Klink", "Ferroseed", "Cubone"],
-      "17-25": [
-        "Nosepass",
-        "Pupitar",
-        "Dunsparce",
-        "Metang",
-        "Dugtrio",
-        "Lairon"
-      ],
-      "26-36": ["Durant", "Ferrothorn", "Bisharp", "Exploud", "Bastiodon"],
-      "37-50": ["Aerodactyl", "Eelektross", "Klinklang", "Aggron", "Magnezone"]
+      "1-8": ["Makuhita", "Meditite", "Riolu", "Bronzor", "Croagunk", "Klink", "Timburr"],
+      "9-16": ["Machop", "Magnemite", "Aron", "Pawniard", "Scraggy", "Mienfoo"],
+      "17-25": ["Combusken", "Gurdurr", "Machoke", "Monferno", "Medicham", "Lairon"],
+      "26-36": ["Klang", "Hitmonchan", "Hitmonlee", "Primeape", "Magneton"],
+      "37-50": ["Scrafty", "Bisharp", "Toxicroak", "Bronzong", "Heracross"]
     },
     "leaders": {
-      "1-8": ["Roggenrola", "Riolu", "Bonsly", "Trapinch"],
-      "9-16": ["Magnemite", "Drilbur", "Aron", "Pawniard"],
-      "17-25": ["Klang", "Magneton", "Galvantula"],
-      "26-36": ["Bronzong", "Excadrill", "Steelix"],
-      "37-50": ["Metagross", "Genesect"]
+      "1-8": ["Medicham", "Hariyama", "Toxicroak", "Lucario"],
+      "9-16": ["Toxicroak", "Escavalier", "Bronzong", "Mienshao"],
+      "17-25": ["Aggron", "Blaziken", "Infernape"],
+      "26-36": ["Heatran", "Jirachi", "Dialga"],
+      "37-50": ["Jirachi", "Metagross"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.476%",
-      "9-16": "1.759%",
-      "17-25": "2.964%",
-      "26-36": "1.934%",
-      "37-50": "0.879%"
+      "1-8": "1.504%",
+      "9-16": "1.799%",
+      "17-25": "2.993%",
+      "26-36": "1.852%",
+      "37-50": "0.837%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["steel", "fighting"]
   },
   {
     "id": "deep-limestone-cavern",
@@ -1713,42 +1128,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Makuhita",
-        "Whismur",
-        "Zubat",
-        "Rattata",
-        "Spearow",
-        "Diglett",
-        "Roggenrola"
-      ],
-      "9-16": ["Deino", "Gible", "Larvitar", "Ferroseed", "Cubone", "Woobat"],
-      "17-25": [
-        "Nosepass",
-        "Mawile",
-        "Onix",
-        "Pupitar",
-        "Raticate",
-        "Dunsparce"
-      ],
-      "26-36": ["Durant", "Rhydon", "Ferrothorn", "Bastiodon", "Rampardos"],
-      "37-50": ["Aerodactyl", "Probopass", "Aggron", "Crobat", "Haxorus"]
+      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Trapinch", "Gible", "Sandshrew"],
+      "9-16": ["Cubone", "Vibrava", "Cranidos", "Shieldon", "Kabuto", "Omanyte"],
+      "17-25": ["Nosepass", "Archen", "Marshtomp", "Gabite", "Dugtrio", "Marowak"],
+      "26-36": ["Gligar", "Piloswine", "Sandslash", "Whiscash", "Gastrodon"],
+      "37-50": ["Relicanth", "Bastiodon", "Kabutops", "Rampardos", "Claydol"]
     },
     "leaders": {
-      "1-8": ["Riolu", "Bonsly", "Trapinch", "Sandile"],
-      "9-16": ["Aron", "Rhyhorn", "Shieldon", "Loudred"],
-      "17-25": ["Metang", "Dugtrio", "Golbat"],
-      "26-36": ["Shuckle", "Excadrill", "Steelix"],
-      "37-50": ["Garchomp", "Terrakion"]
+      "1-8": ["Quagsire", "Sandslash", "Lunatone", "Solrock"],
+      "9-16": ["Bastiodon", "Kabutops", "Omastar", "Rampardos"],
+      "17-25": ["Swampert", "Archeops", "Garchomp"],
+      "26-36": ["Terrakion", "Garchomp", "Landorus"],
+      "37-50": ["Garchomp", "Groudon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ground"]
   },
   {
     "id": "magma_cavern",
@@ -1764,49 +1165,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Zubat",
-        "Slugma",
-        "Litwick",
-        "Roggenrola",
-        "Vulpix",
-        "Geodude",
-        "Numel"
-      ],
-      "9-16": [
-        "Numel",
-        "Tepig",
-        "Charmander",
-        "Cyndaquil",
-        "Torchic",
-        "Darumaka"
-      ],
-      "17-25": [
-        "Lampent",
-        "Charmeleon",
-        "Combusken",
-        "Quilava",
-        "Pignite",
-        "Magcargo"
-      ],
-      "26-36": ["Darmanitan", "Durant", "Heatmor", "Weezing", "Magmar"],
-      "37-50": ["Flareon", "Blaziken", "Typhlosion", "Magmortar", "Volcarona"]
+      "1-8": ["Slugma", "Nincada", "Litwick", "Vulpix", "Baltoy", "Sandshrew", "Numel"],
+      "9-16": ["Charmander", "Cyndaquil", "Cubone", "Houndour", "Growlithe", "Lampent"],
+      "17-25": ["Charmeleon", "Monferno", "Quilava", "Gabite", "Ponyta", "Marowak"],
+      "26-36": ["Marowak", "Magcargo", "Piloswine", "Camerupt", "Darmanitan"],
+      "37-50": ["Rhydon", "Magmar", "Claydol", "Houndoom", "Rapidash"]
     },
     "leaders": {
-      "1-8": ["Charmander", "Cyndaquil", "Drilbur", "Aron"],
-      "9-16": ["Houndour", "Growlithe", "Larvesta", "Magby"],
-      "17-25": ["Camerupt", "Torkoal", "Hariyama"],
-      "26-36": ["Houndoom", "Ninetales", "Excadrill"],
-      "37-50": ["Heatran", "Groudon"]
+      "1-8": ["Magcargo", "Sandslash", "Camerupt", "Torkoal"],
+      "9-16": ["Heatmor", "Claydol", "Ninetales", "Excadrill"],
+      "17-25": ["Charizard", "Arcanine", "Garchomp"],
+      "26-36": ["Entei", "Heatran", "Victini"],
+      "37-50": ["Landorus", "Victini"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fire", "ground"]
   },
   {
     "id": "jade-caverns",
@@ -1822,41 +1202,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Cleffa",
-        "Whismur",
-        "Zubat",
-        "Spearow",
-        "Diglett",
-        "Tynamo",
-        "Roggenrola"
-      ],
-      "9-16": ["Beldum", "Geodude", "Gible", "Klink", "Larvitar", "Joltik"],
-      "17-25": ["Nosepass", "Mawile", "Sableye", "Onix", "Boldore", "Graveler"],
-      "26-36": ["Durant", "Bisharp", "Electrode", "Exploud", "Bastiodon"],
-      "37-50": [
-        "Aerodactyl",
-        "Eelektross",
-        "Gigalith",
-        "Klinklang",
-        "Probopass"
-      ]
+      "1-8": ["Sunkern", "Cherubi", "Budew", "Cottonee", "Petilil", "Paras", "Shroomish"],
+      "9-16": ["Bulbasaur", "Chikorita", "Exeggcute", "Snover", "Cacnea", "Swadloon"],
+      "17-25": ["Roselia", "Archen", "Ivysaur", "Parasect", "Pupitar", "Tangela"],
+      "26-36": ["Cherrim", "Breloom", "Cacturne", "Lilligant", "Whimsicott"],
+      "37-50": ["Lilligant", "Whimsicott", "Victreebel", "Abomasnow", "Leavanny"]
     },
     "leaders": {
-      "1-8": ["Chingling", "Riolu", "Bonsly", "Trapinch"],
-      "9-16": ["Magnemite", "Drilbur", "Cranidos", "Loudred"],
-      "17-25": ["Eelektrik", "Marowak", "Klang"],
-      "26-36": ["Golem", "Shuckle", "Steelix"],
-      "37-50": ["Magnezone", "Genesect"]
+      "1-8": ["Sunflora", "Cherrim", "Carnivine", "Tropius"],
+      "9-16": ["Ferrothorn", "Abomasnow", "Leavanny", "Shuckle"],
+      "17-25": ["Tangrowth", "Archeops", "Tyranitar"],
+      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "grass"]
   },
   {
     "id": "dark-hill",
@@ -1872,42 +1239,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Ralts",
-        "Poochyena",
-        "Zubat",
-        "Rattata",
-        "Wynaut",
-        "Litwick",
-        "Purrloin"
-      ],
-      "9-16": ["Kirlia", "Deino", "Abra", "Gastly", "Woobat", "Drowzee"],
-      "17-25": [
-        "Lampent",
-        "Gothorita",
-        "Haunter",
-        "Murkrow",
-        "Mightyena",
-        "Misdreavus"
-      ],
-      "26-36": ["Skuntank", "Hypno", "Gothitelle", "Mismagius", "Gengar"],
-      "37-50": ["Gallade", "Gardevoir", "Chandelure", "Dusknoir", "Umbreon"]
+      "1-8": ["Litwick", "Purrloin", "Sandile", "Duskull", "Shuppet", "Carvanha", "Pawniard"],
+      "9-16": ["Zorua", "Drifloon", "Scraggy", "Krokorok", "Lampent", "Vullaby"],
+      "17-25": ["Lampent", "Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "26-36": ["Lampent", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "37-50": ["Cofagrigus", "Spiritomb", "Mismagius", "Drifblim", "Gengar"]
     },
     "leaders": {
-      "1-8": ["Gothita", "Munna", "Duskull", "Shuppet"],
-      "9-16": ["Stunky", "Houndour", "Zorua", "Drifloon"],
-      "17-25": ["Liepard", "Banette", "Golbat"],
-      "26-36": ["Houndoom", "Honchkrow", "Zoroark"],
-      "37-50": ["Darkrai", "Giratina"]
+      "1-8": ["Liepard", "Banette", "Sharpedo", "Bisharp"],
+      "9-16": ["Scrafty", "Bisharp", "Drifblim", "Mandibuzz"],
+      "17-25": ["Chandelure", "Umbreon", "Hydreigon"],
+      "26-36": ["Umbreon", "Darkrai", "Hydreigon"],
+      "37-50": ["Darkrai", "Hydreigon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ghost", "dark"]
   },
   {
     "id": "diamond-cave",
@@ -1923,35 +1276,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Cleffa",
-        "Whismur",
-        "Zubat",
-        "Spearow",
-        "Diglett",
-        "Tynamo"
-      ],
-      "9-16": ["Geodude", "Gible", "Klink", "Joltik", "Axew", "Cubone"],
-      "17-25": ["Nosepass", "Mawile", "Sableye", "Onix", "Boldore", "Graveler"],
-      "26-36": ["Rhydon", "Bisharp", "Bastiodon", "Golem", "Rampardos"],
-      "37-50": ["Eelektross", "Gigalith", "Klinklang", "Probopass", "Magnezone"]
+      "1-8": ["Roggenrola", "Bonsly", "Beldum", "Bronzor", "Geodude", "Klink", "Larvitar"],
+      "9-16": ["Magnemite", "Aron", "Rhyhorn", "Anorith", "Lileep", "Onix"],
+      "17-25": ["Mawile", "Boldore", "Graveler", "Archen", "Pupitar", "Metang"],
+      "26-36": ["Lairon", "Klang", "Forretress", "Magneton", "Skarmory"],
+      "37-50": ["Rhydon", "Armaldo", "Cradily", "Golem", "Bronzong"]
     },
     "leaders": {
-      "1-8": ["Roggenrola", "Chingling", "Riolu", "Trapinch"],
-      "9-16": ["Magnemite", "Rhyhorn", "Shieldon", "Loudred"],
-      "17-25": ["Zweilous", "Klang", "Magneton"],
-      "26-36": ["Shuckle", "Mienshao", "Steelix"],
-      "37-50": ["Hydreigon", "Cobalion"]
+      "1-8": ["Corsola", "Sudowoodo", "Solrock", "Skarmory"],
+      "9-16": ["Cradily", "Bronzong", "Steelix", "Aerodactyl"],
+      "17-25": ["Archeops", "Metagross", "Tyranitar"],
+      "26-36": ["Cobalion", "Jirachi", "Metagross"],
+      "37-50": ["Heatran", "Metagross"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "steel"]
   },
   {
     "id": "western-cave",
@@ -1967,42 +1313,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Whismur",
-        "Zubat",
-        "Rattata",
-        "Spearow",
-        "Diglett",
-        "Meditite"
-      ],
-      "9-16": ["Beldum", "Gible", "Larvitar", "Machop", "Axew", "Cubone"],
-      "17-25": [
-        "Sableye",
-        "Boldore",
-        "Graveler",
-        "Fraxure",
-        "Gabite",
-        "Raticate"
-      ],
-      "26-36": ["Durant", "Rhydon", "Ferrothorn", "Exploud", "Bastiodon"],
-      "37-50": ["Gigalith", "Probopass", "Crobat", "Haxorus", "Garchomp"]
+      "1-8": ["Litwick", "Bonsly", "Duskull", "Shuppet", "Larvitar", "Yamask", "Gastly"],
+      "9-16": ["Aron", "Drifloon", "Anorith", "Lileep", "Lampent", "Nosepass"],
+      "17-25": ["Sableye", "Archen", "Haunter", "Pupitar", "Sudowoodo", "Lairon"],
+      "26-36": ["Misdreavus", "Rotom", "Banette", "Dusclops", "Froslass"],
+      "37-50": ["Cofagrigus", "Cradily", "Mismagius", "Drifblim", "Gengar"]
     },
     "leaders": {
-      "1-8": ["Roggenrola", "Riolu", "Trapinch", "Sandile"],
-      "9-16": ["Aron", "Rhyhorn", "Cranidos", "Shieldon"],
-      "17-25": ["Shelgon", "Lairon", "Golbat"],
-      "26-36": ["Rampardos", "Excadrill", "Mienshao"],
-      "37-50": ["Hydreigon", "Tyranitar"]
+      "1-8": ["Rotom", "Banette", "Lunatone", "Solrock"],
+      "9-16": ["Relicanth", "Spiritomb", "Armaldo", "Cradily"],
+      "17-25": ["Aggron", "Archeops", "Tyranitar"],
+      "26-36": ["Terrakion", "Tyranitar", "Giratina"],
+      "37-50": ["Tyranitar", "Giratina"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ghost"]
   },
   {
     "id": "murky-cave",
@@ -2018,42 +1350,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Ralts",
-        "Poochyena",
-        "Zubat",
-        "Rattata",
-        "Wynaut",
-        "Litwick",
-        "Purrloin"
-      ],
-      "9-16": ["Kirlia", "Gible", "Abra", "Gastly", "Woobat", "Drowzee"],
-      "17-25": [
-        "Gothorita",
-        "Kadabra",
-        "Haunter",
-        "Mightyena",
-        "Sneasel",
-        "Misdreavus"
-      ],
-      "26-36": ["Skuntank", "Spiritomb", "Musharna", "Gothitelle", "Mismagius"],
-      "37-50": ["Gallade", "Gardevoir", "Dusknoir", "Umbreon", "Crobat"]
+      "1-8": ["Litwick", "Purrloin", "Sandile", "Duskull", "Shuppet", "Deino", "Yamask"],
+      "9-16": ["Stunky", "Zorua", "Nuzleaf", "Scraggy", "Krokorok", "Lampent"],
+      "17-25": ["Vullaby", "Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "37-50": ["Skuntank", "Shiftry", "Cofagrigus", "Mismagius", "Gengar"]
     },
     "leaders": {
-      "1-8": ["Gothita", "Munna", "Duskull", "Shuppet"],
-      "9-16": ["Stunky", "Houndour", "Zorua", "Drifloon"],
-      "17-25": ["Liepard", "Banette", "Dusclops"],
-      "26-36": ["Drifblim", "Gengar", "Honchkrow"],
-      "37-50": ["Darkrai", "Giratina"]
+      "1-8": ["Rotom", "Liepard", "Banette", "Absol"],
+      "9-16": ["Scrafty", "Drapion", "Zoroark", "Chandelure"],
+      "17-25": ["Chandelure", "Umbreon", "Hydreigon"],
+      "26-36": ["Umbreon", "Darkrai", "Hydreigon"],
+      "37-50": ["Darkrai", "Hydreigon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ghost", "dark"]
   },
   {
     "id": "rock-aegis-cave",
@@ -2069,42 +1387,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Makuhita",
-        "Whismur",
-        "Zubat",
-        "Rattata",
-        "Diglett",
-        "Meditite"
-      ],
-      "9-16": ["Beldum", "Deino", "Geodude", "Larvitar", "Ferroseed", "Axew"],
-      "17-25": [
-        "Mawile",
-        "Sableye",
-        "Fraxure",
-        "Pupitar",
-        "Dunsparce",
-        "Metang"
-      ],
-      "26-36": ["Durant", "Ferrothorn", "Exploud", "Bastiodon", "Golem"],
-      "37-50": ["Gigalith", "Aggron", "Crobat", "Haxorus", "Hydreigon"]
+      "1-8": ["Wooper", "Diglett", "Nincada", "Roggenrola", "Barboach", "Baltoy", "Golett"],
+      "9-16": ["Cubone", "Hippopotas", "Phanpy", "Shieldon", "Kabuto", "Omanyte"],
+      "17-25": ["Boldore", "Marshtomp", "Corsola", "Gabite", "Pupitar", "Marowak"],
+      "26-36": ["Dugtrio", "Marowak", "Piloswine", "Whiscash", "Gastrodon"],
+      "37-50": ["Golurk", "Bastiodon", "Kabutops", "Omastar", "Donphan"]
     },
     "leaders": {
-      "1-8": ["Roggenrola", "Chingling", "Riolu", "Sandile"],
-      "9-16": ["Cubone", "Aron", "Cranidos", "Shieldon"],
-      "17-25": ["Zweilous", "Dugtrio", "Absol"],
-      "26-36": ["Rampardos", "Shuckle", "Steelix"],
-      "37-50": ["Tyranitar", "Terrakion"]
+      "1-8": ["Quagsire", "Lunatone", "Solrock", "Whiscash"],
+      "9-16": ["Bastiodon", "Kabutops", "Omastar", "Claydol"],
+      "17-25": ["Swampert", "Garchomp", "Tyranitar"],
+      "26-36": ["Terrakion", "Garchomp", "Landorus"],
+      "37-50": ["Landorus", "Groudon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ground"]
   },
   {
     "id": "magma-caves",
@@ -2120,49 +1424,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Zubat",
-        "Slugma",
-        "Diglett",
-        "Litwick",
-        "Vulpix",
-        "Geodude",
-        "Numel"
-      ],
-      "9-16": [
-        "Numel",
-        "Tepig",
-        "Charmander",
-        "Chimchar",
-        "Cyndaquil",
-        "Darumaka"
-      ],
-      "17-25": [
-        "Lampent",
-        "Charmeleon",
-        "Quilava",
-        "Sudowoodo",
-        "Pignite",
-        "Magcargo"
-      ],
-      "26-36": ["Darmanitan", "Heatmor", "Weezing", "Magmar", "Houndoom"],
-      "37-50": ["Flareon", "Charizard", "Typhlosion", "Magmortar", "Volcarona"]
+      "1-8": ["Slugma", "Diglett", "Litwick", "Sandile", "Sandshrew", "Golett", "Numel"],
+      "9-16": ["Darumaka", "Drilbur", "Houndour", "Growlithe", "Krokorok", "Lampent"],
+      "17-25": ["Charmeleon", "Quilava", "Gabite", "Ponyta", "Pignite", "Dugtrio"],
+      "26-36": ["Magcargo", "Piloswine", "Camerupt", "Torkoal", "Darmanitan"],
+      "37-50": ["Darmanitan", "Golurk", "Magmar", "Houndoom", "Rapidash"]
     },
     "leaders": {
-      "1-8": ["Charmander", "Cyndaquil", "Drilbur", "Aron"],
-      "9-16": ["Houndour", "Koffing", "Larvesta", "Magby"],
-      "17-25": ["Camerupt", "Solrock", "Torkoal"],
-      "26-36": ["Ninetales", "Shuckle", "Steelix"],
-      "37-50": ["Heatran", "Reshiram"]
+      "1-8": ["Magcargo", "Sandslash", "Camerupt", "Torkoal"],
+      "9-16": ["Heatmor", "Claydol", "Donphan", "Houndoom"],
+      "17-25": ["Emboar", "Arcanine", "Garchomp"],
+      "26-36": ["Entei", "Heatran", "Victini"],
+      "37-50": ["Landorus", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fire", "ground"]
   },
   {
     "id": "northern-desert",
@@ -2178,42 +1461,28 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Poochyena",
-        "Makuhita",
-        "Whismur",
-        "Patrat",
-        "Spearow",
-        "Nidoran_M",
-        "Nidoran_F"
-      ],
-      "9-16": [
-        "Baltoy",
-        "Sandshrew",
-        "Hippopotas",
-        "Phanpy",
-        "Skorupi",
-        "Cacnea"
-      ],
-      "17-25": ["Vullaby", "Archen", "Medicham", "Marowak", "Gligar", "Arbok"],
-      "26-36": ["Scrafty", "Sigilyph", "Claydol", "Donphan", "Drapion"],
-      "37-50": ["Krookodile", "Flygon", "Hippowdon", "Lucario", "Crobat"]
+      "1-8": ["Wooper", "Swinub", "Purrloin", "Barboach", "Trapinch", "Gible", "Carvanha"],
+      "9-16": ["Stunky", "Zorua", "Vibrava", "Krokorok", "Palpitoad", "Onix"],
+      "17-25": ["Sableye", "Marshtomp", "Murkrow", "Gabite", "Pupitar", "Zweilous"],
+      "26-36": ["Mightyena", "Marowak", "Gligar", "Quagsire", "Sneasel"],
+      "37-50": ["Absol", "Skuntank", "Spiritomb", "Claydol", "Drapion"]
     },
     "leaders": {
-      "1-8": ["Riolu", "Ekans", "Trapinch", "Sandile"],
-      "9-16": ["Vibrava", "Scraggy", "Krokorok", "Nidorino"],
-      "17-25": ["Sandslash", "Maractus", "Cacturne"],
-      "26-36": ["Nidoking", "Gliscor", "Mandibuzz"],
-      "37-50": ["Rhyperior", "Salamence"]
+      "1-8": ["Quagsire", "Liepard", "Sharpedo", "Whiscash"],
+      "9-16": ["Houndoom", "Seismitoad", "Steelix", "Krookodile"],
+      "17-25": ["Swampert", "Hydreigon", "Tyranitar"],
+      "26-36": ["Swampert", "Darkrai", "Landorus"],
+      "37-50": ["Darkrai", "Garchomp"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ground", "dark"]
   },
   {
     "id": "great-canyon",
@@ -2229,42 +1498,67 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Poochyena",
-        "Makuhita",
-        "Patrat",
-        "Spearow",
-        "Nidoran_M",
-        "Nidoran_F",
-        "Riolu"
-      ],
-      "9-16": [
-        "Baltoy",
-        "Sandshrew",
-        "Cubone",
-        "Hippopotas",
-        "Skorupi",
-        "Cacnea"
-      ],
-      "17-25": ["Vullaby", "Archen", "Sudowoodo", "Marowak", "Gligar", "Arbok"],
-      "26-36": ["Scrafty", "Claydol", "Drapion", "Machamp", "Nidoking"],
-      "37-50": ["Aerodactyl", "Krookodile", "Flygon", "Hippowdon", "Rhyperior"]
+      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Trapinch", "Sandshrew", "Numel"],
+      "9-16": ["Cubone", "Hippopotas", "Phanpy", "Vibrava", "Cranidos", "Anorith"],
+      "17-25": ["Onix", "Archen", "Marshtomp", "Gabite", "Dugtrio", "Marowak"],
+      "26-36": ["Marowak", "Piloswine", "Sandslash", "Camerupt", "Whiscash"],
+      "37-50": ["Golurk", "Armaldo", "Golem", "Rampardos", "Donphan"]
     },
     "leaders": {
-      "1-8": ["Ekans", "Bonsly", "Trapinch", "Sandile"],
-      "9-16": ["Vibrava", "Scraggy", "Rufflet", "Krokorok"],
-      "17-25": ["Sandslash", "Maractus", "Cacturne"],
-      "26-36": ["Braviary", "Gliscor", "Mandibuzz"],
-      "37-50": ["Archeops", "Salamence"]
+      "1-8": ["Quagsire", "Sandslash", "Camerupt", "Lunatone"],
+      "9-16": ["Relicanth", "Armaldo", "Rampardos", "Claydol"],
+      "17-25": ["Swampert", "Archeops", "Garchomp"],
+      "26-36": ["Terrakion", "Garchomp", "Landorus"],
+      "37-50": ["Garchomp", "Groudon"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "ground"]
+  },
+  {
+    "id": "guild's-maze",
+    "name": "Laberinto del Gremio",
+    "tileset": "tiled/tilesets/Guild's Maze.png",
+    "terrain": "water",
+    "mediumFrequency": 0.23,
+    "level": 5,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 0,
+      "habitaciones": 0,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Nidoran_M", "Nidoran_F", "Ekans", "Bagon", "Dratini", "Gulpin", "Trubbish"],
+      "9-16": ["Axew", "Grimer", "Unown", "Koffing", "Nidorina", "Nidorino"],
+      "17-25": ["Minun", "Fraxure", "Castform", "Dragonair", "Shelgon", "Misdreavus"],
+      "26-36": ["Arbok", "Seviper", "Swalot", "Garbodor", "Manectric"],
+      "37-50": ["Garbodor", "Raichu", "Electabuzz", "Weezing", "Muk"]
+    },
+    "leaders": {
+      "1-8": ["Arbok", "Seviper", "Swalot", "Garbodor"],
+      "9-16": ["Weezing", "Muk", "Nidoking", "Nidoqueen"],
+      "17-25": ["Haxorus", "Dragonite", "Salamence"],
+      "26-36": ["Raikou", "Deoxys", "Salamence"],
+      "37-50": ["Latios", "Mew"]
+    },
+    "paletteStepMs": 200,
+    "sparkleStepMs": 100,
+    "_probabilidadPorOferta": {
+      "1-8": "1.004%",
+      "9-16": "1.201%",
+      "17-25": "1.998%",
+      "26-36": "4.690%",
+      "37-50": "2.121%"
+    },
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": []
   },
   {
     "id": "mt.-faraway",
@@ -2280,42 +1574,28 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Makuhita",
-        "Combee",
-        "Togepi",
-        "Hoppip",
-        "Pidgey",
-        "Hoothoot",
-        "Ledyba"
-      ],
-      "9-16": ["Bagon", "Sandshrew", "Machop", "Chimchar", "Natu", "Phanpy"],
-      "17-25": [
-        "Archen",
-        "Machoke",
-        "Medicham",
-        "Sudowoodo",
-        "Chimecho",
-        "Hitmonlee"
-      ],
-      "26-36": ["Staraptor", "Drifblim", "Donphan", "Machamp", "Braviary"],
-      "37-50": ["Lucario", "Emboar", "Infernape", "Arcanine", "Archeops"]
+      "1-8": ["Tyrogue", "Hoothoot", "Ledyba", "Taillow", "Wingull", "Mankey", "Delibird"],
+      "9-16": ["Natu", "Woobat", "Skiploom", "Drifloon", "Pidgeotto", "Rufflet"],
+      "17-25": ["Ledian", "Beautifly", "Butterfree", "Archen", "Togetic", "Swoobat"],
+      "26-36": ["Pelipper", "Hitmonchan", "Hitmonlee", "Jumpluff", "Xatu"],
+      "37-50": ["Pidgeot", "Toxicroak", "Drifblim", "Heracross", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Taillow", "Cottonee", "Meditite", "Bonsly"],
-      "9-16": ["Spoink", "Growlithe", "Mienfoo", "Rufflet"],
-      "17-25": ["Hitmontop", "Skarmory", "Grumpig"],
-      "26-36": ["Gliscor", "Mandibuzz", "Mienshao"],
-      "37-50": ["Latios", "Ho_Oh"]
+      "1-8": ["Noctowl", "Hitmontop", "Primeape", "Swellow"],
+      "9-16": ["Altaria", "Sigilyph", "Drifblim", "Braviary"],
+      "17-25": ["Gyarados", "Togekiss", "Archeops"],
+      "26-36": ["Thundurus", "Tornadus", "Dragonite"],
+      "37-50": ["Salamence", "Lugia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.758%",
-      "9-16": "0.903%",
-      "17-25": "1.522%",
-      "26-36": "3.766%",
-      "37-50": "1.712%"
+      "1-8": "0.772%",
+      "9-16": "0.924%",
+      "17-25": "1.537%",
+      "26-36": "3.608%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fighting", "flying"]
   },
   {
     "id": "burning-mountain",
@@ -2334,24 +1614,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Darmanitan", "Heatmor", "Rhydon", "Weezing", "Magmar"],
-      "37-50": ["Flareon", "Charizard", "Infernape", "Typhlosion", "Magmortar"]
+      "26-36": ["Pignite", "Lunatone", "Solrock", "Torkoal", "Darmanitan"],
+      "37-50": ["Ponyta", "Magcargo", "Camerupt", "Torkoal", "Darmanitan"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Houndoom", "Ninetales", "Steelix"],
-      "37-50": ["Volcarona", "Heatran"]
+      "26-36": ["Entei", "Heatran", "Victini"],
+      "37-50": ["Heatran", "Victini"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "1.934%",
-      "37-50": "3.334%"
+      "26-36": "1.852%",
+      "37-50": "3.177%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fire", "rock"]
   },
   {
     "id": "empty-chasm",
@@ -2370,14 +1651,14 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Skuntank", "Hypno", "Spiritomb", "Drifblim", "Gengar"],
-      "37-50": ["Chandelure", "Dusknoir", "Espeon", "Umbreon", "Hydreigon"]
+      "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "37-50": ["Cofagrigus", "Spiritomb", "Mismagius", "Drapion", "Gengar"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Honchkrow", "Weavile", "Zoroark"],
+      "26-36": ["Umbreon", "Darkrai", "Giratina"],
       "37-50": ["Darkrai", "Giratina"]
     },
     "wallMaterial": "void",
@@ -2385,10 +1666,48 @@
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.993%",
-      "37-50": "6.494%"
+      "26-36": "0.951%",
+      "37-50": "6.188%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ghost", "dark"]
+  },
+  {
+    "id": "wish-cave",
+    "name": "Cueva Deseo",
+    "tileset": "tiled/tilesets/Wish Cave.png",
+    "terrain": "water",
+    "mediumFrequency": 0.23,
+    "level": 7,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 0,
+      "habitaciones": 0,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Arbok", "Granbull", "Purugly", "Hitmonlee", "Hitmontop", "Primeape", "Seviper", "Zangoose", "Stantler", "Swalot", "Garbodor", "Manectric"],
+      "37-50": ["Seviper", "Swalot", "Garbodor", "Druddigon", "Raichu", "Electabuzz", "Electrode", "Kangaskhan", "Weezing", "Alakazam", "Muk", "Ursaring"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Azelf", "Cresselia", "Mesprit", "Raikou", "Uxie", "Mew"],
+      "37-50": ["Deoxys", "Jirachi", "Latias", "Latios", "Manaphy", "Mew"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "0.951%",
+      "37-50": "6.188%"
+    },
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": []
   },
   {
     "id": "ice-aegis-cave",
@@ -2407,24 +1726,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Froslass", "Glalie", "Altaria", "Abomasnow", "Ursaring"],
-      "37-50": ["Cryogonal", "Glaceon", "Empoleon", "Mamoswine", "Walrein"]
+      "26-36": ["Piloswine", "Jynx", "Dewgong", "Froslass", "Glalie"],
+      "37-50": ["Relicanth", "Abomasnow", "Bastiodon", "Golem", "Omastar"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Beartic", "Braviary", "Weavile"],
-      "37-50": ["Vanilluxe", "Kyurem"]
+      "26-36": ["Terrakion", "Tyranitar", "Kyurem"],
+      "37-50": ["Tyranitar", "Kyurem"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.993%",
-      "37-50": "6.494%"
+      "26-36": "0.951%",
+      "37-50": "6.188%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ice", "rock"]
   },
   {
     "id": "sky-island",
@@ -2443,24 +1763,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Pidgeot", "Whimsicott", "Staraptor", "Altaria", "Tauros"],
-      "37-50": ["Yanmega", "Luxray", "Snorlax", "Togekiss", "Dragonite"]
+      "26-36": ["Noctowl", "Golbat", "Swellow", "Ninjask", "Tropius"],
+      "37-50": ["Druddigon", "Mantine", "Altaria", "Sigilyph", "Scyther"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Drifblim", "Ampharos", "Braviary"],
-      "37-50": ["Tornadus", "Rayquaza"]
+      "26-36": ["Tornadus", "Latias", "Latios"],
+      "37-50": ["Latias", "Latios"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.993%",
-      "37-50": "6.494%"
+      "26-36": "0.951%",
+      "37-50": "6.188%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["flying", "dragon"]
   },
   {
     "id": "deep-sea",
@@ -2479,24 +1800,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Octillery", "Gorebyss", "Huntail", "Relicanth", "Armaldo"],
-      "37-50": ["Tentacruel", "Starmie", "Cloyster", "Lapras", "Kingdra"]
+      "26-36": ["Qwilfish", "Jynx", "Basculin", "Sharpedo", "Alomomola"],
+      "37-50": ["Octillery", "Slowking", "Golduck", "Politoed", "Wailord"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Cradily", "Omastar", "Wailord"],
-      "37-50": ["Kyogre", "Lugia"]
+      "26-36": ["Suicune", "Manaphy", "Kyurem"],
+      "37-50": ["Manaphy", "Kyogre"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.993%",
-      "37-50": "6.494%"
+      "26-36": "0.951%",
+      "37-50": "6.188%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["water", "ice"]
   },
   {
     "id": "relic",
@@ -2515,24 +1837,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Cofagrigus", "Golurk", "Beheeyem", "Gothitelle", "Sigilyph"],
-      "37-50": ["Porygon2", "Espeon", "Lucario", "Porygon_Z", "Togekiss"]
+      "26-36": ["Chimecho", "Dusclops", "Girafarig", "Jynx", "Mr_Mime"],
+      "37-50": ["Rotom", "Mr_Mime", "Grumpig", "Xatu", "Froslass"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Alakazam", "Bronzong", "Claydol"],
-      "37-50": ["Latias", "Dialga"]
+      "26-36": ["Cresselia", "Uxie", "Latias"],
+      "37-50": ["Deoxys", "Mew"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.993%",
-      "37-50": "6.494%"
+      "26-36": "0.951%",
+      "37-50": "6.188%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["psychic", "ghost"]
   },
   {
     "id": "spacial-cliffs",
@@ -2551,24 +1874,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Clefable", "Cofagrigus", "Golurk", "Beheeyem", "Musharna"],
-      "37-50": ["Porygon2", "Chandelure", "Porygon_Z", "Togekiss", "Metagross"]
+      "26-36": ["Noctowl", "Masquerain", "Ninjask", "Dodrio", "Grumpig"],
+      "37-50": ["Hypno", "Beheeyem", "Gothitelle", "Reuniclus", "Alakazam"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Reuniclus", "Sigilyph", "Alakazam"],
-      "37-50": ["Palkia", "Zekrom"]
+      "26-36": ["Cresselia", "Deoxys", "Mew"],
+      "37-50": ["Latias", "Latios"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.510%",
-      "37-50": "3.334%"
+      "26-36": "0.488%",
+      "37-50": "3.177%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["psychic", "flying"]
   },
   {
     "id": "faraway-crater",
@@ -2587,60 +1911,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Clefable", "Heatmor", "Beheeyem", "Rhydon", "Exploud"],
-      "37-50": ["Aerodactyl", "Gigalith", "Garchomp", "Metagross", "Tyranitar"]
+      "26-36": ["Klang", "Lunatone", "Forretress", "Magneton", "Skarmory"],
+      "37-50": ["Durant", "Relicanth", "Ferrothorn", "Escavalier", "Bronzong"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Golem", "Shuckle", "Excadrill"],
-      "37-50": ["Deoxys", "Jirachi"]
+      "26-36": ["Cobalion", "Genesect", "Jirachi"],
+      "37-50": ["Heatran", "Jirachi"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.510%",
-      "37-50": "3.334%"
+      "26-36": "0.488%",
+      "37-50": "3.177%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
-  },
-  {
-    "id": "wish-cave",
-    "name": "Cueva Deseo",
-    "tileset": "tiled/tilesets/Wish Cave.png",
-    "terrain": "water",
-    "mediumFrequency": 0.23,
-    "level": 8,
-    "canCross": ["swim", "fly"],
-    "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
-      "cruces": 0
-    },
-    "wild": {
-      "1-8": [],
-      "9-16": [],
-      "17-25": [],
-      "26-36": ["Cofagrigus", "Hypno", "Beheeyem", "Musharna", "Gothitelle"],
-      "37-50": ["Gallade", "Chandelure", "Espeon", "Lucario", "Porygon_Z"]
-    },
-    "leaders": {
-      "1-8": [],
-      "9-16": [],
-      "17-25": [],
-      "26-36": ["Reuniclus", "Sigilyph", "Alakazam"],
-      "37-50": ["Jirachi", "Mewtwo"]
-    },
-    "_probabilidadPorOferta": {
-      "1-8": "0.000%",
-      "9-16": "0.000%",
-      "17-25": "0.000%",
-      "26-36": "0.510%",
-      "37-50": "3.334%"
-    },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["rock", "steel"]
   },
   {
     "id": "dark-ice-mountain-peak",
@@ -2659,24 +1948,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Froslass", "Glalie", "Clefable", "Altaria", "Abomasnow"],
-      "37-50": ["Cryogonal", "Glaceon", "Mamoswine", "Walrein", "Vanilluxe"]
+      "26-36": ["Sneasel", "Jynx", "Solrock", "Dewgong", "Glalie"],
+      "37-50": ["Relicanth", "Abomasnow", "Armaldo", "Cradily", "Kabutops"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Ursaring", "Beartic", "Weavile"],
-      "37-50": ["Dragonite", "Kyurem"]
+      "26-36": ["Terrakion", "Tyranitar", "Kyurem"],
+      "37-50": ["Tyranitar", "Kyurem"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.510%",
-      "37-50": "3.334%"
+      "26-36": "0.488%",
+      "37-50": "3.177%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ice", "rock"]
   },
   {
     "id": "hidden-land",
@@ -2695,24 +1985,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Ambipom", "Druddigon", "Scolipede", "Armaldo", "Cradily"],
-      "37-50": ["Aerodactyl", "Haxorus", "Dragonite", "Garchomp", "Hydreigon"]
+      "26-36": ["Carnivine", "Chimecho", "Girafarig", "Tropius", "Maractus"],
+      "37-50": ["Beheeyem", "Musharna", "Gothitelle", "Reuniclus", "Alakazam"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Escavalier", "Kabutops", "Omastar"],
-      "37-50": ["Mew", "Regigigas"]
+      "26-36": ["Azelf", "Mesprit", "Mewtwo"],
+      "37-50": ["Deoxys", "Mew"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.510%",
-      "37-50": "3.334%"
+      "26-36": "0.488%",
+      "37-50": "3.177%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["psychic", "grass"]
   },
   {
     "id": "dark-crater",
@@ -2731,24 +2022,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Darmanitan", "Heatmor", "Spiritomb", "Magmar", "Houndoom"],
-      "37-50": ["Emboar", "Charizard", "Typhlosion", "Magmortar", "Volcarona"]
+      "26-36": ["Liepard", "Sharpedo", "Absol", "Crawdaunt", "Skuntank"],
+      "37-50": ["Heatmor", "Magmar", "Rapidash", "Honchkrow", "Weavile"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Honchkrow", "Ninetales", "Zoroark"],
-      "37-50": ["Heatran", "Groudon"]
+      "26-36": ["Darkrai", "Heatran", "Victini"],
+      "37-50": ["Ho_Oh", "Reshiram"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.262%",
-      "37-50": "1.712%"
+      "26-36": "0.251%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["fire", "dark"]
   },
   {
     "id": "meteor-cave",
@@ -2767,24 +2059,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Clefable", "Cofagrigus", "Hypno", "Beheeyem", "Musharna"],
-      "37-50": ["Porygon2", "Gallade", "Chandelure", "Porygon_Z", "Metagross"]
+      "26-36": ["Chimecho", "Girafarig", "Jynx", "Mr_Mime", "Grumpig"],
+      "37-50": ["Beheeyem", "Musharna", "Gothitelle", "Sigilyph", "Alakazam"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Reuniclus", "Alakazam", "Bronzong"],
-      "37-50": ["Deoxys", "Arceus"]
+      "26-36": ["Azelf", "Mesprit", "Uxie"],
+      "37-50": ["Deoxys", "Mew"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.262%",
-      "37-50": "1.712%"
+      "26-36": "0.251%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["psychic", "rock"]
   },
   {
     "id": "doomed-tower",
@@ -2803,24 +2096,25 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Golurk", "Hypno", "Spiritomb", "Musharna", "Gothitelle"],
-      "37-50": ["Porygon2", "Chandelure", "Dusknoir", "Togekiss", "Metagross"]
+      "26-36": ["Vullaby", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "37-50": ["Spiritomb", "Bisharp", "Mismagius", "Drifblim", "Gengar"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Reuniclus", "Claydol", "Gengar"],
-      "37-50": ["Cresselia", "Mew"]
+      "26-36": ["Umbreon", "Darkrai", "Giratina"],
+      "37-50": ["Darkrai", "Giratina"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.262%",
-      "37-50": "1.712%"
+      "26-36": "0.251%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["ghost", "dark"]
   },
   {
     "id": "temporal-tower",
@@ -2839,23 +2133,24 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Cofagrigus", "Golurk", "Beheeyem", "Gothitelle", "Reuniclus"],
-      "37-50": ["Porygon2", "Espeon", "Lucario", "Togekiss", "Metagross"]
+      "26-36": ["Dragonair", "Klang", "Forretress", "Magneton", "Skarmory"],
+      "37-50": ["Durant", "Druddigon", "Ferrothorn", "Altaria", "Escavalier"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Sigilyph", "Bronzong", "Claydol"],
-      "37-50": ["Dialga", "Mewtwo"]
+      "26-36": ["Jirachi", "Latias", "Latios"],
+      "37-50": ["Latias", "Latios"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.262%",
-      "37-50": "1.712%"
+      "26-36": "0.251%",
+      "37-50": "1.631%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma."
+    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
+    "encounterTypes": ["steel", "dragon"]
   }
 ]

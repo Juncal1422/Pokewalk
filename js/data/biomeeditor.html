@@ -24,7 +24,8 @@ function commit(){
   for(const key of ['wild','leaders']){
     const names=[...new Set(field(key).value.split(/[\n,]/).map(n=>n.trim()).filter(Boolean))];
     const index=bands.indexOf(band);
-    const count=row.level>5 && index<3?0:(key==='wild'?[7,6,6,5,5]:[4,4,3,3,2])[index];
+    const defaults=key==='wild'?[7,6,6,5,5]:[4,4,3,3,2];
+    const count=row.level>5 && index<3 ? 0 : row.id==='wish-cave' ? (key==='wild'?12:6) : defaults[index];
     if(names.length!==count)throw Error('Se necesitan '+count+' especies en '+key+'.');
     if(names.some(n=>species&&!species.has(n)))throw Error('Lista vacía o especie desconocida.');
     row[key][band]=names;

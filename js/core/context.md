@@ -443,3 +443,10 @@ Pico afilado usa la fila (dirección + 2) módulo 8 de peck. Umbrío dibuja shad
 El juego dibuja las espinas desde effects.png. Tras editar spine.png, regenera el atlas con python tools/build_effects.py antes de publicar.
 
 Las animaciones de ataque usan siempre la cadencia visual de Velocidad de ataque 60 para cada tipo de combatiente. triggerAttack comparte el reloj de recuperación entre el jugador y la IA. El atributo modifica la pausa entre ataques, con 250 ms para el jugador, 500 ms para líderes y 750 ms para salvajes a 60.
+
+
+### Progresión de familias y fuerza de líderes
+
+Los encuentros ordinarios de cada bioma usan al menos uno de sus dos encounterTypes. La Playa de Plomo admite especies Agua y una selección de familias Acero. El Laberinto del Gremio (nivel 5, peso de oferta ×1,30) y Cueva Deseo (nivel 7) admiten cualquier tipo y priorizan especies con pocos hábitats compatibles. Cueva Deseo tiene 12 salvajes y seis líderes en cada uno de sus dos bloques activos.
+
+Cada evolución salvaje tiene una forma previa en un bloque anterior del catálogo. Un líder puede tener su preevolución en un bloque anterior o entre los salvajes de su propio bioma y bloque. El líder siempre es una forma terminal, con ≥100 BST sobre el salvaje más fuerte del mismo bloque. Se conserva ese margen en los biomas con líderes de reliquia y se reserva al menos un líder legendario o mítico por bloque activo en los biomas de nivel 7 o superior. El reparto usa las franjas de BST como guía de potencia y favorece más repeticiones para beneficios con pocos donantes. Las especies pendientes se anotan en sin-encuentro.md.
