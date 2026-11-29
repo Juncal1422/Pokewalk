@@ -568,10 +568,26 @@ export function useActive(slot) {
     effect('fangaround', player.x, player.y, 560).follow = player;
 }
 
+// Distancias en píxeles del mapa por milisegundo de simulación.
+const projectileSpeeds = {
+  iron_bomb: 50 / (520 / 1.5),
+  bone_throw: 50 / (520 / 1.5),
+  watergun: 25 / (520 / 1.5),
+  fire_spike: 25 / (520 / 1.5),
+  rock_throw: 0.10,
+  flare: 0.12,
+  spine: 32 / (1360 / 1.5),
+};
+
+function setProjectileTravel(projectile, owner) {
+  projectile.speed = projectileSpeeds[projectile.kind]
+    * (1 + actorRule(owner, 'projectileBonus'));
+  projectile.ms = projectile.reach / projectile.speed;
+}
+
 // Fija el origen, alcance y daño del proyectil en el instante del disparo.
 function launchFlare(owner, directionIndex) {
   const projectile = effect('flare', owner.x, owner.y, 750, directionIndex);
-  projectile.ms /= 1.5 * (1 + actorRule(owner, 'projectileBonus'));
   const fiery = game.pokemon.get(owner.dex).types.includes('fire');
   Object.assign(projectile, {
     owner,
@@ -581,6 +597,7 @@ function launchFlare(owner, directionIndex) {
     element: 'fire',
     damage: Math.round(owner.stats.attack * (fiery ? 1.5 : 1)),
   });
+  setProjectileTravel(projectile, owner);
 }
 
 // Solo los efectos tipados consultan afinidades. Los dos tipos defensivos
@@ -731,7 +748,6 @@ export function attackTint(element) {
 export function releaseSpines(owner) {
   for (let directionIndex = 0; directionIndex < 8; directionIndex++) {
     const projectile = effect('spine', owner.x, owner.y, 680, directionIndex);
-    projectile.ms /= 1.5 * (1 + actorRule(owner, 'projectileBonus'));
     Object.assign(projectile, {
       owner,
       originX: owner.x,
@@ -739,6 +755,7 @@ export function releaseSpines(owner) {
       reach: 32,
       damage: Math.max(1, Math.round(owner.stats.defense * 0.1)),
     });
+    setProjectileTravel(projectile, owner);
   }
 }
 
@@ -806,7 +823,6 @@ export function knockback(owner, target, steps) {
 // Un ataque a distancia sustituye al contacto. El primer cuerpo absorbe el proyectil.
 export function launchWeapon(owner, kind) {
   const projectile = effect(kind, owner.x, owner.y, 260, owner.dir, owner);
-  projectile.ms /= 1.5 * (1 + actorRule(owner, 'projectileBonus'));
   const relicShot = ['bone_throw', 'iron_bomb'].includes(kind);
   Object.assign(projectile, {
     owner,
@@ -823,6 +839,7 @@ export function launchWeapon(owner, kind) {
     weapon: true,
     relicShot,
   });
+  setProjectileTravel(projectile, owner);
   if (kind === 'bone_throw') {
     projectile.spinStart = projectile.start;
     owner.boneInFlight = projectile;
@@ -855,7 +872,7 @@ function advanceBone(fx, fraction, now) {
     vy = destY - fx.y,
     length = Math.hypot(vx, vy);
   const step = fx.returning
-    ? Math.min(length, (fx.reach * (now - fx.lastStep)) / fx.ms)
+    ? Math.min(length, fx.speed * (now - fx.lastStep))
     : length;
   for (const target of game.entities) {
     if (
@@ -1035,6 +1052,7 @@ function releaseSpecial(owner, id) {
       owner,
       dir: owner.dir,
       step: config.eruptionStep,
+      speed: 0.065,
       damage: config.power * owner.stats.attack,
       hit: new Set(),
     };
@@ -1314,7 +1332,7 @@ export function tickAbilities() {
     if (
       visualEffect.chain &&
       !visualEffect.chained &&
-      lifetimeFraction >= 1 / effectSheets.erupt.columns
+      simulationTime - visualEffect.start >= visualEffect.chain.step / visualEffect.chain.speed
     ) {
       visualEffect.chained = true;
       const chain = visualEffect.chain,
