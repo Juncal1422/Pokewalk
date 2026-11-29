@@ -1764,12 +1764,12 @@
     "wild": {
       "1-8": [
         "Slugma",
-        "Nincada",
-        "Litwick",
         "Vulpix",
-        "Baltoy",
-        "Sandshrew",
-        "Numel"
+        "Numel",
+        "Magby",
+        "Tepig",
+        "Charmander",
+        "Sandshrew"
       ],
       "9-16": [
         "Charmander",
@@ -1777,24 +1777,24 @@
         "Cubone",
         "Houndour",
         "Growlithe",
-        "Lampent"
+        "Rhyhorn"
       ],
       "17-25": [
         "Charmeleon",
-        "Monferno",
         "Quilava",
-        "Gabite",
         "Ponyta",
-        "Marowak"
+        "Marowak",
+        "Rhydon",
+        "Pignite"
       ],
-      "26-36": ["Marowak", "Magcargo", "Piloswine", "Camerupt", "Darmanitan"],
-      "37-50": ["Rhydon", "Magmar", "Claydol", "Houndoom", "Rapidash"]
+      "26-36": ["Marowak", "Magcargo", "Camerupt", "Darmanitan", "Rhydon"],
+      "37-50": ["Houndoom", "Rapidash", "Rhyperior", "Magmortar", "Emboar"]
     },
     "leaders": {
       "1-8": ["Magcargo", "Sandslash", "Camerupt", "Torkoal"],
       "9-16": ["Heatmor", "Claydol", "Ninetales", "Excadrill"],
       "17-25": ["Charizard", "Arcanine", "Garchomp"],
-      "26-36": ["Entei", "Heatran", "Victini"],
+      "26-36": ["Entei", "Heatran"],
       "37-50": ["Landorus", "Victini"]
     },
     "_probabilidadPorOferta": {
