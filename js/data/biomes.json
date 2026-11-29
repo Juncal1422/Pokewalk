@@ -13,9 +13,24 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Taillow", "Cherubi", "Lillipup", "Budew", "Cottonee", "Petilil", "Slakoth"],
+      "1-8": [
+        "Taillow",
+        "Cherubi",
+        "Lillipup",
+        "Budew",
+        "Cottonee",
+        "Petilil",
+        "Slakoth"
+      ],
       "9-16": ["Snover", "Lombre", "Nuzleaf", "Lileep", "Herdier", "Swadloon"],
-      "17-25": ["Munchlax", "Gloom", "Porygon", "Roselia", "Togetic", "Tangela"],
+      "17-25": [
+        "Munchlax",
+        "Gloom",
+        "Porygon",
+        "Roselia",
+        "Togetic",
+        "Tangela"
+      ],
       "26-36": ["Vigoroth", "Chansey", "Jumpluff", "Ludicolo", "Shiftry"],
       "37-50": ["Ambipom", "Clefable", "Bellossom", "Victreebel", "Vileplume"]
     },
@@ -52,9 +67,31 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Skitty", "Hoothoot", "Spearow", "Taillow", "Paras", "Meowth", "Snubbull"],
-      "9-16": ["Skiploom", "Staravia", "Buneary", "Rufflet", "Loudred", "Lickitung"],
-      "17-25": ["Munchlax", "Weepinbell", "Grovyle", "Ivysaur", "Togetic", "Tangela"],
+      "1-8": [
+        "Skitty",
+        "Hoothoot",
+        "Spearow",
+        "Taillow",
+        "Paras",
+        "Meowth",
+        "Snubbull"
+      ],
+      "9-16": [
+        "Skiploom",
+        "Staravia",
+        "Buneary",
+        "Rufflet",
+        "Loudred",
+        "Lickitung"
+      ],
+      "17-25": [
+        "Munchlax",
+        "Weepinbell",
+        "Grovyle",
+        "Ivysaur",
+        "Togetic",
+        "Tangela"
+      ],
       "26-36": ["Wigglytuff", "Kecleon", "Persian", "Vigoroth", "Lopunny"],
       "37-50": ["Lopunny", "Staraptor", "Exploud", "Victreebel", "Vileplume"]
     },
@@ -89,11 +126,39 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Sunkern", "Hoppip", "Cottonee", "Shroomish", "Bellsprout", "Ferroseed", "Snivy"],
-      "9-16": ["Snover", "Cacnea", "Deerling", "Skiploom", "Lileep", "Swadloon"],
-      "17-25": ["Bayleef", "Grotle", "Grovyle", "Parasect", "Servine", "Wormadam"],
+      "1-8": [
+        "Sunkern",
+        "Hoppip",
+        "Cottonee",
+        "Shroomish",
+        "Bellsprout",
+        "Ferroseed",
+        "Snivy"
+      ],
+      "9-16": [
+        "Snover",
+        "Cacnea",
+        "Deerling",
+        "Skiploom",
+        "Lileep",
+        "Swadloon"
+      ],
+      "17-25": [
+        "Bayleef",
+        "Grotle",
+        "Grovyle",
+        "Parasect",
+        "Servine",
+        "Wormadam"
+      ],
       "26-36": ["Breloom", "Jumpluff", "Tropius", "Cacturne", "Sawsbuck"],
-      "37-50": ["Ferrothorn", "Bellossom", "Victreebel", "Abomasnow", "Leavanny"]
+      "37-50": [
+        "Ferrothorn",
+        "Bellossom",
+        "Victreebel",
+        "Abomasnow",
+        "Leavanny"
+      ]
     },
     "leaders": {
       "1-8": ["Sunflora", "Breloom", "Maractus", "Whimsicott"],
@@ -126,9 +191,31 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Venipede", "Ledyba", "Nincada", "Surskit", "Pineco", "Venonat", "Glameow"],
-      "9-16": ["Clefairy", "Staravia", "Pidgeotto", "Anorith", "Larvesta", "Whirlipede"],
-      "17-25": ["Ledian", "Yanma", "Beautifly", "Beedrill", "Butterfree", "Delcatty"],
+      "1-8": [
+        "Venipede",
+        "Ledyba",
+        "Nincada",
+        "Surskit",
+        "Pineco",
+        "Venonat",
+        "Glameow"
+      ],
+      "9-16": [
+        "Clefairy",
+        "Staravia",
+        "Pidgeotto",
+        "Anorith",
+        "Larvesta",
+        "Whirlipede"
+      ],
+      "17-25": [
+        "Ledian",
+        "Yanma",
+        "Beautifly",
+        "Beedrill",
+        "Butterfree",
+        "Delcatty"
+      ],
       "26-36": ["Linoone", "Audino", "Chansey", "Granbull", "Venomoth"],
       "37-50": ["Pidgeot", "Clefable", "Scolipede", "Tauros", "Scyther"]
     },
@@ -163,9 +250,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Wingull", "Barboach", "Spheal", "Tympole", "Carvanha", "Goldeen", "Finneon"],
-      "9-16": ["Clamperl", "Mantyke", "Drifloon", "Kabuto", "Omanyte", "Poliwhirl"],
-      "17-25": ["Wailmer", "Archen", "Marshtomp", "Murkrow", "Prinplup", "Sealeo"],
+      "1-8": [
+        "Wingull",
+        "Barboach",
+        "Spheal",
+        "Tympole",
+        "Carvanha",
+        "Goldeen",
+        "Finneon"
+      ],
+      "9-16": [
+        "Clamperl",
+        "Mantyke",
+        "Drifloon",
+        "Kabuto",
+        "Omanyte",
+        "Poliwhirl"
+      ],
+      "17-25": [
+        "Wailmer",
+        "Archen",
+        "Marshtomp",
+        "Murkrow",
+        "Prinplup",
+        "Sealeo"
+      ],
       "26-36": ["Azumarill", "Pelipper", "Seadra", "Seaking", "Golbat"],
       "37-50": ["Gorebyss", "Huntail", "Mantine", "Politoed", "Wailord"]
     },
@@ -200,9 +309,31 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Togepi", "Bidoof", "Pidgey", "Rattata", "Patrat", "Minccino", "Doduo"],
-      "9-16": ["Jigglypuff", "Ditto", "Aipom", "Spinda", "Herdier", "Farfetch_d"],
-      "17-25": ["Munchlax", "Togetic", "Bibarel", "Raticate", "Watchog", "Tangela"],
+      "1-8": [
+        "Togepi",
+        "Bidoof",
+        "Pidgey",
+        "Rattata",
+        "Patrat",
+        "Minccino",
+        "Doduo"
+      ],
+      "9-16": [
+        "Jigglypuff",
+        "Ditto",
+        "Aipom",
+        "Spinda",
+        "Herdier",
+        "Farfetch_d"
+      ],
+      "17-25": [
+        "Munchlax",
+        "Togetic",
+        "Bibarel",
+        "Raticate",
+        "Watchog",
+        "Tangela"
+      ],
       "26-36": ["Wigglytuff", "Girafarig", "Zangoose", "Maractus", "Pidgeot"],
       "37-50": ["Ambipom", "Bellossom", "Victreebel", "Vileplume", "Stoutland"]
     },
@@ -237,9 +368,31 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Spinarak", "Pineco", "Sewaddle", "Treecko", "Karrablast", "Bulbasaur", "Chikorita"],
-      "9-16": ["Cascoon", "Kakuna", "Metapod", "Silcoon", "Anorith", "Kricketune"],
-      "17-25": ["Dustox", "Beautifly", "Butterfree", "Ariados", "Grovyle", "Mothim"],
+      "1-8": [
+        "Spinarak",
+        "Pineco",
+        "Sewaddle",
+        "Treecko",
+        "Karrablast",
+        "Bulbasaur",
+        "Chikorita"
+      ],
+      "9-16": [
+        "Cascoon",
+        "Kakuna",
+        "Metapod",
+        "Silcoon",
+        "Anorith",
+        "Kricketune"
+      ],
+      "17-25": [
+        "Dustox",
+        "Beautifly",
+        "Butterfree",
+        "Ariados",
+        "Grovyle",
+        "Mothim"
+      ],
       "26-36": ["Carnivine", "Masquerain", "Ninjask", "Breloom", "Forretress"],
       "37-50": ["Scolipede", "Vileplume", "Armaldo", "Escavalier", "Scyther"]
     },
@@ -274,9 +427,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Burmy", "Petilil", "Ferroseed", "Karrablast", "Turtwig", "Oddish", "Exeggcute"],
-      "9-16": ["Shedinja", "Skorupi", "Snover", "Deerling", "Lombre", "Swadloon"],
-      "17-25": ["Weepinbell", "Yanma", "Beedrill", "Gloom", "Grotle", "Grovyle"],
+      "1-8": [
+        "Burmy",
+        "Petilil",
+        "Ferroseed",
+        "Karrablast",
+        "Turtwig",
+        "Oddish",
+        "Exeggcute"
+      ],
+      "9-16": [
+        "Shedinja",
+        "Skorupi",
+        "Snover",
+        "Deerling",
+        "Lombre",
+        "Swadloon"
+      ],
+      "17-25": [
+        "Weepinbell",
+        "Yanma",
+        "Beedrill",
+        "Gloom",
+        "Grotle",
+        "Grovyle"
+      ],
       "26-36": ["Mothim", "Wormadam", "Tropius", "Sawsbuck", "Ludicolo"],
       "37-50": ["Bellossom", "Victreebel", "Vileplume", "Abomasnow", "Scyther"]
     },
@@ -311,9 +486,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Wingull", "Barboach", "Horsea", "Poliwag", "Remoraid", "Shellder", "Corphish"],
-      "9-16": ["Finneon", "Cacnea", "Lombre", "Nuzleaf", "Palpitoad", "Poliwhirl"],
-      "17-25": ["Marill", "Gloom", "Croconaw", "Marshtomp", "Wartortle", "Dewott"],
+      "1-8": [
+        "Wingull",
+        "Barboach",
+        "Horsea",
+        "Poliwag",
+        "Remoraid",
+        "Shellder",
+        "Corphish"
+      ],
+      "9-16": [
+        "Finneon",
+        "Cacnea",
+        "Lombre",
+        "Nuzleaf",
+        "Palpitoad",
+        "Poliwhirl"
+      ],
+      "17-25": [
+        "Marill",
+        "Gloom",
+        "Croconaw",
+        "Marshtomp",
+        "Wartortle",
+        "Dewott"
+      ],
       "26-36": ["Seadra", "Lumineon", "Cacturne", "Ludicolo", "Shiftry"],
       "37-50": ["Octillery", "Bellossom", "Vileplume", "Politoed", "Wailord"]
     },
@@ -348,9 +545,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Shinx", "Tynamo", "Mareep", "Electrike", "Joltik", "Chinchou", "Deerling"],
+      "1-8": [
+        "Shinx",
+        "Tynamo",
+        "Mareep",
+        "Electrike",
+        "Joltik",
+        "Chinchou",
+        "Deerling"
+      ],
       "9-16": ["Pichu", "Magnemite", "Voltorb", "Elekid", "Luxio", "Flaaffy"],
-      "17-25": ["Pikachu", "Munchlax", "Eelektrik", "Pachirisu", "Plusle", "Togetic"],
+      "17-25": [
+        "Pikachu",
+        "Munchlax",
+        "Eelektrik",
+        "Pachirisu",
+        "Plusle",
+        "Togetic"
+      ],
       "26-36": ["Purugly", "Girafarig", "Lanturn", "Magneton", "Galvantula"],
       "37-50": ["Cinccino", "Galvantula", "Manectric", "Pidgeot", "Lopunny"]
     },
@@ -387,9 +599,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Beldum", "Oshawott", "Mudkip", "Piplup", "Krabby", "Seel", "Shellos"],
-      "9-16": ["Magnemite", "Aron", "Chinchou", "Luvdisc", "Omanyte", "Poliwhirl"],
-      "17-25": ["Wailmer", "Marshtomp", "Prinplup", "Dewott", "Metang", "Lairon"],
+      "1-8": [
+        "Beldum",
+        "Oshawott",
+        "Mudkip",
+        "Piplup",
+        "Krabby",
+        "Seel",
+        "Shellos"
+      ],
+      "9-16": [
+        "Magnemite",
+        "Aron",
+        "Chinchou",
+        "Luvdisc",
+        "Omanyte",
+        "Poliwhirl"
+      ],
+      "17-25": [
+        "Wailmer",
+        "Marshtomp",
+        "Prinplup",
+        "Dewott",
+        "Metang",
+        "Lairon"
+      ],
       "26-36": ["Basculin", "Lanturn", "Magneton", "Dewgong", "Kingler"],
       "37-50": ["Slowbro", "Slowking", "Omastar", "Politoed", "Wailord"]
     },
@@ -424,8 +658,23 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Whismur", "Combee", "Starly", "Zubat", "Ducklett", "Swablu", "Natu"],
-      "9-16": ["Azurill", "Smeargle", "Staravia", "Mantyke", "Loudred", "Vullaby"],
+      "1-8": [
+        "Whismur",
+        "Combee",
+        "Starly",
+        "Zubat",
+        "Ducklett",
+        "Swablu",
+        "Natu"
+      ],
+      "9-16": [
+        "Azurill",
+        "Smeargle",
+        "Staravia",
+        "Mantyke",
+        "Loudred",
+        "Vullaby"
+      ],
       "17-25": ["Archen", "Togetic", "Chatot", "Dunsparce", "Furret", "Gligar"],
       "26-36": ["Masquerain", "Girafarig", "Golbat", "Ninjask", "Porygon2"],
       "37-50": ["Mantine", "Staraptor", "Exploud", "Miltank", "Scyther"]
@@ -461,9 +710,31 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Caterpie", "Wurmple", "Poochyena", "Deino", "Houndour", "Skorupi", "Zorua"],
-      "9-16": ["Joltik", "Stunky", "Nuzleaf", "Pawniard", "Scraggy", "Krokorok"],
-      "17-25": ["Ledian", "Beautifly", "Butterfree", "Ariados", "Mightyena", "Zweilous"],
+      "1-8": [
+        "Caterpie",
+        "Wurmple",
+        "Poochyena",
+        "Deino",
+        "Houndour",
+        "Skorupi",
+        "Zorua"
+      ],
+      "9-16": [
+        "Joltik",
+        "Stunky",
+        "Nuzleaf",
+        "Pawniard",
+        "Scraggy",
+        "Krokorok"
+      ],
+      "17-25": [
+        "Ledian",
+        "Beautifly",
+        "Butterfree",
+        "Ariados",
+        "Mightyena",
+        "Zweilous"
+      ],
       "26-36": ["Illumise", "Sneasel", "Volbeat", "Liepard", "Venomoth"],
       "37-50": ["Galvantula", "Skuntank", "Shiftry", "Scrafty", "Scyther"]
     },
@@ -498,9 +769,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Slugma", "Vulpix", "Tepig", "Charmander", "Chimchar", "Cyndaquil", "Darumaka"],
-      "9-16": ["Torchic", "Houndour", "Growlithe", "Shieldon", "Larvesta", "Magby"],
-      "17-25": ["Archen", "Charmeleon", "Combusken", "Quilava", "Ponyta", "Pignite"],
+      "1-8": [
+        "Slugma",
+        "Vulpix",
+        "Tepig",
+        "Charmander",
+        "Chimchar",
+        "Cyndaquil",
+        "Darumaka"
+      ],
+      "9-16": [
+        "Torchic",
+        "Houndour",
+        "Growlithe",
+        "Shieldon",
+        "Larvesta",
+        "Magby"
+      ],
+      "17-25": [
+        "Archen",
+        "Charmeleon",
+        "Combusken",
+        "Quilava",
+        "Ponyta",
+        "Pignite"
+      ],
       "26-36": ["Pignite", "Magcargo", "Lunatone", "Solrock", "Darmanitan"],
       "37-50": ["Bastiodon", "Golem", "Magmar", "Houndoom", "Rapidash"]
     },
@@ -535,9 +828,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Roggenrola", "Bonsly", "Baltoy", "Cubone", "Drilbur", "Aron", "Phanpy"],
-      "9-16": ["Hippopotas", "Vibrava", "Rhyhorn", "Cranidos", "Shieldon", "Nosepass"],
-      "17-25": ["Boldore", "Archen", "Marshtomp", "Pupitar", "Sudowoodo", "Marowak"],
+      "1-8": [
+        "Roggenrola",
+        "Bonsly",
+        "Baltoy",
+        "Cubone",
+        "Drilbur",
+        "Aron",
+        "Phanpy"
+      ],
+      "9-16": [
+        "Hippopotas",
+        "Vibrava",
+        "Rhyhorn",
+        "Cranidos",
+        "Shieldon",
+        "Nosepass"
+      ],
+      "17-25": [
+        "Boldore",
+        "Archen",
+        "Marshtomp",
+        "Pupitar",
+        "Sudowoodo",
+        "Marowak"
+      ],
       "26-36": ["Lairon", "Piloswine", "Camerupt", "Whiscash", "Gastrodon"],
       "37-50": ["Rhydon", "Bastiodon", "Golem", "Rampardos", "Donphan"]
     },
@@ -572,8 +887,23 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Roggenrola", "Bonsly", "Beldum", "Bronzor", "Geodude", "Klink", "Larvitar"],
-      "9-16": ["Magnemite", "Aron", "Pawniard", "Cranidos", "Shieldon", "Mawile"],
+      "1-8": [
+        "Roggenrola",
+        "Bonsly",
+        "Beldum",
+        "Bronzor",
+        "Geodude",
+        "Klink",
+        "Larvitar"
+      ],
+      "9-16": [
+        "Magnemite",
+        "Aron",
+        "Pawniard",
+        "Cranidos",
+        "Shieldon",
+        "Mawile"
+      ],
       "17-25": ["Boldore", "Graveler", "Archen", "Pupitar", "Metang", "Lairon"],
       "26-36": ["Klang", "Lunatone", "Forretress", "Magneton", "Skarmory"],
       "37-50": ["Durant", "Bisharp", "Bastiodon", "Golem", "Bronzong"]
@@ -609,9 +939,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Diglett", "Nincada", "Sandile", "Sandshrew", "Drilbur", "Hippopotas", "Phanpy"],
+      "1-8": [
+        "Diglett",
+        "Nincada",
+        "Sandile",
+        "Sandshrew",
+        "Drilbur",
+        "Hippopotas",
+        "Phanpy"
+      ],
       "9-16": ["Cubone", "Rhyhorn", "Krokorok", "Kabuto", "Lileep", "Omanyte"],
-      "17-25": ["Archen", "Marshtomp", "Corsola", "Gabite", "Dugtrio", "Marowak"],
+      "17-25": [
+        "Archen",
+        "Marshtomp",
+        "Corsola",
+        "Gabite",
+        "Dugtrio",
+        "Marowak"
+      ],
       "26-36": ["Piloswine", "Sandslash", "Camerupt", "Whiscash", "Gastrodon"],
       "37-50": ["Rhydon", "Cradily", "Kabutops", "Omastar", "Donphan"]
     },
@@ -646,9 +991,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Slugma", "Nincada", "Litwick", "Vulpix", "Sandshrew", "Numel", "Torchic"],
-      "9-16": ["Darumaka", "Drilbur", "Houndour", "Phanpy", "Growlithe", "Lampent"],
-      "17-25": ["Charmeleon", "Combusken", "Monferno", "Quilava", "Gabite", "Ponyta"],
+      "1-8": [
+        "Slugma",
+        "Nincada",
+        "Litwick",
+        "Vulpix",
+        "Sandshrew",
+        "Numel",
+        "Torchic"
+      ],
+      "9-16": [
+        "Darumaka",
+        "Drilbur",
+        "Houndour",
+        "Phanpy",
+        "Growlithe",
+        "Lampent"
+      ],
+      "17-25": [
+        "Charmeleon",
+        "Combusken",
+        "Monferno",
+        "Quilava",
+        "Gabite",
+        "Ponyta"
+      ],
       "26-36": ["Piloswine", "Sandslash", "Camerupt", "Torkoal", "Darmanitan"],
       "37-50": ["Golurk", "Magmar", "Donphan", "Houndoom", "Rapidash"]
     },
@@ -683,9 +1050,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Litwick", "Roggenrola", "Bonsly", "Duskull", "Shuppet", "Yamask", "Gastly"],
+      "1-8": [
+        "Litwick",
+        "Roggenrola",
+        "Bonsly",
+        "Duskull",
+        "Shuppet",
+        "Yamask",
+        "Gastly"
+      ],
       "9-16": ["Aron", "Drifloon", "Cranidos", "Shieldon", "Kabuto", "Lampent"],
-      "17-25": ["Boldore", "Archen", "Haunter", "Pupitar", "Sudowoodo", "Lairon"],
+      "17-25": [
+        "Boldore",
+        "Archen",
+        "Haunter",
+        "Pupitar",
+        "Sudowoodo",
+        "Lairon"
+      ],
       "26-36": ["Misdreavus", "Banette", "Dusclops", "Solrock", "Froslass"],
       "37-50": ["Cofagrigus", "Mismagius", "Rampardos", "Drifblim", "Gengar"]
     },
@@ -721,9 +1103,31 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Kricketot", "Weedle", "Seedot", "Surskit", "Cherubi", "Venonat", "Exeggcute"],
-      "9-16": ["Oddish", "Skorupi", "Cacnea", "Deerling", "Nuzleaf", "Swadloon"],
-      "17-25": ["Kricketune", "Dustox", "Beedrill", "Gloom", "Bayleef", "Grovyle"],
+      "1-8": [
+        "Kricketot",
+        "Weedle",
+        "Seedot",
+        "Surskit",
+        "Cherubi",
+        "Venonat",
+        "Exeggcute"
+      ],
+      "9-16": [
+        "Oddish",
+        "Skorupi",
+        "Cacnea",
+        "Deerling",
+        "Nuzleaf",
+        "Swadloon"
+      ],
+      "17-25": [
+        "Kricketune",
+        "Dustox",
+        "Beedrill",
+        "Gloom",
+        "Bayleef",
+        "Grovyle"
+      ],
       "26-36": ["Cherrim", "Masquerain", "Cacturne", "Sawsbuck", "Shiftry"],
       "37-50": ["Durant", "Bellossom", "Vileplume", "Leavanny", "Scyther"]
     },
@@ -758,9 +1162,24 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Feebas", "Magikarp", "Shellder", "Buizel", "Luvdisc", "Tentacool", "Staryu"],
+      "1-8": [
+        "Feebas",
+        "Magikarp",
+        "Shellder",
+        "Buizel",
+        "Luvdisc",
+        "Tentacool",
+        "Staryu"
+      ],
       "9-16": ["Goldeen", "Krabby", "Seel", "Chinchou", "Clamperl", "Mantyke"],
-      "17-25": ["Palpitoad", "Wailmer", "Croconaw", "Prinplup", "Wartortle", "Bibarel"],
+      "17-25": [
+        "Palpitoad",
+        "Wailmer",
+        "Croconaw",
+        "Prinplup",
+        "Wartortle",
+        "Bibarel"
+      ],
       "26-36": ["Seaking", "Lanturn", "Crawdaunt", "Dewgong", "Kingler"],
       "37-50": ["Gorebyss", "Huntail", "Gliscor", "Mamoswine", "Kingdra"]
     },
@@ -795,9 +1214,24 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Lotad", "Remoraid", "Squirtle", "Totodile", "Slowpoke", "Psyduck", "Cacnea"],
+      "1-8": [
+        "Lotad",
+        "Remoraid",
+        "Squirtle",
+        "Totodile",
+        "Slowpoke",
+        "Psyduck",
+        "Cacnea"
+      ],
       "9-16": ["Krabby", "Seel", "Tentacool", "Lombre", "Nuzleaf", "Staryu"],
-      "17-25": ["Weepinbell", "Roselia", "Croconaw", "Ivysaur", "Parasect", "Wartortle"],
+      "17-25": [
+        "Weepinbell",
+        "Roselia",
+        "Croconaw",
+        "Ivysaur",
+        "Parasect",
+        "Wartortle"
+      ],
       "26-36": ["Cherrim", "Basculin", "Dewgong", "Kingler", "Shiftry"],
       "37-50": ["Ludicolo", "Slowbro", "Slowking", "Victreebel", "Golduck"]
     },
@@ -832,8 +1266,23 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Spearow", "Swablu", "Psyduck", "Woobat", "Buizel", "Tentacool", "Staryu"],
-      "9-16": ["Natu", "Shellos", "Delibird", "Finneon", "Skiploom", "Clamperl"],
+      "1-8": [
+        "Spearow",
+        "Swablu",
+        "Psyduck",
+        "Woobat",
+        "Buizel",
+        "Tentacool",
+        "Staryu"
+      ],
+      "9-16": [
+        "Natu",
+        "Shellos",
+        "Delibird",
+        "Finneon",
+        "Skiploom",
+        "Clamperl"
+      ],
       "17-25": ["Ledian", "Yanma", "Murkrow", "Togetic", "Swoobat", "Emolga"],
       "26-36": ["Golbat", "Swellow", "Jumpluff", "Lumineon", "Xatu"],
       "37-50": ["Gorebyss", "Altaria", "Floatzel", "Golduck", "Wailord"]
@@ -869,9 +1318,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Tyrogue", "Makuhita", "Riolu", "Croagunk", "Machop", "Mankey", "Timburr"],
-      "9-16": ["Woobat", "Delibird", "Mantyke", "Drifloon", "Pidgeotto", "Mienfoo"],
-      "17-25": ["Archen", "Combusken", "Gurdurr", "Machoke", "Monferno", "Togetic"],
+      "1-8": [
+        "Tyrogue",
+        "Makuhita",
+        "Riolu",
+        "Croagunk",
+        "Machop",
+        "Mankey",
+        "Timburr"
+      ],
+      "9-16": [
+        "Woobat",
+        "Delibird",
+        "Mantyke",
+        "Drifloon",
+        "Pidgeotto",
+        "Mienfoo"
+      ],
+      "17-25": [
+        "Archen",
+        "Combusken",
+        "Gurdurr",
+        "Machoke",
+        "Monferno",
+        "Togetic"
+      ],
       "26-36": ["Hitmonchan", "Hitmonlee", "Hitmontop", "Primeape", "Hariyama"],
       "37-50": ["Dodrio", "Swanna", "Hariyama", "Vespiquen", "Pidgeot"]
     },
@@ -906,9 +1377,24 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Swinub", "Roggenrola", "Spheal", "Snorunt", "Cubchoo", "Smoochum", "Vanillite"],
+      "1-8": [
+        "Swinub",
+        "Roggenrola",
+        "Spheal",
+        "Snorunt",
+        "Cubchoo",
+        "Smoochum",
+        "Vanillite"
+      ],
       "9-16": ["Aron", "Delibird", "Snover", "Rhyhorn", "Shieldon", "Anorith"],
-      "17-25": ["Boldore", "Graveler", "Vanillish", "Archen", "Sealeo", "Lairon"],
+      "17-25": [
+        "Boldore",
+        "Graveler",
+        "Vanillish",
+        "Archen",
+        "Sealeo",
+        "Lairon"
+      ],
       "26-36": ["Piloswine", "Jynx", "Dewgong", "Froslass", "Glalie"],
       "37-50": ["Sealeo", "Jynx", "Dewgong", "Froslass", "Glalie"]
     },
@@ -943,9 +1429,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Ralts", "Wynaut", "Chingling", "Gothita", "Smoochum", "Mime_Jr_", "Spoink"],
+      "1-8": [
+        "Ralts",
+        "Wynaut",
+        "Chingling",
+        "Gothita",
+        "Smoochum",
+        "Mime_Jr_",
+        "Spoink"
+      ],
       "9-16": ["Solosis", "Munna", "Abra", "Drowzee", "Elgyem", "Drifloon"],
-      "17-25": ["Kirlia", "Duosion", "Gothorita", "Kadabra", "Wobbuffet", "Metang"],
+      "17-25": [
+        "Kirlia",
+        "Duosion",
+        "Gothorita",
+        "Kadabra",
+        "Wobbuffet",
+        "Metang"
+      ],
       "26-36": ["Chimecho", "Dusclops", "Jynx", "Mr_Mime", "Grumpig"],
       "37-50": ["Hypno", "Beheeyem", "Gothitelle", "Reuniclus", "Alakazam"]
     },
@@ -980,9 +1481,24 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Wooper", "Diglett", "Purrloin", "Trapinch", "Sandile", "Sandshrew", "Numel"],
+      "1-8": [
+        "Wooper",
+        "Diglett",
+        "Purrloin",
+        "Trapinch",
+        "Sandile",
+        "Sandshrew",
+        "Numel"
+      ],
       "9-16": ["Vibrava", "Rhyhorn", "Scraggy", "Krokorok", "Sableye", "Onix"],
-      "17-25": ["Graveler", "Gabite", "Pupitar", "Zweilous", "Dugtrio", "Sneasel"],
+      "17-25": [
+        "Graveler",
+        "Gabite",
+        "Pupitar",
+        "Zweilous",
+        "Dugtrio",
+        "Sneasel"
+      ],
       "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
       "37-50": ["Golurk", "Rhydon", "Scrafty", "Golem", "Drapion"]
     },
@@ -1017,9 +1533,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Igglybuff", "Sentret", "Cleffa", "Happiny", "Zigzagoon", "Eevee", "Teddiursa"],
-      "9-16": ["Clefairy", "Deerling", "Staravia", "Buneary", "Loudred", "Herdier"],
-      "17-25": ["Lickitung", "Munchlax", "Porygon", "Delcatty", "Togetic", "Furret"],
+      "1-8": [
+        "Igglybuff",
+        "Sentret",
+        "Cleffa",
+        "Happiny",
+        "Zigzagoon",
+        "Eevee",
+        "Teddiursa"
+      ],
+      "9-16": [
+        "Clefairy",
+        "Deerling",
+        "Staravia",
+        "Buneary",
+        "Loudred",
+        "Herdier"
+      ],
+      "17-25": [
+        "Lickitung",
+        "Munchlax",
+        "Porygon",
+        "Delcatty",
+        "Togetic",
+        "Furret"
+      ],
       "26-36": ["Linoone", "Kecleon", "Persian", "Vigoroth", "Fearow"],
       "37-50": ["Castform", "Linoone", "Watchog", "Wigglytuff", "Audino"]
     },
@@ -1054,9 +1592,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Swinub", "Baltoy", "Geodude", "Gible", "Larvitar", "Golett", "Stunky"],
-      "9-16": ["Cubone", "Hippopotas", "Houndour", "Zorua", "Pawniard", "Vibrava"],
-      "17-25": ["Graveler", "Marshtomp", "Gabite", "Pupitar", "Mightyena", "Marowak"],
+      "1-8": [
+        "Swinub",
+        "Baltoy",
+        "Geodude",
+        "Gible",
+        "Larvitar",
+        "Golett",
+        "Stunky"
+      ],
+      "9-16": [
+        "Cubone",
+        "Hippopotas",
+        "Houndour",
+        "Zorua",
+        "Pawniard",
+        "Vibrava"
+      ],
+      "17-25": [
+        "Graveler",
+        "Marshtomp",
+        "Gabite",
+        "Pupitar",
+        "Mightyena",
+        "Marowak"
+      ],
       "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
       "37-50": ["Golurk", "Rhydon", "Bisharp", "Golem", "Houndoom"]
     },
@@ -1091,9 +1651,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Makuhita", "Meditite", "Riolu", "Bronzor", "Croagunk", "Klink", "Timburr"],
+      "1-8": [
+        "Makuhita",
+        "Meditite",
+        "Riolu",
+        "Bronzor",
+        "Croagunk",
+        "Klink",
+        "Timburr"
+      ],
       "9-16": ["Machop", "Magnemite", "Aron", "Pawniard", "Scraggy", "Mienfoo"],
-      "17-25": ["Combusken", "Gurdurr", "Machoke", "Monferno", "Medicham", "Lairon"],
+      "17-25": [
+        "Combusken",
+        "Gurdurr",
+        "Machoke",
+        "Monferno",
+        "Medicham",
+        "Lairon"
+      ],
       "26-36": ["Klang", "Hitmonchan", "Hitmonlee", "Primeape", "Magneton"],
       "37-50": ["Scrafty", "Bisharp", "Toxicroak", "Bronzong", "Heracross"]
     },
@@ -1128,9 +1703,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Trapinch", "Gible", "Sandshrew"],
-      "9-16": ["Cubone", "Vibrava", "Cranidos", "Shieldon", "Kabuto", "Omanyte"],
-      "17-25": ["Nosepass", "Archen", "Marshtomp", "Gabite", "Dugtrio", "Marowak"],
+      "1-8": [
+        "Wooper",
+        "Diglett",
+        "Nincada",
+        "Barboach",
+        "Trapinch",
+        "Gible",
+        "Sandshrew"
+      ],
+      "9-16": [
+        "Cubone",
+        "Vibrava",
+        "Cranidos",
+        "Shieldon",
+        "Kabuto",
+        "Omanyte"
+      ],
+      "17-25": [
+        "Nosepass",
+        "Archen",
+        "Marshtomp",
+        "Gabite",
+        "Dugtrio",
+        "Marowak"
+      ],
       "26-36": ["Gligar", "Piloswine", "Sandslash", "Whiscash", "Gastrodon"],
       "37-50": ["Relicanth", "Bastiodon", "Kabutops", "Rampardos", "Claydol"]
     },
@@ -1165,9 +1762,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Slugma", "Nincada", "Litwick", "Vulpix", "Baltoy", "Sandshrew", "Numel"],
-      "9-16": ["Charmander", "Cyndaquil", "Cubone", "Houndour", "Growlithe", "Lampent"],
-      "17-25": ["Charmeleon", "Monferno", "Quilava", "Gabite", "Ponyta", "Marowak"],
+      "1-8": [
+        "Slugma",
+        "Nincada",
+        "Litwick",
+        "Vulpix",
+        "Baltoy",
+        "Sandshrew",
+        "Numel"
+      ],
+      "9-16": [
+        "Charmander",
+        "Cyndaquil",
+        "Cubone",
+        "Houndour",
+        "Growlithe",
+        "Lampent"
+      ],
+      "17-25": [
+        "Charmeleon",
+        "Monferno",
+        "Quilava",
+        "Gabite",
+        "Ponyta",
+        "Marowak"
+      ],
       "26-36": ["Marowak", "Magcargo", "Piloswine", "Camerupt", "Darmanitan"],
       "37-50": ["Rhydon", "Magmar", "Claydol", "Houndoom", "Rapidash"]
     },
@@ -1202,11 +1821,39 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Sunkern", "Cherubi", "Budew", "Cottonee", "Petilil", "Paras", "Shroomish"],
-      "9-16": ["Bulbasaur", "Chikorita", "Exeggcute", "Snover", "Cacnea", "Swadloon"],
-      "17-25": ["Roselia", "Archen", "Ivysaur", "Parasect", "Pupitar", "Tangela"],
+      "1-8": [
+        "Sunkern",
+        "Cherubi",
+        "Budew",
+        "Cottonee",
+        "Petilil",
+        "Paras",
+        "Shroomish"
+      ],
+      "9-16": [
+        "Bulbasaur",
+        "Chikorita",
+        "Exeggcute",
+        "Snover",
+        "Cacnea",
+        "Swadloon"
+      ],
+      "17-25": [
+        "Roselia",
+        "Archen",
+        "Ivysaur",
+        "Parasect",
+        "Pupitar",
+        "Tangela"
+      ],
       "26-36": ["Cherrim", "Breloom", "Cacturne", "Lilligant", "Whimsicott"],
-      "37-50": ["Lilligant", "Whimsicott", "Victreebel", "Abomasnow", "Leavanny"]
+      "37-50": [
+        "Lilligant",
+        "Whimsicott",
+        "Victreebel",
+        "Abomasnow",
+        "Leavanny"
+      ]
     },
     "leaders": {
       "1-8": ["Sunflora", "Cherrim", "Carnivine", "Tropius"],
@@ -1239,9 +1886,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Litwick", "Purrloin", "Sandile", "Duskull", "Shuppet", "Carvanha", "Pawniard"],
-      "9-16": ["Zorua", "Drifloon", "Scraggy", "Krokorok", "Lampent", "Vullaby"],
-      "17-25": ["Lampent", "Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "1-8": [
+        "Litwick",
+        "Purrloin",
+        "Sandile",
+        "Duskull",
+        "Shuppet",
+        "Carvanha",
+        "Pawniard"
+      ],
+      "9-16": [
+        "Zorua",
+        "Drifloon",
+        "Scraggy",
+        "Krokorok",
+        "Lampent",
+        "Vullaby"
+      ],
+      "17-25": [
+        "Lampent",
+        "Sableye",
+        "Haunter",
+        "Murkrow",
+        "Mightyena",
+        "Zweilous"
+      ],
       "26-36": ["Lampent", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
       "37-50": ["Cofagrigus", "Spiritomb", "Mismagius", "Drifblim", "Gengar"]
     },
@@ -1276,7 +1945,15 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Roggenrola", "Bonsly", "Beldum", "Bronzor", "Geodude", "Klink", "Larvitar"],
+      "1-8": [
+        "Roggenrola",
+        "Bonsly",
+        "Beldum",
+        "Bronzor",
+        "Geodude",
+        "Klink",
+        "Larvitar"
+      ],
       "9-16": ["Magnemite", "Aron", "Rhyhorn", "Anorith", "Lileep", "Onix"],
       "17-25": ["Mawile", "Boldore", "Graveler", "Archen", "Pupitar", "Metang"],
       "26-36": ["Lairon", "Klang", "Forretress", "Magneton", "Skarmory"],
@@ -1313,9 +1990,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Litwick", "Bonsly", "Duskull", "Shuppet", "Larvitar", "Yamask", "Gastly"],
+      "1-8": [
+        "Litwick",
+        "Bonsly",
+        "Duskull",
+        "Shuppet",
+        "Larvitar",
+        "Yamask",
+        "Gastly"
+      ],
       "9-16": ["Aron", "Drifloon", "Anorith", "Lileep", "Lampent", "Nosepass"],
-      "17-25": ["Sableye", "Archen", "Haunter", "Pupitar", "Sudowoodo", "Lairon"],
+      "17-25": [
+        "Sableye",
+        "Archen",
+        "Haunter",
+        "Pupitar",
+        "Sudowoodo",
+        "Lairon"
+      ],
       "26-36": ["Misdreavus", "Rotom", "Banette", "Dusclops", "Froslass"],
       "37-50": ["Cofagrigus", "Cradily", "Mismagius", "Drifblim", "Gengar"]
     },
@@ -1350,9 +2042,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Litwick", "Purrloin", "Sandile", "Duskull", "Shuppet", "Deino", "Yamask"],
+      "1-8": [
+        "Litwick",
+        "Purrloin",
+        "Sandile",
+        "Duskull",
+        "Shuppet",
+        "Deino",
+        "Yamask"
+      ],
       "9-16": ["Stunky", "Zorua", "Nuzleaf", "Scraggy", "Krokorok", "Lampent"],
-      "17-25": ["Vullaby", "Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
+      "17-25": [
+        "Vullaby",
+        "Sableye",
+        "Haunter",
+        "Murkrow",
+        "Mightyena",
+        "Zweilous"
+      ],
       "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
       "37-50": ["Skuntank", "Shiftry", "Cofagrigus", "Mismagius", "Gengar"]
     },
@@ -1387,9 +2094,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Wooper", "Diglett", "Nincada", "Roggenrola", "Barboach", "Baltoy", "Golett"],
-      "9-16": ["Cubone", "Hippopotas", "Phanpy", "Shieldon", "Kabuto", "Omanyte"],
-      "17-25": ["Boldore", "Marshtomp", "Corsola", "Gabite", "Pupitar", "Marowak"],
+      "1-8": [
+        "Wooper",
+        "Diglett",
+        "Nincada",
+        "Roggenrola",
+        "Barboach",
+        "Baltoy",
+        "Golett"
+      ],
+      "9-16": [
+        "Cubone",
+        "Hippopotas",
+        "Phanpy",
+        "Shieldon",
+        "Kabuto",
+        "Omanyte"
+      ],
+      "17-25": [
+        "Boldore",
+        "Marshtomp",
+        "Corsola",
+        "Gabite",
+        "Pupitar",
+        "Marowak"
+      ],
       "26-36": ["Dugtrio", "Marowak", "Piloswine", "Whiscash", "Gastrodon"],
       "37-50": ["Golurk", "Bastiodon", "Kabutops", "Omastar", "Donphan"]
     },
@@ -1424,9 +2153,31 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Slugma", "Diglett", "Litwick", "Sandile", "Sandshrew", "Golett", "Numel"],
-      "9-16": ["Darumaka", "Drilbur", "Houndour", "Growlithe", "Krokorok", "Lampent"],
-      "17-25": ["Charmeleon", "Quilava", "Gabite", "Ponyta", "Pignite", "Dugtrio"],
+      "1-8": [
+        "Slugma",
+        "Diglett",
+        "Litwick",
+        "Sandile",
+        "Sandshrew",
+        "Golett",
+        "Numel"
+      ],
+      "9-16": [
+        "Darumaka",
+        "Drilbur",
+        "Houndour",
+        "Growlithe",
+        "Krokorok",
+        "Lampent"
+      ],
+      "17-25": [
+        "Charmeleon",
+        "Quilava",
+        "Gabite",
+        "Ponyta",
+        "Pignite",
+        "Dugtrio"
+      ],
       "26-36": ["Magcargo", "Piloswine", "Camerupt", "Torkoal", "Darmanitan"],
       "37-50": ["Darmanitan", "Golurk", "Magmar", "Houndoom", "Rapidash"]
     },
@@ -1461,9 +2212,24 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Wooper", "Swinub", "Purrloin", "Barboach", "Trapinch", "Gible", "Carvanha"],
+      "1-8": [
+        "Wooper",
+        "Swinub",
+        "Purrloin",
+        "Barboach",
+        "Trapinch",
+        "Gible",
+        "Carvanha"
+      ],
       "9-16": ["Stunky", "Zorua", "Vibrava", "Krokorok", "Palpitoad", "Onix"],
-      "17-25": ["Sableye", "Marshtomp", "Murkrow", "Gabite", "Pupitar", "Zweilous"],
+      "17-25": [
+        "Sableye",
+        "Marshtomp",
+        "Murkrow",
+        "Gabite",
+        "Pupitar",
+        "Zweilous"
+      ],
       "26-36": ["Mightyena", "Marowak", "Gligar", "Quagsire", "Sneasel"],
       "37-50": ["Absol", "Skuntank", "Spiritomb", "Claydol", "Drapion"]
     },
@@ -1498,8 +2264,23 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Trapinch", "Sandshrew", "Numel"],
-      "9-16": ["Cubone", "Hippopotas", "Phanpy", "Vibrava", "Cranidos", "Anorith"],
+      "1-8": [
+        "Wooper",
+        "Diglett",
+        "Nincada",
+        "Barboach",
+        "Trapinch",
+        "Sandshrew",
+        "Numel"
+      ],
+      "9-16": [
+        "Cubone",
+        "Hippopotas",
+        "Phanpy",
+        "Vibrava",
+        "Cranidos",
+        "Anorith"
+      ],
       "17-25": ["Onix", "Archen", "Marshtomp", "Gabite", "Dugtrio", "Marowak"],
       "26-36": ["Marowak", "Piloswine", "Sandslash", "Camerupt", "Whiscash"],
       "37-50": ["Golurk", "Armaldo", "Golem", "Rampardos", "Donphan"]
@@ -1535,9 +2316,24 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Nidoran_M", "Nidoran_F", "Ekans", "Bagon", "Dratini", "Gulpin", "Trubbish"],
+      "1-8": [
+        "Nidoran_M",
+        "Nidoran_F",
+        "Ekans",
+        "Bagon",
+        "Dratini",
+        "Gulpin",
+        "Trubbish"
+      ],
       "9-16": ["Axew", "Grimer", "Unown", "Koffing", "Nidorina", "Nidorino"],
-      "17-25": ["Minun", "Fraxure", "Castform", "Dragonair", "Shelgon", "Misdreavus"],
+      "17-25": [
+        "Minun",
+        "Fraxure",
+        "Castform",
+        "Dragonair",
+        "Shelgon",
+        "Misdreavus"
+      ],
       "26-36": ["Arbok", "Seviper", "Swalot", "Garbodor", "Manectric"],
       "37-50": ["Garbodor", "Raichu", "Electabuzz", "Weezing", "Muk"]
     },
@@ -1574,9 +2370,31 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Tyrogue", "Hoothoot", "Ledyba", "Taillow", "Wingull", "Mankey", "Delibird"],
-      "9-16": ["Natu", "Woobat", "Skiploom", "Drifloon", "Pidgeotto", "Rufflet"],
-      "17-25": ["Ledian", "Beautifly", "Butterfree", "Archen", "Togetic", "Swoobat"],
+      "1-8": [
+        "Tyrogue",
+        "Hoothoot",
+        "Ledyba",
+        "Taillow",
+        "Wingull",
+        "Mankey",
+        "Delibird"
+      ],
+      "9-16": [
+        "Natu",
+        "Woobat",
+        "Skiploom",
+        "Drifloon",
+        "Pidgeotto",
+        "Rufflet"
+      ],
+      "17-25": [
+        "Ledian",
+        "Beautifly",
+        "Butterfree",
+        "Archen",
+        "Togetic",
+        "Swoobat"
+      ],
       "26-36": ["Pelipper", "Hitmonchan", "Hitmonlee", "Jumpluff", "Xatu"],
       "37-50": ["Pidgeot", "Toxicroak", "Drifblim", "Heracross", "Scyther"]
     },
@@ -1689,8 +2507,34 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Arbok", "Granbull", "Purugly", "Hitmonlee", "Hitmontop", "Primeape", "Seviper", "Zangoose", "Stantler", "Swalot", "Garbodor", "Manectric"],
-      "37-50": ["Seviper", "Swalot", "Garbodor", "Druddigon", "Raichu", "Electabuzz", "Electrode", "Kangaskhan", "Weezing", "Alakazam", "Muk", "Ursaring"]
+      "26-36": [
+        "Arbok",
+        "Granbull",
+        "Purugly",
+        "Hitmonlee",
+        "Hitmontop",
+        "Primeape",
+        "Seviper",
+        "Zangoose",
+        "Stantler",
+        "Swalot",
+        "Garbodor",
+        "Manectric"
+      ],
+      "37-50": [
+        "Seviper",
+        "Swalot",
+        "Garbodor",
+        "Druddigon",
+        "Raichu",
+        "Electabuzz",
+        "Electrode",
+        "Kangaskhan",
+        "Weezing",
+        "Alakazam",
+        "Muk",
+        "Ursaring"
+      ]
     },
     "leaders": {
       "1-8": [],
