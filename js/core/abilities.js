@@ -60,7 +60,8 @@ export function effect(
   game.effects.push(sprite);
   if (basicOwner) {
     sprite.visualOwner = basicOwner;
-    sprite.attackTint = attackElement(basicOwner);
+    sprite.attackTint = basicOwner.basicMove?.element;
+    sprite.fixedElement = true;
   } else playSound({ fangaround: 'spin', purple: 'machinery' }[kind] ?? kind);
   return sprite;
 }
@@ -138,8 +139,8 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     }
     const width = visualEffect.diameter
         ? visualEffect.diameter * renderZoom
-        : sheet.width * scale,
-      height = visualEffect.diameter ? width : sheet.height * scale;
+        : sheet.width * scale * (visualEffect.kind === 'bird' ? .75 : 1),
+      height = visualEffect.diameter ? width : sheet.height * scale * (visualEffect.kind === 'bird' ? .75 : 1);
     drawingContext.save();
     if (
       visualEffect.owner &&
@@ -523,7 +524,7 @@ export function useActive(slot) {
         elementalHit(player, enemy, 4 * player.stats.attack, 'electric');
     return;
   }
-  const benefitId = [...game.held].find(
+  const benefitId = [...game.held].reverse().find(
     (key) => game.benefits.get(key).slot === slot,
   );
   if (
@@ -836,7 +837,7 @@ export function launchWeapon(owner, kind, move = null) {
     originX: owner.x,
     originY: owner.y,
     reach: attackReach(owner.stats) * (move?.range ?? (relicShot ? 2 : 1)),
-    fixedElement: !!move,
+    fixedElement: true,
     element: move?.element ?? {
       fire_spike: 'fire',
       watergun: 'water',
@@ -1162,7 +1163,7 @@ export function updateWildAbility(wild) {
   if (!activeCast) {
     if (
       (benefitId === 'seer' && wild.hp <= 1) ||
-      wild.bossResponse ||
+      wild.bossResponse || wild.warning?.preparing || simulationTime < (wild.reactAfter ?? 0) ||
       wild.sidestep ||
       simulationTime < (wild.abilityReadyAt ?? 0) ||
       distance > range ||
@@ -1211,6 +1212,7 @@ export function updateWildAbility(wild) {
     setState(wild, 'Charge');
     return true;
   }
+  if (!activeCast.released && simulationTime < (wild.reactAfter ?? 0)) return true;
   // La onda de roca concede un segundo de reacción; el resto mantiene su aviso habitual.
   if (benefitId === 'dealer')
     wild.dir =

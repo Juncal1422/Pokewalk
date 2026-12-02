@@ -1,7 +1,7 @@
 import {criticalBlock,criticalHit,actorRule,combatChance,rule} from './modifiers.js';
 import {playSound} from './audio.js';
 import { gameTime } from './clock.js';
-import { paralyze, knockback,updateWildAbility, releaseSpines, effect, attackElement, elementalHit, launchWeapon, featherStun } from './abilities.js';
+import { paralyze, knockback,updateWildAbility, releaseSpines, effect, elementalHit, launchWeapon, featherStun } from './abilities.js';
 import { bindHealthAttack,settleStats,applyBenefitStats, amount, combatBenefits, playerStats, synergyActive } from './benefits.js';
 import { chooseBasic } from './attack-choice.js';
 import { attackMotion } from './attack-motion.js';
@@ -124,15 +124,14 @@ export function canMove(entity, x, y) {
 }
 
 // Prepara un solo impacto pendiente y selecciona la animación para el arma equipada.
-export function triggerAttack(attacker, aimedDirection) {
+export function triggerAttack(attacker) {
   if (!['Idle','Walk'].includes(attacker.state)) return;
   if (attacker.dash?.until > gameTime() || attacker.frozenUntil>gameTime() || attacker.rockUntil>gameTime() || attacker.paralyzedUntil>gameTime() || attacker.hp === 0 || (attacker.isPlayer && game.cast)) return;
   if(attacker.boneInFlight || gameTime() < (attacker.nextAttackAt ?? 0))return false;
   const move = attacker.plannedAttack ?? chooseBasic(attacker);
   attacker.plannedAttack = null;
   attacker.basicMove = move;
-  if (aimedDirection != null) attacker.dir = aimedDirection;
-  const held = move.legacy ? combatBenefits(attacker) : new Set();
+  const held = new Set(move.legacy ? [move.id] : []);
   attacker.impactPending = true;
   // Sólo los modificadores direccionales usan la trayectoria del colmillo durante el golpe.
   attacker.relicWeapon = [...held].map(id=>game.benefits.get(id)?.weapon).find(Boolean);
@@ -151,15 +150,19 @@ export function triggerAttack(attacker, aimedDirection) {
   attacker.nextAttackAt = gameTime() + animationMs
     + recoveryMs * attackRate(60) / attackRate(attacker.stats.attackSpeed);
   setState(attacker, 'Attack');
-  if (!attacker.isPlayer) {
-    const cut = ['peck','bite'].includes(attacker.relicWeapon);
-    const shot = move.kind && !move.contact && !move.area || ['bone_throw','iron_bomb'].includes(attacker.relicWeapon) ||
-      held.has('rock_thrower') || held.has('acuatic');
-    attacker.warning = {x:attacker.x, y:attacker.y, dir:attacker.dir, area:move.area,
-      reach:move.range * attackReach(attacker.stats), cut, width:shot ? 10 : BODY_RADIUS*attacker.stats.size/100,
-      until:gameTime()+700};
-  }
   return true;
+}
+
+// La IA congela orientación y geometría al anunciar el ataque básico.
+export function warnBasic(attacker) {
+  const move = attacker.plannedAttack;
+  const weapon = move.legacy && game.benefits.get(move.id)?.weapon;
+  const cut = ['peck','bite'].includes(weapon);
+  const shot = move.kind && !move.contact && !move.area || ['bone_throw','iron_bomb'].includes(weapon) ||
+    ['rock_thrower','acuatic'].includes(move.id);
+  attacker.warning = {x:attacker.x, y:attacker.y, dir:attacker.dir, area:move.area,
+    reach:move.range * attackReach(attacker.stats), cut, width:shot ? 10 : BODY_RADIUS*attacker.stats.size/100,
+    preparing:true, launchAt:gameTime()+200, until:gameTime()+700};
 }
 
 // Consultamos las posiciones actuales en el impacto: el objetivo puede entrar o esquivar.
@@ -182,7 +185,7 @@ function resolveImpact(attacker) {
     Math.hypot(drop.x - attacker.x, drop.y - attacker.y) <= reach && inStrike(drop.x, drop.y, strikeRadius));
 
   const move = attacker.basicMove;
-  const weapons = move.legacy ? combatBenefits(attacker) : new Set();
+  const weapons = new Set(move.legacy ? [move.id] : []);
   if (move.kind) {
     if (!move.area && !move.contact) { launchWeapon(attacker,move.kind,move); return; }
     const distance = move.area ? 0 : reach * .65;
@@ -192,7 +195,7 @@ function resolveImpact(attacker) {
     fx.attackTint = move.tint ? move.element : null;
   }
   const replacement=attacker.relicWeapon;
-  if(replacement==='peck' && (weapons.has('igneous') || weapons.has('flaming'))){
+  if(replacement==='peck' && (combatBenefits(attacker).has('igneous') || combatBenefits(attacker).has('flaming'))){
     launchWeapon(attacker,'fire_spike');return;
   }
   const cut=['peck','shadow_tag','bite'].includes(replacement);
@@ -222,8 +225,8 @@ function resolveImpact(attacker) {
       continue;
     }
     const critical = criticalHit(attacker,target);
-    const power=damageFor(attacker,target,critical)*(move.power ?? 1),element=move.element ?? (move.tackle ? null : replacement==='peck'?'flying':replacement==='shadow_tag'?'ghost':attackElement(attacker));
-    if(!(element ? elementalHit(attacker,target,power,element,false,critical,!!move.kind) : inflictDamage(attacker,target,power,critical)))continue;
+    const power=damageFor(attacker,target,critical)*(move.power ?? 1),element=move.element ?? (replacement==='peck'?'flying':replacement==='shadow_tag'?'ghost':null);
+    if(!(element ? elementalHit(attacker,target,power,element,false,critical,true) : inflictDamage(attacker,target,power,critical)))continue;
     if (target.hp && (target.abilityCast || (target.boss && (target.bossResponse || target.state==='Attack')))) continue;
     if (attacker.impactPending || (attacker.boss && target.isPlayer)) continue;
     if (move.area) { knockback(attacker,target,10); continue; }
@@ -304,6 +307,12 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
   }
   playSound('hit');
   if(attacker.isPlayer&&!target.isPlayer&&!target.provoked){target.provoked=true;target.prey=attacker;target.aimSince=null;}
+  if (!target.isPlayer && !target.ally && target !== attacker && target.hp) {
+    target.reactAfter = simulationTime + 250;
+    target.nextAttackAt = Math.max(target.nextAttackAt ?? 0, target.reactAfter);
+    if (target.aimSince != null) target.aimSince = Math.min(simulationTime, target.aimSince + 250);
+    if (target.warning?.preparing) target.warning = null;
+  }
   target.lastHit = simulationTime;
   target.sidestep = null;
   if (defendingBenefits.has('spiked') &&
@@ -455,6 +464,7 @@ export function updateEntity(entity) {
     else {const anim=entity.anims.Hurt;entity.timer++;if(entity.timer>=(anim.durs[entity.frame]||8)){entity.timer=0;entity.frame=(entity.frame+1)%anim.frames;}return;}
   }
   if(entity.frozenUntil>gameTime())return;
+  if (!entity.isPlayer && entity.state==='Attack' && entity.impactPending && entity.reactAfter>gameTime()) return;
   if(entity.hp && entity.rockUntil>gameTime()){setState(entity,'Charge');entity.frame=(Math.floor(gameTime()/90)%(entity.anims.Charge??entity.anims.Idle).frames);return;}
   if(entity.state==='Charge' && !entity.finishingSpecial && !entity.abilityCast && !(entity.isPlayer && game.cast) && !(entity.rockUntil>gameTime())) entity.finishingSpecial=true;
   if(entity.hp && entity.paralyzedUntil>gameTime()){
@@ -481,7 +491,7 @@ export function updateEntity(entity) {
     entity.prey=!rule('rescueAggro') && !entity.provoked && game.rescueAlly?.hp && !entity.ally ? game.rescueAlly : game.player;
     if (entity.ally) fleeRescue(entity,moveEntity,setState,canMove);
     else if ((entity.prey!==game.player && !entity.abilityCast) || !updateWildAbility(entity))
-      updateEnemy(entity, moveEntity, setState, triggerAttack, terrainFree, canMove);
+      updateEnemy(entity, moveEntity, setState, triggerAttack, terrainFree, canMove, warnBasic);
   }
 
   const animation = entity.state === 'Attack' ? entity.attackAnimation ?? entity.anims.Attack : entity.anims[entity.state] || entity.anims.Idle;

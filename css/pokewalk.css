@@ -423,6 +423,28 @@
 :is(#equipment-panel, #species-benefit-panel) img { object-fit: contain; pointer-events: auto; }
 #equipment-panel img { width: 100%; max-width: 50px; aspect-ratio: 1; }
 #species-benefit-panel img { width: var(--benefit-icon-size); height: var(--benefit-icon-size); }
+#species-benefit-panel .basic-choice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.basic-choice[aria-pressed="true"] { outline: 2px solid #ffd25e; outline-offset: -2px; }
+.basic-choice[aria-disabled="true"] { cursor: wait; }
+.basic-choice:not([data-remaining=""])::after {
+  content: attr(data-remaining);
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  color: white;
+  background: #182332;
+  padding: 0 2px;
+  font: bold 10px sans-serif;
+}
 .active-benefit-icon { position: relative; display: inline-flex; }
 .active-benefit-icon::before {
   content: attr(data-key);

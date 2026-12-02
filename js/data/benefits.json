@@ -69,7 +69,7 @@
   {
     "id": "rhyhorn_horn",
     "name": "Cuerno de Rhyhorn",
-    "description": "{basicAttack} {stats}",
+    "description": "{stats}",
     "image": "assets/benefits/rhyhorn_horn.png",
     "active": false,
     "amount": 0.1,
@@ -239,7 +239,7 @@
   {
     "id": "spiky",
     "name": "Punzante",
-    "description": "{basicAttack} {stats}",
+    "description": "{stats}",
     "amount": 0.1,
     "active": false,
     "slot": null,
@@ -397,7 +397,7 @@
   {
     "id": "ancient",
     "name": "Ancestral",
-    "description": "{basicAttack} {stats}",
+    "description": "{stats}",
     "image": "assets/benefits/ancient.png",
     "active": false,
     "amount": 0,
@@ -449,7 +449,7 @@
   {
     "id": "acuatic",
     "name": "Acuático",
-    "description": "{basicAttack} {stats}",
+    "description": "{stats}",
     "image": "assets/benefits/acuatic.png",
     "active": false,
     "amount": 0,
@@ -464,7 +464,7 @@
   {
     "id": "rock_thrower",
     "name": "Tirarrocas",
-    "description": "{basicAttack} {stats}",
+    "description": "{stats}",
     "image": "assets/benefits/rock_thrower.png",
     "active": false,
     "amount": 0,
@@ -828,7 +828,7 @@
     "id": "flaming",
     "alternate": {"kind": "fire_area", "range": 1, "types": ["fire"], "area": true},
     "name": "Ardiente",
-    "description": "{attackType} Resistes el daño de Fuego.",
+    "description": "Resistes el daño de Fuego.",
     "image": "assets/benefits/flaming.png",
     "rules": {
       "fireAttack": 1
@@ -836,7 +836,7 @@
     "active": false,
     "pokemon": ["Rapidash", "Vulpix", "Ninetales", "Moltres", "Slugma", "Magcargo"],
     "stats": {},
-    "excludes": ["acuatic", "wooden"],
+    "excludes": ["wooden"],
     "affinity": {
       "fire": 0.5
     },
@@ -846,7 +846,7 @@
     "id": "sibyl",
     "alternate": {"kind": "cosmic_sphere", "range": 3, "types": ["psychic"]},
     "name": "Sibila",
-    "description": "{attackType} Recarga de habilidades −25%.",
+    "description": "Recarga de habilidades −25%.",
     "image": "assets/benefits/sibyl.png",
     "rules": {
       "psychicAttack": 1,
@@ -1067,7 +1067,7 @@
   {
     "id": "toxic",
     "name": "Tóxico",
-    "description": "{attackType} Al recoger una baya, cada enemigo del piso recibe tanto daño como HP recuperes.",
+    "description": "Al recoger una baya, cada enemigo del piso recibe tanto daño como HP recuperes.",
     "image": "assets/benefits/toxic.png",
     "active": false,
     "pokemon": [
@@ -1130,7 +1130,7 @@
     "alternate": {"kind": "fireball", "range": 2, "types": ["fire"]},
     "name": "Ígneo",
     "image": "assets/benefits/igneous.png",
-    "description": "{attackType} Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
+    "description": "Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
     "active": false,
     "amount": 0,
     "element": "fire",
@@ -1142,7 +1142,7 @@
     "alternate": {"kind": "silvester_orb", "range": 2, "types": ["grass"]},
     "name": "Silvestre",
     "image": "assets/benefits/sylvan.png",
-    "description": "{attackType} Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
+    "description": "Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
     "active": false,
     "amount": 0,
     "element": "grass",
@@ -1154,7 +1154,7 @@
     "alternate": {"kind": "hydro_burst", "range": 2, "types": ["water"]},
     "name": "Torrencial",
     "image": "assets/benefits/torrent.png",
-    "description": "{attackType} Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
+    "description": "Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
     "active": false,
     "amount": 0,
     "element": "water",
@@ -1165,7 +1165,7 @@
     "id": "ofidio",
     "name": "Ofidio",
     "image": "assets/benefits/ofidio.png",
-    "description": "{basicAttack} {stats}",
+    "description": "{stats}",
     "active": false,
     "amount": 0,
     "stats": {
@@ -1199,7 +1199,7 @@
     "id": "forgotten_bone",
     "name": "Hueso de Marowak",
     "image": "assets/benefits/marowak_bone.png",
-    "description": "{basicAttack} Puedes volver a atacar cuando recuperas el hueso.",
+    "description": "Puedes volver a atacar cuando recuperas el hueso.",
     "active": false,
     "amount": 0,
     "weapon": "bone_throw",
@@ -1210,7 +1210,7 @@
     "id": "magnet",
     "name": "Imantado",
     "image": "assets/benefits/magnetized.png",
-    "description": "{basicAttack} {halfGain}",
+    "description": "{halfGain}",
     "active": false,
     "amount": 0,
     "weapon": "iron_bomb",
@@ -1222,7 +1222,7 @@
     "id": "occult_powder",
     "name": "Umbrío",
     "image": "assets/benefits/shadowy.png",
-    "description": "{basicAttack} {stats} {halfGain}",
+    "description": "{stats} {halfGain}",
     "active": false,
     "amount": 0,
     "weapon": "shadow_tag",
@@ -1237,7 +1237,7 @@
     "id": "sharp_beak",
     "name": "Pico afilado",
     "image": "assets/benefits/sharp_beak.png",
-    "description": "{basicAttack} {stats} {halfGain}",
+    "description": "{stats} {halfGain}",
     "active": false,
     "amount": 0,
     "weapon": "peck",

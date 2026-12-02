@@ -3,7 +3,7 @@ import { assetUrl } from './asset-url.js';
 import { drawWorldNotices } from './world-notices.js';
 import { synergyActive } from './benefits.js';
 import { gameTime } from './clock.js';
-import { drawEffects, drawFang, attackElement, attackTint } from './abilities.js';
+import { drawEffects, drawFang, attackTint } from './abilities.js';
 import { attackMotion } from './attack-motion.js';
 import { drawItems } from './items.js';
 import { drawHud } from './hud.js';
@@ -122,7 +122,7 @@ export function draw() {
     if (!w || !entity.hp || gameTime() >= w.until) continue;
     if (w.projectile) {
       if (w.projectile.finishedImpact || w.projectile.cancelled || !game.effects.includes(w.projectile)) continue;
-    } else if (w.cast ? entity.abilityCast !== w.cast : entity.state !== 'Attack') continue;
+    } else if (w.cast ? entity.abilityCast !== w.cast : !w.preparing && entity.state !== 'Attack') continue;
     const x = w.x * ZOOM - cameraX, y = w.y * ZOOM - cameraY;
     drawingContext.save();
     drawingContext.translate(x,y);
@@ -205,11 +205,11 @@ export function draw() {
         game.held.has('golden')?theme.goldenFilter:''].filter(Boolean).join(' ');
       drawingContext.filter=tint || 'none';
     }
-    const element = entity.state === 'Attack' && !entity.basicMove?.tackle ? attackElement(entity) : null;
+    const element = entity.state === 'Attack' && !entity.basicMove?.tackle ? entity.basicMove?.element : null;
     if ((entity.state==='Spin' || entity.state==='Charge') && actorRule(entity,'poisonAttack'))
       drawingContext.filter=attackTint('poison');
     const hasWeapon = entity.basicMove?.kind || entity.relicWeapon || usesWeaponEffect ||
-      ['ancient','acuatic','rock_thrower'].some(id => (entity.isPlayer ? game.held : entity.benefits)?.has(id));
+      ['ancient','acuatic','rock_thrower'].includes(entity.basicMove?.id);
     if(entity.shockUntil>now)drawingContext.filter='sepia(1) saturate(8) brightness(1.25)';
     if (element && !hasWeapon) drawingContext.filter=attackTint(element);
     if ((entity.isPlayer ? game.amuletUntil : entity.buffUntil) > now) drawingContext.filter = theme.amuletFilter;
@@ -227,7 +227,7 @@ export function draw() {
 
     drawingContext.restore();
     if (usesWeaponEffect) {
-      const horn = (entity.isPlayer?game.held:entity.benefits).has('rhyhorn_horn');
+      const horn = entity.basicMove.id === 'rhyhorn_horn';
       const gold = entity.isPlayer && synergyActive(horn?'goldHorn':'goldSpike');
       drawFang(drawingContext,entity.dir,screenX+offset.x*ZOOM,screenY+offset.y*ZOOM,
         ZOOM,offset.opacity,actorRule(entity,'fireAttack')?'fire_spike':horn?'fang':'spine',attackTint(element) ?? (gold?theme.goldenWeaponFilter:'none'));

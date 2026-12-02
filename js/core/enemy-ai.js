@@ -93,12 +93,13 @@ export function trySidestep(enemy, attacker, canMove, simulationTime) {
 }
 
 // Decide la acción del enemigo según el terreno, la visibilidad, la distancia y los tiempos de reacción.
-export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove) {
+export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove, warnBasic) {
   // Se ejecuta solo cuando Hurt y Attack han terminado. Revalida el tramo
   // en cada fotograma porque otro combatiente puede ocuparlo durante la esquiva.
   const player=enemy.prey??game.player;
   const playerOnLand = standingOnLand(player.x, player.y);
   if (enemy.sidestep && !enemy.bossResponse) {
+    if (enemy.warning?.preparing) enemy.warning = null;
     const step = enemy.sidestep;
     const length = Math.min(2 * enemy.speed * movementRate(enemy.stats.speed), step.remaining);
     const x = enemy.x + length * step.sx, y = enemy.y + length * step.sy;
@@ -140,7 +141,10 @@ export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove)
   const strikeReach = reach * (enemy.plannedAttack?.range ?? 1);
   const inRange = seesPlayer && !fleeing && !returnToLand && distance <= strikeReach + 5 && (!player.ally || hasSight(enemy,player));
   const simulationTime = gameTime();
-  if (!inRange) enemy.aimSince = null;
+  if (!inRange) {
+    enemy.aimSince = null;
+    if (enemy.warning?.preparing) enemy.warning = null;
+  }
   if (fleeing && onLand && distance >= reach * 2) {
     console.debug('[IA] Finalizar retirada',{dex:enemy.dex,distance});
     enemy.retreatTicks = 0;
@@ -149,7 +153,8 @@ export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove)
     return;
   }
   if (inRange) {
-    enemy.dir = (Math.round(Math.atan2(deltaX, deltaY) / (Math.PI / 4)) + 8) % 8;
+    if (enemy.warning?.preparing && simulationTime >= enemy.warning.until) enemy.warning = null;
+    if (!enemy.warning?.preparing) enemy.dir = (Math.round(Math.atan2(deltaX, deltaY) / (Math.PI / 4)) + 8) % 8;
     enemy.path = [];
     enemy.aiTimer = 0;
     enemy.tracking = true;
@@ -158,9 +163,13 @@ export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove)
     if(enemy.aimSince==null)console.debug('[IA] Apuntar',{dex:enemy.dex,x:enemy.x,y:enemy.y,distance});
     enemy.aimSince ??= simulationTime;
     const afterDodge = simulationTime < enemy.counterUntil;
-    const ready = simulationTime - enemy.aimSince >= (afterDodge ? 180 : 600) &&
-      simulationTime >= (enemy.nextAttackAt ?? 0);
-    if ((enemy.bossResponse || ready) && attack(enemy)) {
+    const readyAt = Math.max(enemy.nextAttackAt ?? 0, enemy.reactAfter ?? 0,
+      enemy.bossResponse ? simulationTime : enemy.aimSince + (afterDodge ? 180 : 600));
+    if (!enemy.warning?.preparing && simulationTime >= readyAt - 200 && !enemy.boneInFlight) {
+      warnBasic(enemy);
+    }
+    if (enemy.warning?.preparing && simulationTime >= Math.max(readyAt,enemy.warning.launchAt) && attack(enemy)) {
+      enemy.warning.preparing = false;
       enemy.bossResponse = false;
       enemy.hitsWithoutAction = 0;
       console.debug('[IA] Atacar',{dex:enemy.dex,distance,reach});

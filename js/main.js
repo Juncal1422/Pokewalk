@@ -482,6 +482,8 @@ export async function startGame({
   game.reviveSpent = false;
   game.essences = {};
   game.pickups = [];
+  game.selectedBasic = null;
+  game.basicSwitchAt = 0;
   game.held = new Set();
   game.cooldowns = {};
   game.formEssence = null;

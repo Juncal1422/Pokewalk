@@ -116,14 +116,6 @@ export function settleStats(species,level,bonuses,previous,held=game.held,balanc
   return playerStats(species,level,bonuses,held,balances);
 }
 
-// Cuerno y Punzante comparten el ataque direccional. Los otros tres lo sustituyen entero.
-const directionalWeapons = new Set(['spiky', 'rhyhorn_horn']);
-const exclusiveWeapons = new Set(['acuatic', 'ancient', 'rock_thrower','ofidio','forgotten_bone','magnet','occult_powder','sharp_beak']);
-function weaponConflict(owned, incoming) {
-  if (exclusiveWeapons.has(incoming)) return directionalWeapons.has(owned) || exclusiveWeapons.has(owned);
-  return directionalWeapons.has(incoming) && exclusiveWeapons.has(owned);
-}
-
 // Calcula en copias el coste, los atributos y las activas que resultarían de elegir una tarjeta.
 export function projectReward(state, option) {
   const heldBenefits = new Set(state.held),
@@ -132,7 +124,7 @@ export function projectReward(state, option) {
   const benefit = game.donors.get(option.row.name);
   // Una sustitución libera una plaza incluso cuando el inventario ya contiene 27 beneficios.
   const conflicts = [...heldBenefits].filter(id => benefit && (
-    benefit.excludes?.includes(id) || game.benefits.get(id)?.excludes?.includes(benefit.id) || weaponConflict(id, benefit.id) || (benefit.active && game.benefits.get(id).slot === benefit.slot)
+    benefit.excludes?.includes(id) || game.benefits.get(id)?.excludes?.includes(benefit.id) || (benefit.active && game.benefits.get(id).slot === benefit.slot && !game.benefits.get(id).alternate)
   ));
   const allStats = option.bonus || heldBenefits.has(benefit?.id) || (heldBenefits.size >= 27 && !conflicts.length);
   const lostBenefits = allStats ? [] : conflicts;
