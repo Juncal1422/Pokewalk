@@ -6,21 +6,14 @@
     "image": "assets/benefits/heritage_earth.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": [
-      "Sandile",
-      "Krokorok",
-      "Krookodile",
-      "Sandshrew",
-      "Sandslash",
-      "Wooper",
-      "Quagsire"
-    ],
+    "pokemon": ["Sandshrew", "Sandslash", "Wooper", "Quagsire"],
     "stats": {
       "defense": 10
     }
   },
   {
     "id": "heritage_air",
+    "alternate": {"kind": "airslash", "range": 1, "element": "flying"},
     "name": "Herencia de Aire",
     "description": "{stats}",
     "image": "assets/benefits/heritage_air.png",
@@ -46,13 +39,14 @@
     "image": "assets/benefits/heritage_fire.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Litwick", "Magby", "Ponyta", "Darumaka", "Larvesta"],
+    "pokemon": ["Magby", "Ponyta"],
     "stats": {
       "attack": 10
     }
   },
   {
     "id": "heritage_water",
+    "alternate": {"kind": "waterspout", "range": 1, "types": ["water"]},
     "name": "Herencia de Agua",
     "description": "{stats} Reduce un 10 por ciento la recarga de ambas activas.",
     "image": "assets/benefits/heritage_water.png",
@@ -79,19 +73,7 @@
     "image": "assets/benefits/rhyhorn_horn.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": [
-      "Nidoran_F",
-      "Nidorina",
-      "Nidoqueen",
-      "Nidoran_M",
-      "Nidorino",
-      "Nidoking",
-      "Rhyhorn",
-      "Rhydon",
-      "Rhyperior",
-      "Stantler",
-      "Sawsbuck"
-    ],
+    "pokemon": ["Nidoran_F", "Nidorina", "Nidoqueen", "Nidoran_M", "Nidorino", "Nidoking", "Rhyhorn", "Rhydon", "Rhyperior", "Stantler"],
     "stats": {
       "attack": 10
     },
@@ -105,7 +87,7 @@
     "image": "assets/benefits/machinery.png",
     "active": true,
     "amount": 20,
-    "pokemon": ["Baltoy", "Claydol", "Klink", "Klang", "Klinklang"],
+    "pokemon": ["Baltoy", "Claydol"],
     "slot": "q",
     "stats": {}
   },
@@ -116,7 +98,7 @@
     "image": "assets/benefits/reinforced.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Sudowoodo", "Pineco", "Forretress", "Relicanth", "Durant"],
+    "pokemon": ["Sudowoodo", "Pineco", "Forretress", "Relicanth"],
     "stats": {
       "defense": 25,
       "block": 25
@@ -129,7 +111,7 @@
     "image": "assets/benefits/scaled.png",
     "active": false,
     "amount": 0,
-    "pokemon": [],
+    "pokemon": ["Magikarp", "Gyarados"],
     "stats": {
       "defense": 10,
       "speed": 10,
@@ -144,16 +126,7 @@
     "image": "assets/benefits/facechanger.png",
     "active": false,
     "amount": 1,
-    "pokemon": [
-      "Ditto",
-      "Unown",
-      "Smeargle",
-      "Castform",
-      "Kecleon",
-      "Rotom",
-      "Arceus",
-      "Genesect"
-    ],
+    "pokemon": ["Ditto", "Unown", "Smeargle", "Castform", "Kecleon", "Rotom", "Arceus"],
     "stats": {}
   },
   {
@@ -163,16 +136,7 @@
     "image": "assets/benefits/golden.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": [
-      "Yamask",
-      "Cofagrigus",
-      "Meowth",
-      "Persian",
-      "Zapdos",
-      "Dunsparce",
-      "Joltik",
-      "Galvantula"
-    ],
+    "pokemon": ["Meowth", "Persian", "Zapdos", "Dunsparce"],
     "stats": {
       "attack": 10,
       "range": 10
@@ -185,32 +149,18 @@
     "image": "assets/benefits/spiked.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": [
-      "Qwilfish",
-      "Corsola",
-      "Cacnea",
-      "Cacturne",
-      "Carnivine",
-      "Maractus"
-    ],
+    "pokemon": ["Qwilfish", "Corsola", "Cacnea", "Cacturne", "Carnivine"],
     "stats": {}
   },
   {
     "id": "protected",
+    "alternate": {"kind": "echo_area", "range": 1, "types": ["steel"], "area": true},
     "name": "Protegido",
     "description": "{stats}",
     "image": "assets/benefits/protected.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": [
-      "Venipede",
-      "Whirlipede",
-      "Krabby",
-      "Kingler",
-      "Beldum",
-      "Metang",
-      "Metagross"
-    ],
+    "pokemon": ["Krabby", "Kingler", "Beldum", "Metang", "Metagross"],
     "stats": {
       "block": 10
     }
@@ -241,40 +191,25 @@
   },
   {
     "id": "mamoswine_fang",
+    "alternate": {"kind": "ice_spike", "range": 2, "types": ["ice"]},
     "name": "Colmillo de Mamoswine",
     "description": "{slot} Gira dos vueltas y golpea a los enemigos a tu alrededor. {cooldown}",
     "image": "assets/benefits/mamoswine_fang.png",
     "active": true,
     "amount": 30,
-    "pokemon": [
-      "Toxicroak",
-      "Scolipede",
-      "Carvanha",
-      "Sharpedo",
-      "Swinub",
-      "Piloswine",
-      "Mamoswine"
-    ],
+    "pokemon": ["Toxicroak", "Carvanha", "Sharpedo", "Swinub", "Piloswine", "Mamoswine"],
     "slot": "e",
     "stats": {}
   },
   {
     "id": "minty",
+    "alternate": {"kind": "leaf", "range": 2, "types": ["grass"]},
     "name": "Mentolado",
     "description": "Las bayas curan un 50 por ciento más.",
     "image": "assets/benefits/minty.png",
     "active": false,
     "amount": 0.5,
-    "pokemon": [
-      "Oddish",
-      "Gloom",
-      "Vileplume",
-      "Bellossom",
-      "Sewaddle",
-      "Swadloon",
-      "Leavanny",
-      "Bellsprout"
-    ],
+    "pokemon": ["Oddish", "Gloom", "Vileplume", "Bellossom", "Bellsprout"],
     "stats": {}
   },
   {
@@ -284,28 +219,20 @@
     "image": "assets/benefits/swift.png",
     "active": false,
     "amount": 0.05,
-    "pokemon": [
-      "Diglett",
-      "Dugtrio",
-      "Kabuto",
-      "Kabutops",
-      "Electrike",
-      "Manectric",
-      "Purrloin",
-      "Liepard"
-    ],
+    "pokemon": ["Diglett", "Dugtrio", "Kabuto", "Kabutops", "Electrike", "Manectric"],
     "stats": {
       "evasion": 5
     }
   },
   {
     "id": "hooh_brooch",
+    "alternate": {"kind": "meteorfall", "range": 1, "types": ["fire"], "area": true},
     "name": "Broche de Ho-oh",
     "description": "{slot} Carga 0,2 s y lanza una llamarada hasta 4 veces tu rango. Inflige tu Ataque o el 150 por ciento en forma Fuego. {cooldown}",
     "image": "assets/benefits/hooh_brooch.png",
     "active": true,
     "amount": 30,
-    "pokemon": ["Lampent", "Chandelure", "Magmar", "Magmortar", "Ho_Oh"],
+    "pokemon": ["Magmar", "Magmortar", "Ho_Oh"],
     "slot": "e",
     "stats": {}
   },
@@ -316,19 +243,7 @@
     "amount": 0.1,
     "active": false,
     "slot": null,
-    "pokemon": [
-      "Weedle",
-      "Kakuna",
-      "Beedrill",
-      "Doduo",
-      "Dodrio",
-      "Skorupi",
-      "Drapion",
-      "Drilbur",
-      "Excadrill",
-      "Pawniard",
-      "Bisharp"
-    ],
+    "pokemon": ["Weedle", "Kakuna", "Beedrill", "Doduo", "Dodrio", "Skorupi", "Drapion"],
     "image": "assets/benefits/spiky.png",
     "stats": {
       "range": 10
@@ -374,19 +289,7 @@
     "image": "assets/benefits/blooming.png",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Leafeon",
-      "Sunkern",
-      "Sunflora",
-      "Budew",
-      "Roselia",
-      "Roserade",
-      "Burmy",
-      "Wormadam",
-      "Mothim",
-      "Petilil",
-      "Lilligant"
-    ],
+    "pokemon": ["Leafeon", "Sunkern", "Sunflora", "Budew", "Roselia", "Roserade", "Burmy", "Wormadam", "Mothim"],
     "stats": {}
   },
   {
@@ -396,21 +299,7 @@
     "image": "assets/benefits/royalty.png",
     "active": true,
     "amount": 30,
-    "pokemon": [
-      "Pinsir",
-      "Heracross",
-      "Raikou",
-      "Entei",
-      "Suicune",
-      "Slakoth",
-      "Vigoroth",
-      "Slaking",
-      "Combee",
-      "Vespiquen",
-      "Cobalion",
-      "Terrakion",
-      "Virizion"
-    ],
+    "pokemon": ["Pinsir", "Heracross", "Raikou", "Entei", "Suicune", "Slakoth", "Vigoroth", "Slaking", "Combee", "Vespiquen"],
     "stats": {},
     "slot": "q"
   },
@@ -440,21 +329,7 @@
     "image": "assets/benefits/tailed.png",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Rattata",
-      "Raticate",
-      "Tauros",
-      "Sentret",
-      "Furret",
-      "Zigzagoon",
-      "Linoone",
-      "Bidoof",
-      "Bibarel",
-      "Buizel",
-      "Floatzel",
-      "Minccino",
-      "Cinccino"
-    ],
+    "pokemon": ["Rattata", "Raticate", "Tauros", "Sentret", "Furret", "Zigzagoon", "Linoone", "Bidoof", "Bibarel", "Buizel", "Floatzel"],
     "stats": {
       "defense": -15,
       "speed": 25,
@@ -491,24 +366,13 @@
   },
   {
     "id": "feathered",
+    "alternate": {"kind": "bird", "range": 1, "types": ["flying"]},
     "name": "Emplumado",
     "description": "Al recibir un ataque crítico, aturdes e interrumpes a los enemigos en tu rango durante 0,5 s.",
     "image": "assets/benefits/feathered.png",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Pidgey",
-      "Spearow",
-      "Articuno",
-      "Swablu",
-      "Altaria",
-      "Archen",
-      "Vullaby",
-      "Taillow",
-      "Starly",
-      "Ducklett",
-      "Rufflet"
-    ],
+    "pokemon": ["Pidgey", "Spearow", "Articuno", "Swablu", "Altaria", "Taillow", "Starly"],
     "stats": {}
   },
   {
@@ -537,16 +401,7 @@
     "image": "assets/benefits/ancient.png",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Regirock",
-      "Regice",
-      "Registeel",
-      "Dialga",
-      "Palkia",
-      "Regigigas",
-      "Golett",
-      "Golurk"
-    ],
+    "pokemon": ["Regirock", "Regice", "Registeel", "Dialga", "Palkia", "Regigigas"],
     "stats": {
       "range": -10
     },
@@ -555,6 +410,7 @@
   },
   {
     "id": "rock_core",
+    "alternate": {"kind": "rock_explosion", "range": 1, "types": ["rock"], "area": true},
     "name": "Núcleo de roca",
     "description": "{slot} Carga 0,5 s y libera un aura durante 1 s. Daño y radio triples. {cooldown}",
     "image": "assets/benefits/rock_core.png",
@@ -597,17 +453,7 @@
     "image": "assets/benefits/acuatic.png",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Goldeen",
-      "Seaking",
-      "Barboach",
-      "Whiscash",
-      "Finneon",
-      "Lumineon",
-      "Alomomola",
-      "Horsea",
-      "Seadra"
-    ],
+    "pokemon": ["Goldeen", "Seaking", "Barboach", "Whiscash", "Finneon", "Lumineon", "Horsea", "Seadra"],
     "stats": {
       "attack": -10,
       "range": 20
@@ -622,18 +468,7 @@
     "image": "assets/benefits/rock_thrower.png",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Geodude",
-      "Graveler",
-      "Golem",
-      "Lunatone",
-      "Solrock",
-      "Cranidos",
-      "Rampardos",
-      "Roggenrola",
-      "Boldore",
-      "Gigalith"
-    ],
+    "pokemon": ["Geodude", "Graveler", "Golem", "Lunatone", "Solrock", "Cranidos", "Rampardos"],
     "stats": {
       "range": 100,
       "speed": -60,
@@ -644,6 +479,7 @@
   },
   {
     "id": "shelders_shell",
+    "alternate": {"kind": "ice_beam", "range": 1, "types": ["ice"]},
     "name": "Concha de Shellder",
     "description": "{slot} Bloqueo crítico +50% durante 5 s. Bloquear congela al atacante 1 s. {cooldown}",
     "image": "assets/benefits/shelders_shell.png",
@@ -653,12 +489,13 @@
       "freezeMs": 1000
     },
     "active": true,
-    "pokemon": ["Lapras", "Glaceon", "Vanillite", "Vanillish", "Vanilluxe"],
+    "pokemon": ["Lapras", "Glaceon"],
     "slot": "q",
     "amount": 60
   },
   {
     "id": "groudons_scale",
+    "alternate": {"kind": "fire_core_orb", "range": 2, "types": ["ground", "fire"]},
     "name": "Escama de Groudon",
     "description": "{slot} Consume 10 esencias aleatorias para liberar una línea de erupciones de Fuego. Daño igual al triple de tu Ataque. {cooldown}",
     "image": "assets/benefits/groudons_scale.png",
@@ -668,12 +505,13 @@
       "essenceCost": 10
     },
     "active": true,
-    "pokemon": ["Druddigon", "Groudon", "Heatmor", "Torkoal"],
+    "pokemon": ["Groudon", "Torkoal"],
     "slot": "e",
     "amount": 120
   },
   {
     "id": "dealer",
+    "alternate": {"kind": "dealer_slap", "range": 1, "types": ["normal", "fairy"], "area": true},
     "name": "Crupier",
     "description": "{slot} Gira durante dos segundos y redistribuye todas tus esencias.",
     "image": "assets/benefits/dealer.png",
@@ -702,18 +540,7 @@
       "berryChance": -0.15
     },
     "active": false,
-    "pokemon": [
-      "Chinchou",
-      "Lanturn",
-      "Clamperl",
-      "Huntail",
-      "Gorebyss",
-      "Lillipup",
-      "Herdier",
-      "Stoutland",
-      "Trubbish",
-      "Garbodor"
-    ],
+    "pokemon": ["Chinchou", "Lanturn", "Clamperl", "Huntail", "Gorebyss"],
     "stats": {}
   },
   {
@@ -725,18 +552,7 @@
       "projectileBonus": 1
     },
     "active": false,
-    "pokemon": [
-      "Drowzee",
-      "Hypno",
-      "Cresselia",
-      "Phione",
-      "Manaphy",
-      "Munna",
-      "Musharna",
-      "Solosis",
-      "Duosion",
-      "Reuniclus"
-    ],
+    "pokemon": ["Drowzee", "Hypno", "Cresselia", "Phione", "Manaphy"],
     "stats": {}
   },
   {
@@ -759,7 +575,7 @@
     "image": "assets/benefits/nobility.png",
     "rules": {},
     "active": false,
-    "pokemon": ["Mantyke", "Mantine", "Tornadus", "Thundurus", "Landorus"],
+    "pokemon": ["Mantyke", "Mantine"],
     "stats": {
       "size": 20,
       "attack": 20,
@@ -797,6 +613,7 @@
   },
   {
     "id": "guild_leyend",
+    "alternate": {"kind": "aural_sphere", "range": 3, "element": "fighting"},
     "name": "Leyenda del Gremio",
     "description": "{stats} Todos los encargos son rojos y su pago se triplica.",
     "image": "assets/benefits/guild_leyend.png",
@@ -840,16 +657,7 @@
     "image": "assets/benefits/aviodant.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Caterpie",
-      "Metapod",
-      "Butterfree",
-      "Mareep",
-      "Flaaffy",
-      "Ampharos",
-      "Woobat",
-      "Swoobat"
-    ],
+    "pokemon": ["Caterpie", "Metapod", "Butterfree", "Mareep", "Flaaffy", "Ampharos"],
     "stats": {
       "evasion": 15,
       "defense": -5
@@ -916,19 +724,7 @@
       "rescueAggro": 1
     },
     "active": false,
-    "pokemon": [
-      "Whismur",
-      "Loudred",
-      "Exploud",
-      "Volbeat",
-      "Illumise",
-      "Chingling",
-      "Chimecho",
-      "Kricketot",
-      "Kricketune",
-      "Chatot",
-      "Audino"
-    ],
+    "pokemon": ["Whismur", "Loudred", "Exploud", "Volbeat", "Illumise", "Chingling", "Chimecho", "Kricketot", "Kricketune", "Chatot"],
     "stats": {
       "evasion": 5
     }
@@ -963,19 +759,7 @@
       "leaderChance": 0.15
     },
     "active": false,
-    "pokemon": [
-      "Mime_Jr_",
-      "Mr_Mime",
-      "Glameow",
-      "Purugly",
-      "Uxie",
-      "Mesprit",
-      "Azelf",
-      "Shaymin",
-      "Scraggy",
-      "Scrafty",
-      "Psyduck"
-    ],
+    "pokemon": ["Mime_Jr_", "Mr_Mime", "Glameow", "Purugly", "Uxie", "Mesprit", "Azelf", "Shaymin", "Psyduck"],
     "stats": {}
   },
   {
@@ -987,28 +771,16 @@
       "exitRange": 4
     },
     "active": false,
-    "pokemon": [
-      "Shellos",
-      "Gastrodon",
-      "Tympole",
-      "Palpitoad",
-      "Seismitoad",
-      "Cottonee",
-      "Whimsicott",
-      "Reshiram",
-      "Zekrom",
-      "Kyurem",
-      "Victini"
-    ],
+    "pokemon": ["Shellos", "Gastrodon"],
     "stats": {}
   },
   {
     "id": "fruitbearing",
     "name": "Frutal",
-    "description": "Al recibir un ataque crítico tienes un 10% de probabilidad de generar una baya.",
+    "description": "Al recibir un ataque crítico tienes un 50% de probabilidad de generar una baya.",
     "image": "assets/benefits/fruitbearing.png",
     "rules": {
-      "criticalBerry": 0.1
+      "criticalBerry": 0.5
     },
     "active": false,
     "pokemon": ["Tropius", "Cherubi", "Cherrim"],
@@ -1035,7 +807,7 @@
       "reflectCritical": 1
     },
     "active": false,
-    "pokemon": ["Houndour", "Houndoom", "Gothita", "Gothorita", "Gothitelle"],
+    "pokemon": ["Houndour", "Houndoom"],
     "stats": {}
   },
   {
@@ -1054,6 +826,7 @@
   },
   {
     "id": "flaming",
+    "alternate": {"kind": "fire_area", "range": 1, "types": ["fire"], "area": true},
     "name": "Ardiente",
     "description": "{attackType} Resistes el daño de Fuego.",
     "image": "assets/benefits/flaming.png",
@@ -1061,16 +834,7 @@
       "fireAttack": 1
     },
     "active": false,
-    "pokemon": [
-      "Rapidash",
-      "Darmanitan",
-      "Volcarona",
-      "Vulpix",
-      "Ninetales",
-      "Moltres",
-      "Slugma",
-      "Magcargo"
-    ],
+    "pokemon": ["Rapidash", "Vulpix", "Ninetales", "Moltres", "Slugma", "Magcargo"],
     "stats": {},
     "excludes": ["acuatic", "wooden"],
     "affinity": {
@@ -1080,6 +844,7 @@
   },
   {
     "id": "sibyl",
+    "alternate": {"kind": "cosmic_sphere", "range": 3, "types": ["psychic"]},
     "name": "Sibila",
     "description": "{attackType} Recarga de habilidades −25%.",
     "image": "assets/benefits/sibyl.png",
@@ -1088,7 +853,7 @@
       "cooldownReduction": 0.25
     },
     "active": false,
-    "pokemon": ["Golduck", "Smoochum", "Jynx", "Espeon", "Sigilyph"],
+    "pokemon": ["Golduck", "Smoochum", "Jynx", "Espeon"],
     "stats": {},
     "attackType": "psychic"
   },
@@ -1099,7 +864,7 @@
     "image": "assets/benefits/skeptic.png",
     "rules": {},
     "active": false,
-    "pokemon": ["Elgyem", "Beheeyem", "Darkrai", "Umbreon", "Mewtwo"],
+    "pokemon": ["Darkrai", "Umbreon", "Mewtwo"],
     "stats": {},
     "affinity": {
       "psychic": 0.5,
@@ -1127,19 +892,7 @@
     "image": "assets/benefits/adamant.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Machop",
-      "Machoke",
-      "Machamp",
-      "Magikarp",
-      "Gyarados",
-      "Dratini",
-      "Dragonair",
-      "Dragonite",
-      "Torchic",
-      "Combusken",
-      "Blaziken"
-    ],
+    "pokemon": ["Machop", "Machoke", "Machamp", "Dratini", "Dragonair", "Dragonite", "Torchic", "Combusken", "Blaziken"],
     "stats": {
       "attack": 20,
       "range": -10
@@ -1177,15 +930,7 @@
     "image": "assets/benefits/lax.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Shellder",
-      "Cloyster",
-      "Aron",
-      "Lairon",
-      "Aggron",
-      "Cubchoo",
-      "Beartic"
-    ],
+    "pokemon": ["Shellder", "Cloyster", "Aron", "Lairon", "Aggron"],
     "stats": {
       "defense": 20,
       "attackSpeed": -10
@@ -1220,20 +965,7 @@
     "image": "assets/benefits/naughty.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Jolteon",
-      "Bagon",
-      "Shelgon",
-      "Salamence",
-      "Chimchar",
-      "Monferno",
-      "Infernape",
-      "Mienfoo",
-      "Mienshao",
-      "Deino",
-      "Zweilous",
-      "Hydreigon"
-    ],
+    "pokemon": ["Jolteon", "Bagon", "Shelgon", "Salamence", "Chimchar", "Monferno", "Infernape"],
     "stats": {
       "speed": 20,
       "defense": -5,
@@ -1247,18 +979,7 @@
     "image": "assets/benefits/relaxed.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Slowpoke",
-      "Slowbro",
-      "Slowking",
-      "Mudkip",
-      "Marshtomp",
-      "Swampert",
-      "Bronzor",
-      "Bronzong",
-      "Ferroseed",
-      "Ferrothorn"
-    ],
+    "pokemon": ["Slowpoke", "Slowbro", "Slowking", "Mudkip", "Marshtomp", "Swampert", "Bronzor", "Bronzong"],
     "stats": {
       "defense": 20,
       "speed": -10
@@ -1271,15 +992,7 @@
     "image": "assets/benefits/brave.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Breloom",
-      "Deerling",
-      "Timburr",
-      "Gurdurr",
-      "Conkeldurr",
-      "Karrablast",
-      "Escavalier"
-    ],
+    "pokemon": ["Breloom"],
     "stats": {
       "attack": 20,
       "speed": -10
@@ -1292,17 +1005,7 @@
     "image": "assets/benefits/lonely.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Treecko",
-      "Grovyle",
-      "Sceptile",
-      "Gible",
-      "Gabite",
-      "Garchomp",
-      "Axew",
-      "Fraxure",
-      "Haxorus"
-    ],
+    "pokemon": ["Treecko", "Grovyle", "Sceptile", "Gible", "Gabite", "Garchomp"],
     "stats": {
       "attack": 20,
       "defense": -10
@@ -1315,15 +1018,7 @@
     "image": "assets/benefits/good_vision.png",
     "rules": {},
     "active": false,
-    "pokemon": [
-      "Ledyba",
-      "Ledian",
-      "Flareon",
-      "Hoothoot",
-      "Noctowl",
-      "Patrat",
-      "Watchog"
-    ],
+    "pokemon": ["Ledyba", "Ledian", "Flareon", "Hoothoot", "Noctowl"],
     "stats": {
       "range": 30,
       "attackSpeed": -15
@@ -1338,14 +1033,7 @@
       "tropicalEssence": 3
     },
     "active": false,
-    "pokemon": [
-      "Feebas",
-      "Milotic",
-      "Exeggcute",
-      "Lotad",
-      "Lombre",
-      "Basculin"
-    ],
+    "pokemon": ["Feebas", "Milotic", "Exeggcute", "Lotad", "Lombre"],
     "stats": {},
     "affinity": {
       "water": 0.5,
@@ -1379,7 +1067,7 @@
   {
     "id": "toxic",
     "name": "Tóxico",
-    "description": "{attackType} Al recoger una baya, cada enemigo a 2×Rango recibe tanto daño como HP recuperes.",
+    "description": "{attackType} Al recoger una baya, cada enemigo del piso recibe tanto daño como HP recuperes.",
     "image": "assets/benefits/toxic.png",
     "active": false,
     "pokemon": [
@@ -1396,7 +1084,7 @@
     "stats": {},
     "rules": {
       "poisonAttack": 1,
-      "berryPulseRange": 2
+      "berryPulse": 1
     },
     "attackType": "poison"
   },
@@ -1406,16 +1094,7 @@
     "description": "Flotas sobre agua, lava y abismos, incluso después de cambiar de forma.",
     "image": "assets/benefits/levitating.png",
     "active": false,
-    "pokemon": [
-      "Hoppip",
-      "Skiploom",
-      "Jumpluff",
-      "Latias",
-      "Latios",
-      "Tynamo",
-      "Eelektrik",
-      "Eelektross"
-    ],
+    "pokemon": ["Hoppip", "Skiploom", "Jumpluff", "Latias", "Latios"],
     "stats": {},
     "rules": {
       "floatHeight": 7
@@ -1448,6 +1127,7 @@
   },
   {
     "id": "igneous",
+    "alternate": {"kind": "fireball", "range": 2, "types": ["fire"]},
     "name": "Ígneo",
     "image": "assets/benefits/igneous.png",
     "description": "{attackType} Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
@@ -1455,20 +1135,11 @@
     "amount": 0,
     "element": "fire",
     "lowHPAttack": 25,
-    "pokemon": [
-      "Charmander",
-      "Charmeleon",
-      "Charizard",
-      "Cyndaquil",
-      "Quilava",
-      "Typhlosion",
-      "Tepig",
-      "Pignite",
-      "Emboar"
-    ]
+    "pokemon": ["Charmander", "Charmeleon", "Charizard", "Cyndaquil", "Quilava", "Typhlosion"]
   },
   {
     "id": "sylvan",
+    "alternate": {"kind": "silvester_orb", "range": 2, "types": ["grass"]},
     "name": "Silvestre",
     "image": "assets/benefits/sylvan.png",
     "description": "{attackType} Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
@@ -1476,20 +1147,11 @@
     "amount": 0,
     "element": "grass",
     "lowHPAttack": 25,
-    "pokemon": [
-      "Bulbasaur",
-      "Ivysaur",
-      "Venusaur",
-      "Chikorita",
-      "Bayleef",
-      "Meganium",
-      "Snivy",
-      "Servine",
-      "Serperior"
-    ]
+    "pokemon": ["Bulbasaur", "Ivysaur", "Venusaur", "Chikorita", "Bayleef", "Meganium"]
   },
   {
     "id": "torrent",
+    "alternate": {"kind": "hydro_burst", "range": 2, "types": ["water"]},
     "name": "Torrencial",
     "image": "assets/benefits/torrent.png",
     "description": "{attackType} Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
@@ -1497,17 +1159,7 @@
     "amount": 0,
     "element": "water",
     "lowHPAttack": 25,
-    "pokemon": [
-      "Squirtle",
-      "Wartortle",
-      "Blastoise",
-      "Totodile",
-      "Croconaw",
-      "Feraligatr",
-      "Oshawott",
-      "Dewott",
-      "Samurott"
-    ]
+    "pokemon": ["Squirtle", "Wartortle", "Blastoise", "Totodile", "Croconaw", "Feraligatr"]
   },
   {
     "id": "ofidio",
@@ -1526,23 +1178,13 @@
   },
   {
     "id": "static",
+    "alternate": {"kind": "electric_ball", "range": 2, "types": ["electric"]},
     "name": "Estático",
     "image": "assets/benefits/static.png",
     "description": "Al recibir un ataque crítico, paralizas al atacante durante 1 s.",
     "active": false,
     "amount": 0,
-    "pokemon": [
-      "Elekid",
-      "Electabuzz",
-      "Electivire",
-      "Pichu",
-      "Pikachu",
-      "Raichu",
-      "Plusle",
-      "Minun",
-      "Pachirisu",
-      "Emolga"
-    ]
+    "pokemon": ["Elekid", "Electabuzz", "Electivire", "Pichu", "Pikachu", "Raichu", "Plusle", "Minun", "Pachirisu"]
   },
   {
     "id": "impregnable",
@@ -1551,7 +1193,7 @@
     "description": "Los aumentos de Crítico y Evasión también aumentan tu Bloqueo crítico. Los aumentos de Tamaño también aumentan tus HP máximos.",
     "active": false,
     "amount": 0,
-    "pokemon": ["Bastiodon", "Wynaut", "Wobbuffet", "Cryogonal"]
+    "pokemon": ["Bastiodon", "Wynaut", "Wobbuffet"]
   },
   {
     "id": "forgotten_bone",
@@ -1588,16 +1230,7 @@
     "stats": {
       "critical": 10
     },
-    "pokemon": [
-      "Sneasel",
-      "Weavile",
-      "Poochyena",
-      "Mightyena",
-      "Zangoose",
-      "Giratina",
-      "Zorua",
-      "Zoroark"
-    ],
+    "pokemon": ["Sneasel", "Weavile", "Poochyena", "Mightyena", "Zangoose", "Giratina"],
     "basicAttack": "una sombra de tipo Fantasma"
   },
   {
@@ -1612,18 +1245,7 @@
     "stats": {
       "critical": 10
     },
-    "pokemon": [
-      "Pidgeotto",
-      "Pidgeot",
-      "Fearow",
-      "Archeops",
-      "Mandibuzz",
-      "Swellow",
-      "Staravia",
-      "Staraptor",
-      "Swanna",
-      "Braviary"
-    ],
+    "pokemon": ["Pidgeotto", "Pidgeot", "Fearow", "Swellow", "Staravia", "Staraptor"],
     "basicAttack": "un picotazo cargado de tipo Volador"
   }
 ]

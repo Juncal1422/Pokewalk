@@ -1,6 +1,7 @@
 import { gameTime } from './clock.js';
 import { groundFree, hasSight } from './terrain.js';
 import { movementRate, attackReach } from './stats.js';
+import { chooseBasic } from './attack-choice.js';
 import { TILE } from './constants.js';
 import { game } from './state.js';
 
@@ -135,7 +136,9 @@ export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove)
   }
   const fleeing = enemy.retreatTicks > 0;
   if (fleeing) enemy.retreatTicks--;
-  const inRange = seesPlayer && !fleeing && !returnToLand && distance <= reach + 5 && (!player.ally || hasSight(enemy,player));
+  if (pursuing) enemy.plannedAttack ??= chooseBasic(enemy);
+  const strikeReach = reach * (enemy.plannedAttack?.range ?? 1);
+  const inRange = seesPlayer && !fleeing && !returnToLand && distance <= strikeReach + 5 && (!player.ally || hasSight(enemy,player));
   const simulationTime = gameTime();
   if (!inRange) enemy.aimSince = null;
   if (fleeing && onLand && distance >= reach * 2) {

@@ -7,7 +7,6 @@ import {playSound} from './audio.js';
 import { levelUp } from './experience.js';
 import { effect, pickupEffect } from './abilities.js';
 import { gameTime } from './clock.js';
-import { attackReach } from './stats.js';
 import { canMove, inflictDamage } from './entities.js';
 import { essenceIcon,essenceNames } from './hud.js';
 import { TILE } from './constants.js';
@@ -101,6 +100,9 @@ export function spawnFloorItems() {
     if (game.items[itemId].oncePerMission) mission.candyPlaced=true;
     mission.itemsPlaced++;
   }
+  const found = game.drops.some(drop => game.items[drop.id]?.berry
+    ? game.held.has('collector') : game.held.has('treasure_finder'));
+  if (found) effect('bounty', game.player.x + TILE / 2, game.player.y, 350);
 }
 
 // La Semilla crece sólo con las nuevas recogidas que disparan Brote acuático.
@@ -198,9 +200,9 @@ export function collectItems(player, strike = null) {
     console.info('[Objeto] Recogido', item.name);
     player.hp = Math.min(player.stats.hpMax, player.hp + Math.ceil(player.stats.hpMax * (item.healFraction || 0) * (1 + (item.healFraction?amount('minty'):0))));
     const healed = player.hp - previous.hp;
-    const pulseRadius = item.berry && healed > 0 && rule('berryPulseRange') * attackReach(player.stats);
-    if (pulseRadius) for (const enemy of game.entities) {
-      if (!enemy.isPlayer && !enemy.ally && enemy.hp && Math.hypot(enemy.x-player.x,enemy.y-player.y)<=pulseRadius)
+    if (item.berry && game.held.has('minty')) pickupEffect(player,'leaf_aura');
+    if (item.berry && healed > 0 && rule('berryPulse')) for (const enemy of game.entities) {
+      if (!enemy.isPlayer && !enemy.ally && enemy.hp)
         inflictDamage(player,enemy,healed,false,false,true);
     }
     // Usamos la diferencia después del límite de PV para mostrar solo la curación efectiva.

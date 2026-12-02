@@ -8,18 +8,19 @@ from PIL import Image, ImageChops
 ROOT = Path(__file__).resolve().parents[1]
 EFFECTS = ROOT / 'assets/effects'
 INDEX = ROOT / 'js/data/effect-atlas.js'
-aliases = {'battery_burst': 'battery', 'purple_smite': 'purple',
+aliases = {'electricball': 'electric_ball', 'rock_explosion/pieces': 'rock_explosion_pieces', 'battery_burst': 'battery', 'purple_smite': 'purple',
            'bone_throw/impact': 'bone_impact', 'heal_aura/pieces': 'heal_pieces'}
 
 
-def transparent_source(path):
+def transparent_source(path, save=False):
     with Image.open(path) as original:
         image = original.convert('RGBA')
     red, green, blue, alpha = image.split()
     white = ImageChops.darker(ImageChops.darker(red, green), blue).point(lambda v: 255 if v == 255 else 0)
     if ImageChops.multiply(white, alpha).getbbox():
         image.paste((0, 0, 0, 0), mask=white)
-        image.save(path)
+        if save:
+            image.save(path)
     return image
 
 
@@ -43,7 +44,7 @@ def join(rows):
 
 def build():
     for icon in (ROOT / 'assets/benefits').glob('*.png'):
-        transparent_source(icon)
+        transparent_source(icon, save=True)
     source = INDEX.read_text()
     entries = {}
     comments = {}

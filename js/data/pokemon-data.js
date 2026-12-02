@@ -1,4 +1,4 @@
-import { EXCLUDED_DEX } from '../core/constants.js';
+import { LAST_DEX } from '../core/constants.js';
 import { game } from '../core/state.js';
 
 // Algunas hojas ya trasladan el dibujo dentro de la celda. Restamos esa
@@ -75,7 +75,7 @@ async function fetchAnimation(baseUrl, animations, candidates, images) {
 
 // Carga y almacena en caché las acciones de una especie, con alternativas cuando falta una animación.
 export async function loadPokemonData(pokedexNumber, shiny=false) {
-  if (EXCLUDED_DEX.has(pokedexNumber)) return null;
+  if (pokedexNumber > LAST_DEX) return null;
   const key=shiny ? pokedexNumber+':shiny' : pokedexNumber;
   if (game.spriteCache.has(key)) return game.spriteCache.get(key);
   const request=fetchSpecies(pokedexNumber,shiny);

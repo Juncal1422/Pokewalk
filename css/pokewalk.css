@@ -122,7 +122,7 @@
   --fire-attack-filter: sepia(1) saturate(5) hue-rotate(330deg);
   --tropical-filter: saturate(2);
   --player-golden-filter: sepia(1) saturate(3) brightness(1.15);
-  --player-amulet-filter: sepia(.35) hue-rotate(235deg) saturate(1.45);
+  --player-amulet-filter: sepia(1) saturate(4) hue-rotate(235deg);
   --pokemon-evasion-filter: saturate(.5);
   --pokemon-hit-filter: sepia(1) saturate(12) hue-rotate(315deg);
   --leader-flash-first: sepia(1) saturate(9) hue-rotate(305deg);

@@ -3,6 +3,7 @@ import {playSound} from './audio.js';
 import { gameTime } from './clock.js';
 import { paralyze, knockback,updateWildAbility, releaseSpines, effect, attackElement, elementalHit, launchWeapon, featherStun } from './abilities.js';
 import { bindHealthAttack,settleStats,applyBenefitStats, amount, combatBenefits, playerStats, synergyActive } from './benefits.js';
+import { chooseBasic } from './attack-choice.js';
 import { attackMotion } from './attack-motion.js';
 import { updateEnemy, fleeRescue, trySidestep } from './enemy-ai.js';
 import { encounters, onDefeat } from './missions.js';
@@ -123,18 +124,24 @@ export function canMove(entity, x, y) {
 }
 
 // Prepara un solo impacto pendiente y selecciona la animación para el arma equipada.
-export function triggerAttack(attacker) {
+export function triggerAttack(attacker, aimedDirection) {
   if (!['Idle','Walk'].includes(attacker.state)) return;
   if (attacker.dash?.until > gameTime() || attacker.frozenUntil>gameTime() || attacker.rockUntil>gameTime() || attacker.paralyzedUntil>gameTime() || attacker.hp === 0 || (attacker.isPlayer && game.cast)) return;
   if(attacker.boneInFlight || gameTime() < (attacker.nextAttackAt ?? 0))return false;
+  const move = attacker.plannedAttack ?? chooseBasic(attacker);
+  attacker.plannedAttack = null;
+  attacker.basicMove = move;
+  if (aimedDirection != null) attacker.dir = aimedDirection;
+  const held = move.legacy ? combatBenefits(attacker) : new Set();
   attacker.impactPending = true;
   // Sólo los modificadores direccionales usan la trayectoria del colmillo durante el golpe.
-  attacker.relicWeapon=[...(combatBenefits(attacker)??[])].map(id=>game.benefits.get(id)?.weapon).find(Boolean);
-  attacker.fangStrike = !attacker.relicWeapon && !['acuatic','rock_thrower','ancient'].some(id=>combatBenefits(attacker)?.has(id)) && (combatBenefits(attacker)?.has('rhyhorn_horn') || combatBenefits(attacker)?.has('spiky'));
-  attacker.doubleStrike = attacker.fangStrike && attacker.isPlayer && synergyActive('doubleStrike');
-  // Fija una sola hoja para que los fotogramas de impacto y el render usen el mismo reloj.
-  const weapon = [...(combatBenefits(attacker) ?? [])].map(id => game.benefits.get(id)).find(benefit => benefit?.spriteanimations);
-  attacker.attackAnimation = attacker.relicWeapon ? (['peck','shadow_tag'].includes(attacker.relicWeapon)?attacker.anims.Charge:attacker.relicWeapon==='bite'?attacker.anims.Attack:attacker.anims.Shoot) ?? attacker.anims.Attack : weapon?.spriteanimations.map(name => attacker.anims[name]).find(Boolean) ?? attacker.anims.Attack;
+  attacker.relicWeapon = [...held].map(id=>game.benefits.get(id)?.weapon).find(Boolean);
+  attacker.fangStrike = !attacker.relicWeapon && (held.has('rhyhorn_horn') || held.has('spiky'));
+  const weapon = [...held].map(id => game.benefits.get(id)).find(benefit => benefit?.spriteanimations);
+  const action = move.kind ? (move.area || move.contact ? 'Strike' : 'Shoot')
+    : ['peck','shadow_tag'].includes(attacker.relicWeapon) ? 'Charge'
+    : attacker.relicWeapon === 'bite' ? 'Attack' : attacker.relicWeapon ? 'Shoot' : null;
+  attacker.attackAnimation = attacker.anims[action] ?? weapon?.spriteanimations.map(name => attacker.anims[name]).find(Boolean) ?? attacker.anims.Attack;
   attacker.strikesDone = 0;
   const animation = attacker.attackAnimation;
   const frames = Array.from({length: animation.frames}, (_, frame) => animation.durs[frame] || 8);
@@ -144,13 +151,21 @@ export function triggerAttack(attacker) {
   attacker.nextAttackAt = gameTime() + animationMs
     + recoveryMs * attackRate(60) / attackRate(attacker.stats.attackSpeed);
   setState(attacker, 'Attack');
+  if (!attacker.isPlayer) {
+    const cut = ['peck','bite'].includes(attacker.relicWeapon);
+    const shot = move.kind && !move.contact && !move.area || ['bone_throw','iron_bomb'].includes(attacker.relicWeapon) ||
+      held.has('rock_thrower') || held.has('acuatic');
+    attacker.warning = {x:attacker.x, y:attacker.y, dir:attacker.dir, area:move.area,
+      reach:move.range * attackReach(attacker.stats), cut, width:shot ? 10 : BODY_RADIUS*attacker.stats.size/100,
+      until:gameTime()+700};
+  }
   return true;
 }
 
 // Consultamos las posiciones actuales en el impacto: el objetivo puede entrar o esquivar.
 function resolveImpact(attacker) {
   attacker.strikesDone++;
-  attacker.impactPending = attacker.doubleStrike && attacker.strikesDone < 2;
+  attacker.impactPending = false;
   const [deltaX, deltaY] = DIR_VEC[attacker.dir];
   const directionLength = Math.hypot(deltaX, deltaY), directionX = deltaX / directionLength, directionY = deltaY / directionLength;
   const reach = attackReach(attacker.stats);
@@ -166,7 +181,16 @@ function resolveImpact(attacker) {
   if (attacker.isPlayer) collectItems(attacker, (drop) =>
     Math.hypot(drop.x - attacker.x, drop.y - attacker.y) <= reach && inStrike(drop.x, drop.y, strikeRadius));
 
-  const weapons=combatBenefits(attacker);
+  const move = attacker.basicMove;
+  const weapons = move.legacy ? combatBenefits(attacker) : new Set();
+  if (move.kind) {
+    if (!move.area && !move.contact) { launchWeapon(attacker,move.kind,move); return; }
+    const distance = move.area ? 0 : reach * .65;
+    const fx = effect(move.kind,attacker.x+directionX*distance,attacker.y+directionY*distance,220,attacker.dir,attacker);
+    fx.diameter = reach * 2;
+    fx.fixedElement = true;
+    fx.attackTint = move.tint ? move.element : null;
+  }
   const replacement=attacker.relicWeapon;
   if(replacement==='peck' && (weapons.has('igneous') || weapons.has('flaming'))){
     launchWeapon(attacker,'fire_spike');return;
@@ -185,7 +209,7 @@ function resolveImpact(attacker) {
   for (const target of game.entities) {
     if (!target.hp || target===attacker || (attacker.isPlayer ? target.ally : target!==(attacker.prey??game.player))) continue;
     if (!hasSight(attacker,target)) continue;
-    if (cut && replacement!=='shadow_tag' ? ((target.x-attacker.x)*directionX+(target.y-attacker.y)*directionY<=0 ||
+    if (move.area ? Math.hypot(target.x-attacker.x,target.y-attacker.y)>reach+bodyRadius(target) : cut && replacement!=='shadow_tag' ? ((target.x-attacker.x)*directionX+(target.y-attacker.y)*directionY<=0 ||
         Math.hypot(target.x-attacker.x-directionX*reach*.65,target.y-attacker.y-directionY*reach*.65)>reach+bodyRadius(target))
         : !inStrike(target.x,target.y,strikeRadius+bodyRadius(target))) continue;
     const simulationTime = gameTime();
@@ -198,10 +222,11 @@ function resolveImpact(attacker) {
       continue;
     }
     const critical = criticalHit(attacker,target);
-    const power=damageFor(attacker,target,critical),element=replacement==='peck'?'flying':replacement==='shadow_tag'?'ghost':attackElement(attacker);
-    if(!(element ? elementalHit(attacker,target,power,element,false,critical) : inflictDamage(attacker,target,power,critical)))continue;
+    const power=damageFor(attacker,target,critical)*(move.power ?? 1),element=move.element ?? (move.tackle ? null : replacement==='peck'?'flying':replacement==='shadow_tag'?'ghost':attackElement(attacker));
+    if(!(element ? elementalHit(attacker,target,power,element,false,critical,!!move.kind) : inflictDamage(attacker,target,power,critical)))continue;
     if (target.hp && (target.abilityCast || (target.boss && (target.bossResponse || target.state==='Attack')))) continue;
     if (attacker.impactPending || (attacker.boss && target.isPlayer)) continue;
+    if (move.area) { knockback(attacker,target,10); continue; }
     // El retroceso se detiene en el primer obstáculo del recorrido.
     for (let step = 0; step < (weapons?.has('ancient')?16:10); step++) {
       if (!canMove(target, target.x + directionX, target.y + directionY)) break;
@@ -228,6 +253,8 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
   let blocked = false;
   const defendingBenefits=combatBenefits(target)??new Set();
   if (!exact && attacker!==target) {
+    if (!attacker.isPlayer && !attacker.ally && game.mission.number < 25)
+      incomingDamage *= .5 + .02 * (game.mission.number - 1);
     if (target.isPlayer && simulationTime - target.lastHit < PLAYER_GRACE_MS) return;
     const species = game.pokemon.get(attacker.dex), targetSpecies = game.pokemon.get(target.dex);
     if (attacker !== target && species.essences.some(type => targetSpecies.essences.includes(type))) incomingDamage *= 1 - amount('heartbreaker',defendingBenefits);
@@ -250,7 +277,10 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
   target.hitNumbers=(target.hitNumbers??[]).filter(hit=>simulationTime-hit.time<750);
   target.hitNumbers.push({damage:previousHP-target.hp,critical,time:simulationTime});
   if(critical){
-    if(Math.random()<actorRule(target,'criticalBerry'))dropItem(randomBerry(),target);
+    if (Math.random() < actorRule(target,'criticalBerry')) {
+      dropItem(randomBerry(),target);
+      effect('leaf_aura',target.x,target.y,350).follow=target;
+    }
     if(actorRule(target,'reflectCritical'))for(const enemy of game.entities){
       if(enemy.hp && !enemy.ally && enemy.isPlayer!==target.isPlayer)inflictDamage(target,enemy,damage,false,false,true);
     }

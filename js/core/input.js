@@ -19,8 +19,16 @@ export function attachInput() {
     if (!player?.dash && player?.state === 'Walk') setState(player, 'Idle');
   }
   // Inicia el ataque del jugador si el piso está activo y el jugador sigue vivo.
-  function attack() {
-    if (!game.changingLevel && game.player?.hp) triggerAttack(game.player);
+  function attack(event) {
+    if (game.changingLevel || !game.player?.hp) return;
+    let direction;
+    if (event.target === gameCanvas) {
+      const rect = gameCanvas.getBoundingClientRect();
+      const dx = (event.clientX - rect.left) / rect.width * gameCanvas.width - gameCanvas.width / 2;
+      const dy = (event.clientY - rect.top) / rect.height * gameCanvas.height - gameCanvas.height / 2;
+      if (dx || dy) direction = (Math.round(Math.atan2(dx,dy)/(Math.PI/4))+8)%8;
+    }
+    triggerAttack(game.player,direction);
   }
 
   // Reconoce los paneles que permiten transmitir el clic como ataque.
@@ -54,7 +62,7 @@ export function attachInput() {
     event.preventDefault();
     if (event.button !== 0 || !event.isPrimary) return;
     gameCanvas.focus();
-    attack();
+    attack(event);
   });
   listen(document, 'pointerdown', event => {
     if(event.target.closest?.('nav button'))return; if (event.target !== gameCanvas && !isPanel(event.target)) cancelInput(); });

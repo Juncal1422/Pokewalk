@@ -13,16 +13,8 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Taillow",
-        "Cherubi",
-        "Lillipup",
-        "Budew",
-        "Cottonee",
-        "Petilil",
-        "Slakoth"
-      ],
-      "9-16": ["Snover", "Lombre", "Nuzleaf", "Lileep", "Herdier", "Swadloon"],
+      "1-8": ["Taillow", "Cherubi", "Budew", "Slakoth", "Hoothoot", "Paras", "Shroomish"],
+      "9-16": ["Snover", "Lombre", "Nuzleaf", "Lileep", "Farfetch_d", "Skiploom"],
       "17-25": [
         "Munchlax",
         "Gloom",
@@ -36,9 +28,9 @@
     },
     "leaders": {
       "1-8": ["Cherrim", "Carnivine", "Girafarig", "Tropius"],
-      "9-16": ["Abomasnow", "Cradily", "Leavanny", "Stoutland"],
+      "9-16": ["Abomasnow", "Cradily", "Leafeon", "Ursaring"],
       "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
-      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "26-36": ["Celebi", "Shaymin", "Regigigas"],
       "37-50": ["Celebi", "Slaking"]
     },
     "paletteStepMs": 200,
@@ -76,14 +68,7 @@
         "Meowth",
         "Snubbull"
       ],
-      "9-16": [
-        "Skiploom",
-        "Staravia",
-        "Buneary",
-        "Rufflet",
-        "Loudred",
-        "Lickitung"
-      ],
+      "9-16": ["Skiploom", "Staravia", "Buneary", "Loudred", "Lickitung", "Pidgeotto"],
       "17-25": [
         "Munchlax",
         "Weepinbell",
@@ -97,7 +82,7 @@
     },
     "leaders": {
       "1-8": ["Granbull", "Noctowl", "Swellow", "Zangoose"],
-      "9-16": ["Exploud", "Braviary", "Lickilicky", "Leafeon"],
+      "9-16": ["Exploud", "Lickilicky", "Leafeon", "Ursaring"],
       "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
       "26-36": ["Celebi", "Regigigas", "Slaking"],
       "37-50": ["Celebi", "Shaymin"]
@@ -126,45 +111,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Sunkern",
-        "Hoppip",
-        "Cottonee",
-        "Shroomish",
-        "Bellsprout",
-        "Ferroseed",
-        "Snivy"
-      ],
-      "9-16": [
-        "Snover",
-        "Cacnea",
-        "Deerling",
-        "Skiploom",
-        "Lileep",
-        "Swadloon"
-      ],
-      "17-25": [
-        "Bayleef",
-        "Grotle",
-        "Grovyle",
-        "Parasect",
-        "Servine",
-        "Wormadam"
-      ],
-      "26-36": ["Breloom", "Jumpluff", "Tropius", "Cacturne", "Sawsbuck"],
-      "37-50": [
-        "Ferrothorn",
-        "Bellossom",
-        "Victreebel",
-        "Abomasnow",
-        "Leavanny"
-      ]
+      "1-8": ["Sunkern", "Hoppip", "Shroomish", "Bellsprout", "Budew", "Treecko", "Turtwig"],
+      "9-16": ["Snover", "Cacnea", "Skiploom", "Lileep", "Lombre", "Nuzleaf"],
+      "17-25": ["Bayleef", "Grotle", "Grovyle", "Parasect", "Wormadam", "Ivysaur"],
+      "26-36": ["Breloom", "Jumpluff", "Tropius", "Cacturne", "Ludicolo"],
+      "37-50": ["Bellossom", "Victreebel", "Abomasnow", "Vileplume", "Cradily"]
     },
     "leaders": {
-      "1-8": ["Sunflora", "Breloom", "Maractus", "Whimsicott"],
-      "9-16": ["Ferrothorn", "Abomasnow", "Cradily", "Leavanny"],
-      "17-25": ["Meganium", "Serperior", "Sceptile"],
-      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "1-8": ["Sunflora", "Breloom", "Tropius", "Carnivine"],
+      "9-16": ["Abomasnow", "Cradily", "Leafeon", "Exeggutor"],
+      "17-25": ["Meganium", "Sceptile", "Exeggutor"],
+      "26-36": ["Celebi", "Shaymin"],
       "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
@@ -191,23 +148,8 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Venipede",
-        "Ledyba",
-        "Nincada",
-        "Surskit",
-        "Pineco",
-        "Venonat",
-        "Glameow"
-      ],
-      "9-16": [
-        "Clefairy",
-        "Staravia",
-        "Pidgeotto",
-        "Anorith",
-        "Larvesta",
-        "Whirlipede"
-      ],
+      "1-8": ["Ledyba", "Nincada", "Surskit", "Pineco", "Venonat", "Glameow", "Spinarak"],
+      "9-16": ["Clefairy", "Staravia", "Pidgeotto", "Anorith", "Kricketune", "Skorupi"],
       "17-25": [
         "Ledian",
         "Yanma",
@@ -216,15 +158,15 @@
         "Butterfree",
         "Delcatty"
       ],
-      "26-36": ["Linoone", "Audino", "Chansey", "Granbull", "Venomoth"],
-      "37-50": ["Pidgeot", "Clefable", "Scolipede", "Tauros", "Scyther"]
+      "26-36": ["Linoone", "Chansey", "Granbull", "Venomoth", "Fearow"],
+      "37-50": ["Pidgeot", "Clefable", "Tauros", "Scyther", "Armaldo"]
     },
     "leaders": {
       "1-8": ["Venomoth", "Purugly", "Masquerain", "Ninjask"],
-      "9-16": ["Scolipede", "Staraptor", "Armaldo", "Volcarona"],
-      "17-25": ["Lickilicky", "Yanmega", "Volcarona"],
-      "26-36": ["Volcarona", "Genesect", "Arceus"],
-      "37-50": ["Genesect", "Regigigas"]
+      "9-16": ["Staraptor", "Armaldo", "Pinsir", "Shuckle"],
+      "17-25": ["Lickilicky", "Yanmega"],
+      "26-36": ["Arceus", "Regigigas"],
+      "37-50": ["Regigigas", "Slaking"]
     },
     "_probabilidadPorOferta": {
       "1-8": "5.708%",
@@ -250,15 +192,7 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Wingull",
-        "Barboach",
-        "Spheal",
-        "Tympole",
-        "Carvanha",
-        "Goldeen",
-        "Finneon"
-      ],
+      "1-8": ["Wingull", "Barboach", "Spheal", "Carvanha", "Goldeen", "Finneon", "Horsea"],
       "9-16": [
         "Clamperl",
         "Mantyke",
@@ -267,22 +201,15 @@
         "Omanyte",
         "Poliwhirl"
       ],
-      "17-25": [
-        "Wailmer",
-        "Archen",
-        "Marshtomp",
-        "Murkrow",
-        "Prinplup",
-        "Sealeo"
-      ],
+      "17-25": ["Wailmer", "Marshtomp", "Murkrow", "Prinplup", "Sealeo", "Togetic"],
       "26-36": ["Azumarill", "Pelipper", "Seadra", "Seaking", "Golbat"],
       "37-50": ["Gorebyss", "Huntail", "Mantine", "Politoed", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Seaking", "Basculin", "Lumineon", "Sharpedo"],
+      "1-8": ["Seaking", "Lumineon", "Sharpedo", "Whiscash"],
       "9-16": ["Kabutops", "Omastar", "Drifblim", "Politoed"],
-      "17-25": ["Walrein", "Milotic", "Archeops"],
-      "26-36": ["Thundurus", "Tornadus", "Landorus"],
+      "17-25": ["Walrein", "Milotic", "Togekiss"],
+      "26-36": ["Dragonite", "Salamence", "Rayquaza"],
       "37-50": ["Dragonite", "Salamence"]
     },
     "_probabilidadPorOferta": {
@@ -309,39 +236,17 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Togepi",
-        "Bidoof",
-        "Pidgey",
-        "Rattata",
-        "Patrat",
-        "Minccino",
-        "Doduo"
-      ],
-      "9-16": [
-        "Jigglypuff",
-        "Ditto",
-        "Aipom",
-        "Spinda",
-        "Herdier",
-        "Farfetch_d"
-      ],
-      "17-25": [
-        "Munchlax",
-        "Togetic",
-        "Bibarel",
-        "Raticate",
-        "Watchog",
-        "Tangela"
-      ],
-      "26-36": ["Wigglytuff", "Girafarig", "Zangoose", "Maractus", "Pidgeot"],
-      "37-50": ["Ambipom", "Bellossom", "Victreebel", "Vileplume", "Stoutland"]
+      "1-8": ["Togepi", "Bidoof", "Pidgey", "Rattata", "Doduo", "Skitty", "Snubbull"],
+      "9-16": ["Jigglypuff", "Ditto", "Aipom", "Spinda", "Farfetch_d", "Loudred"],
+      "17-25": ["Munchlax", "Togetic", "Bibarel", "Raticate", "Tangela", "Castform"],
+      "26-36": ["Wigglytuff", "Girafarig", "Zangoose", "Pidgeot", "Breloom"],
+      "37-50": ["Ambipom", "Bellossom", "Victreebel", "Vileplume", "Ursaring"]
     },
     "leaders": {
-      "1-8": ["Audino", "Stantler", "Cinccino", "Dodrio"],
-      "9-16": ["Kangaskhan", "Miltank", "Stoutland", "Ursaring"],
+      "1-8": ["Stantler", "Dodrio", "Granbull", "Zangoose"],
+      "9-16": ["Kangaskhan", "Miltank", "Ursaring", "Exploud"],
       "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
-      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "26-36": ["Celebi", "Shaymin", "Regigigas"],
       "37-50": ["Celebi", "Regigigas"]
     },
     "_probabilidadPorOferta": {
@@ -368,15 +273,7 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Spinarak",
-        "Pineco",
-        "Sewaddle",
-        "Treecko",
-        "Karrablast",
-        "Bulbasaur",
-        "Chikorita"
-      ],
+      "1-8": ["Spinarak", "Pineco", "Treecko", "Bulbasaur", "Chikorita", "Venonat", "Skorupi"],
       "9-16": [
         "Cascoon",
         "Kakuna",
@@ -394,14 +291,14 @@
         "Mothim"
       ],
       "26-36": ["Carnivine", "Masquerain", "Ninjask", "Breloom", "Forretress"],
-      "37-50": ["Scolipede", "Vileplume", "Armaldo", "Escavalier", "Scyther"]
+      "37-50": ["Vileplume", "Armaldo", "Scyther", "Victreebel", "Heracross"]
     },
     "leaders": {
-      "1-8": ["Illumise", "Volbeat", "Forretress", "Durant"],
-      "9-16": ["Armaldo", "Escavalier", "Heracross", "Pinsir"],
-      "17-25": ["Exeggutor", "Sceptile", "Volcarona"],
-      "26-36": ["Celebi", "Genesect", "Shaymin"],
-      "37-50": ["Celebi", "Genesect"]
+      "1-8": ["Illumise", "Volbeat", "Forretress", "Pinsir"],
+      "9-16": ["Armaldo", "Heracross", "Pinsir", "Shuckle"],
+      "17-25": ["Exeggutor", "Sceptile"],
+      "26-36": ["Celebi", "Shaymin"],
+      "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
       "1-8": "2.930%",
@@ -427,23 +324,8 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Burmy",
-        "Petilil",
-        "Ferroseed",
-        "Karrablast",
-        "Turtwig",
-        "Oddish",
-        "Exeggcute"
-      ],
-      "9-16": [
-        "Shedinja",
-        "Skorupi",
-        "Snover",
-        "Deerling",
-        "Lombre",
-        "Swadloon"
-      ],
+      "1-8": ["Burmy", "Turtwig", "Oddish", "Exeggcute", "Budew", "Bellsprout", "Venonat"],
+      "9-16": ["Shedinja", "Skorupi", "Snover", "Lombre", "Cacnea", "Kricketune"],
       "17-25": [
         "Weepinbell",
         "Yanma",
@@ -452,15 +334,15 @@
         "Grotle",
         "Grovyle"
       ],
-      "26-36": ["Mothim", "Wormadam", "Tropius", "Sawsbuck", "Ludicolo"],
+      "26-36": ["Mothim", "Wormadam", "Tropius", "Ludicolo", "Cacturne"],
       "37-50": ["Bellossom", "Victreebel", "Vileplume", "Abomasnow", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Lilligant", "Ferrothorn", "Escavalier", "Pinsir"],
-      "9-16": ["Escavalier", "Leavanny", "Shuckle", "Exeggutor"],
-      "17-25": ["Torterra", "Sceptile", "Volcarona"],
-      "26-36": ["Virizion", "Celebi", "Genesect"],
-      "37-50": ["Genesect", "Shaymin"]
+      "1-8": ["Pinsir", "Tropius", "Carnivine", "Heracross"],
+      "9-16": ["Shuckle", "Exeggutor", "Pinsir", "Heracross"],
+      "17-25": ["Torterra", "Sceptile", "Yanmega"],
+      "26-36": ["Celebi", "Shaymin"],
+      "37-50": ["Shaymin", "Celebi"]
     },
     "_probabilidadPorOferta": {
       "1-8": "2.930%",
@@ -495,29 +377,15 @@
         "Shellder",
         "Corphish"
       ],
-      "9-16": [
-        "Finneon",
-        "Cacnea",
-        "Lombre",
-        "Nuzleaf",
-        "Palpitoad",
-        "Poliwhirl"
-      ],
-      "17-25": [
-        "Marill",
-        "Gloom",
-        "Croconaw",
-        "Marshtomp",
-        "Wartortle",
-        "Dewott"
-      ],
+      "9-16": ["Finneon", "Cacnea", "Lombre", "Nuzleaf", "Poliwhirl", "Kabuto"],
+      "17-25": ["Marill", "Gloom", "Croconaw", "Marshtomp", "Wartortle", "Bibarel"],
       "26-36": ["Seadra", "Lumineon", "Cacturne", "Ludicolo", "Shiftry"],
       "37-50": ["Octillery", "Bellossom", "Vileplume", "Politoed", "Wailord"]
     },
     "leaders": {
       "1-8": ["Pelipper", "Qwilfish", "Crawdaunt", "Whiscash"],
-      "9-16": ["Seismitoad", "Poliwrath", "Vaporeon", "Lapras"],
-      "17-25": ["Samurott", "Feraligatr", "Milotic"],
+      "9-16": ["Poliwrath", "Vaporeon", "Lapras", "Tentacruel"],
+      "17-25": ["Feraligatr", "Milotic", "Blastoise"],
       "26-36": ["Suicune", "Manaphy", "Kyogre"],
       "37-50": ["Manaphy", "Shaymin"]
     },
@@ -545,33 +413,18 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Shinx",
-        "Tynamo",
-        "Mareep",
-        "Electrike",
-        "Joltik",
-        "Chinchou",
-        "Deerling"
-      ],
+      "1-8": ["Shinx", "Mareep", "Electrike", "Chinchou", "Slakoth", "Eevee", "Teddiursa"],
       "9-16": ["Pichu", "Magnemite", "Voltorb", "Elekid", "Luxio", "Flaaffy"],
-      "17-25": [
-        "Pikachu",
-        "Munchlax",
-        "Eelektrik",
-        "Pachirisu",
-        "Plusle",
-        "Togetic"
-      ],
-      "26-36": ["Purugly", "Girafarig", "Lanturn", "Magneton", "Galvantula"],
-      "37-50": ["Cinccino", "Galvantula", "Manectric", "Pidgeot", "Lopunny"]
+      "17-25": ["Pikachu", "Munchlax", "Pachirisu", "Plusle", "Togetic", "Minun"],
+      "26-36": ["Purugly", "Girafarig", "Lanturn", "Magneton", "Manectric"],
+      "37-50": ["Manectric", "Pidgeot", "Lopunny", "Dodrio", "Rotom"]
     },
     "leaders": {
-      "1-8": ["Lanturn", "Galvantula", "Manectric", "Sawsbuck"],
+      "1-8": ["Lanturn", "Manectric", "Rotom", "Stantler"],
       "9-16": ["Electrode", "Ampharos", "Luxray", "Jolteon"],
-      "17-25": ["Eelektross", "Snorlax", "Togekiss"],
-      "26-36": ["Raikou", "Thundurus", "Zekrom"],
-      "37-50": ["Raikou", "Thundurus"]
+      "17-25": ["Snorlax", "Togekiss", "Lickilicky"],
+      "26-36": ["Raikou", "Regigigas", "Arceus"],
+      "37-50": ["Raikou", "Slaking"]
     },
     "paletteStepMs": 200,
     "sparkleStepMs": 100,
@@ -599,15 +452,7 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Beldum",
-        "Oshawott",
-        "Mudkip",
-        "Piplup",
-        "Krabby",
-        "Seel",
-        "Shellos"
-      ],
+      "1-8": ["Beldum", "Mudkip", "Piplup", "Krabby", "Seel", "Shellos", "Corphish"],
       "9-16": [
         "Magnemite",
         "Aron",
@@ -616,19 +461,12 @@
         "Omanyte",
         "Poliwhirl"
       ],
-      "17-25": [
-        "Wailmer",
-        "Marshtomp",
-        "Prinplup",
-        "Dewott",
-        "Metang",
-        "Lairon"
-      ],
-      "26-36": ["Basculin", "Lanturn", "Magneton", "Dewgong", "Kingler"],
+      "17-25": ["Wailmer", "Marshtomp", "Prinplup", "Metang", "Lairon", "Bibarel"],
+      "26-36": ["Lanturn", "Magneton", "Dewgong", "Kingler", "Lumineon"],
       "37-50": ["Slowbro", "Slowking", "Omastar", "Politoed", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Alomomola", "Dewgong", "Gastrodon", "Kingler"],
+      "1-8": ["Dewgong", "Gastrodon", "Kingler", "Crawdaunt"],
       "9-16": ["Omastar", "Golduck", "Politoed", "Milotic"],
       "17-25": ["Empoleon", "Lapras", "Metagross"],
       "26-36": ["Suicune", "Manaphy", "Palkia"],
@@ -658,31 +496,16 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Whismur",
-        "Combee",
-        "Starly",
-        "Zubat",
-        "Ducklett",
-        "Swablu",
-        "Natu"
-      ],
-      "9-16": [
-        "Azurill",
-        "Smeargle",
-        "Staravia",
-        "Mantyke",
-        "Loudred",
-        "Vullaby"
-      ],
-      "17-25": ["Archen", "Togetic", "Chatot", "Dunsparce", "Furret", "Gligar"],
+      "1-8": ["Whismur", "Combee", "Starly", "Zubat", "Swablu", "Natu", "Doduo"],
+      "9-16": ["Azurill", "Smeargle", "Staravia", "Mantyke", "Loudred", "Farfetch_d"],
+      "17-25": ["Togetic", "Chatot", "Dunsparce", "Furret", "Gligar", "Murkrow"],
       "26-36": ["Masquerain", "Girafarig", "Golbat", "Ninjask", "Porygon2"],
       "37-50": ["Mantine", "Staraptor", "Exploud", "Miltank", "Scyther"]
     },
     "leaders": {
-      "1-8": ["Skarmory", "Xatu", "Swanna", "Vespiquen"],
-      "9-16": ["Mantine", "Altaria", "Mandibuzz", "Gyarados"],
-      "17-25": ["Gyarados", "Togekiss", "Archeops"],
+      "1-8": ["Skarmory", "Xatu", "Vespiquen", "Dodrio"],
+      "9-16": ["Mantine", "Altaria", "Gyarados", "Aerodactyl"],
+      "17-25": ["Gyarados", "Togekiss"],
       "26-36": ["Ho_Oh", "Lugia", "Rayquaza"],
       "37-50": ["Dragonite", "Salamence"]
     },
@@ -710,40 +533,18 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Caterpie",
-        "Wurmple",
-        "Poochyena",
-        "Deino",
-        "Houndour",
-        "Skorupi",
-        "Zorua"
-      ],
-      "9-16": [
-        "Joltik",
-        "Stunky",
-        "Nuzleaf",
-        "Pawniard",
-        "Scraggy",
-        "Krokorok"
-      ],
-      "17-25": [
-        "Ledian",
-        "Beautifly",
-        "Butterfree",
-        "Ariados",
-        "Mightyena",
-        "Zweilous"
-      ],
-      "26-36": ["Illumise", "Sneasel", "Volbeat", "Liepard", "Venomoth"],
-      "37-50": ["Galvantula", "Skuntank", "Shiftry", "Scrafty", "Scyther"]
+      "1-8": ["Caterpie", "Wurmple", "Poochyena", "Houndour", "Skorupi", "Carvanha", "Stunky"],
+      "9-16": ["Stunky", "Nuzleaf", "Skorupi", "Houndour", "Sableye", "Anorith"],
+      "17-25": ["Ledian", "Beautifly", "Butterfree", "Ariados", "Mightyena", "Murkrow"],
+      "26-36": ["Illumise", "Sneasel", "Volbeat", "Venomoth", "Sharpedo"],
+      "37-50": ["Skuntank", "Shiftry", "Scyther", "Vespiquen", "Spiritomb"]
     },
     "leaders": {
-      "1-8": ["Drapion", "Heracross", "Houndoom", "Zoroark"],
-      "9-16": ["Bisharp", "Drapion", "Houndoom", "Zoroark"],
-      "17-25": ["Umbreon", "Volcarona", "Hydreigon"],
-      "26-36": ["Darkrai", "Genesect", "Hydreigon"],
-      "37-50": ["Darkrai", "Hydreigon"]
+      "1-8": ["Drapion", "Heracross", "Houndoom", "Spiritomb"],
+      "9-16": ["Drapion", "Houndoom", "Spiritomb", "Umbreon"],
+      "17-25": ["Umbreon"],
+      "26-36": ["Darkrai", "Tyranitar"],
+      "37-50": ["Darkrai", "Tyranitar"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -769,40 +570,18 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Slugma",
-        "Vulpix",
-        "Tepig",
-        "Charmander",
-        "Chimchar",
-        "Cyndaquil",
-        "Darumaka"
-      ],
-      "9-16": [
-        "Torchic",
-        "Houndour",
-        "Growlithe",
-        "Shieldon",
-        "Larvesta",
-        "Magby"
-      ],
-      "17-25": [
-        "Archen",
-        "Charmeleon",
-        "Combusken",
-        "Quilava",
-        "Ponyta",
-        "Pignite"
-      ],
-      "26-36": ["Pignite", "Magcargo", "Lunatone", "Solrock", "Darmanitan"],
+      "1-8": ["Slugma", "Vulpix", "Charmander", "Chimchar", "Cyndaquil", "Torchic", "Numel"],
+      "9-16": ["Torchic", "Houndour", "Growlithe", "Shieldon", "Magby", "Anorith"],
+      "17-25": ["Charmeleon", "Combusken", "Quilava", "Ponyta", "Corsola", "Monferno"],
+      "26-36": ["Magcargo", "Lunatone", "Solrock", "Camerupt", "Torkoal"],
       "37-50": ["Bastiodon", "Golem", "Magmar", "Houndoom", "Rapidash"]
     },
     "leaders": {
-      "1-8": ["Magcargo", "Torkoal", "Darmanitan", "Heatmor"],
+      "1-8": ["Magcargo", "Torkoal", "Camerupt", "Ninetales"],
       "9-16": ["Bastiodon", "Ninetales", "Flareon", "Arcanine"],
-      "17-25": ["Typhlosion", "Volcarona", "Arcanine"],
-      "26-36": ["Entei", "Victini", "Reshiram"],
-      "37-50": ["Heatran", "Victini"]
+      "17-25": ["Typhlosion", "Arcanine", "Charizard"],
+      "26-36": ["Entei", "Heatran", "Ho_Oh"],
+      "37-50": ["Heatran", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -828,15 +607,7 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Roggenrola",
-        "Bonsly",
-        "Baltoy",
-        "Cubone",
-        "Drilbur",
-        "Aron",
-        "Phanpy"
-      ],
+      "1-8": ["Bonsly", "Baltoy", "Cubone", "Aron", "Phanpy", "Geodude", "Hippopotas"],
       "9-16": [
         "Hippopotas",
         "Vibrava",
@@ -845,23 +616,16 @@
         "Shieldon",
         "Nosepass"
       ],
-      "17-25": [
-        "Boldore",
-        "Archen",
-        "Marshtomp",
-        "Pupitar",
-        "Sudowoodo",
-        "Marowak"
-      ],
+      "17-25": ["Marshtomp", "Pupitar", "Sudowoodo", "Marowak", "Graveler", "Corsola"],
       "26-36": ["Lairon", "Piloswine", "Camerupt", "Whiscash", "Gastrodon"],
       "37-50": ["Rhydon", "Bastiodon", "Golem", "Rampardos", "Donphan"]
     },
     "leaders": {
       "1-8": ["Lunatone", "Solrock", "Relicanth", "Claydol"],
       "9-16": ["Bastiodon", "Rampardos", "Donphan", "Probopass"],
-      "17-25": ["Swampert", "Archeops", "Tyranitar"],
-      "26-36": ["Terrakion", "Landorus", "Tyranitar"],
-      "37-50": ["Landorus", "Groudon"]
+      "17-25": ["Swampert", "Tyranitar"],
+      "26-36": ["Tyranitar", "Garchomp", "Groudon"],
+      "37-50": ["Groudon", "Garchomp"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -887,32 +651,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Roggenrola",
-        "Bonsly",
-        "Beldum",
-        "Bronzor",
-        "Geodude",
-        "Klink",
-        "Larvitar"
-      ],
-      "9-16": [
-        "Magnemite",
-        "Aron",
-        "Pawniard",
-        "Cranidos",
-        "Shieldon",
-        "Mawile"
-      ],
-      "17-25": ["Boldore", "Graveler", "Archen", "Pupitar", "Metang", "Lairon"],
-      "26-36": ["Klang", "Lunatone", "Forretress", "Magneton", "Skarmory"],
-      "37-50": ["Durant", "Bisharp", "Bastiodon", "Golem", "Bronzong"]
+      "1-8": ["Bonsly", "Beldum", "Bronzor", "Geodude", "Larvitar"],
+      "9-16": ["Magnemite", "Aron", "Cranidos", "Shieldon", "Mawile", "Rhyhorn"],
+      "17-25": ["Graveler", "Pupitar", "Metang", "Lairon", "Onix", "Sudowoodo"],
+      "26-36": ["Lunatone", "Forretress", "Magneton", "Skarmory", "Lairon"],
+      "37-50": ["Bastiodon", "Golem", "Bronzong", "Armaldo", "Rhydon"]
     },
     "leaders": {
       "1-8": ["Corsola", "Sudowoodo", "Bronzong", "Aerodactyl"],
-      "9-16": ["Bastiodon", "Rampardos", "Bronzong", "Excadrill"],
-      "17-25": ["Archeops", "Metagross", "Tyranitar"],
-      "26-36": ["Cobalion", "Heatran", "Jirachi"],
+      "9-16": ["Bastiodon", "Rampardos", "Bronzong", "Lucario"],
+      "17-25": ["Metagross", "Tyranitar", "Aggron"],
+      "26-36": ["Heatran", "Jirachi", "Metagross"],
       "37-50": ["Jirachi", "Metagross"]
     },
     "_probabilidadPorOferta": {
@@ -939,33 +688,18 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Diglett",
-        "Nincada",
-        "Sandile",
-        "Sandshrew",
-        "Drilbur",
-        "Hippopotas",
-        "Phanpy"
-      ],
-      "9-16": ["Cubone", "Rhyhorn", "Krokorok", "Kabuto", "Lileep", "Omanyte"],
-      "17-25": [
-        "Archen",
-        "Marshtomp",
-        "Corsola",
-        "Gabite",
-        "Dugtrio",
-        "Marowak"
-      ],
+      "1-8": ["Diglett", "Nincada", "Sandshrew", "Hippopotas", "Phanpy", "Trapinch", "Cubone"],
+      "9-16": ["Cubone", "Rhyhorn", "Kabuto", "Lileep", "Omanyte", "Vibrava"],
+      "17-25": ["Marshtomp", "Corsola", "Gabite", "Dugtrio", "Marowak", "Sudowoodo"],
       "26-36": ["Piloswine", "Sandslash", "Camerupt", "Whiscash", "Gastrodon"],
       "37-50": ["Rhydon", "Cradily", "Kabutops", "Omastar", "Donphan"]
     },
     "leaders": {
-      "1-8": ["Sandslash", "Donphan", "Excadrill", "Hippowdon"],
+      "1-8": ["Sandslash", "Donphan", "Hippowdon", "Shuckle"],
       "9-16": ["Cradily", "Kabutops", "Omastar", "Donphan"],
-      "17-25": ["Swampert", "Archeops", "Garchomp"],
-      "26-36": ["Terrakion", "Garchomp", "Landorus"],
-      "37-50": ["Landorus", "Groudon"]
+      "17-25": ["Swampert", "Garchomp"],
+      "26-36": ["Garchomp", "Tyranitar", "Groudon"],
+      "37-50": ["Groudon", "Garchomp"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -991,23 +725,8 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Slugma",
-        "Nincada",
-        "Litwick",
-        "Vulpix",
-        "Sandshrew",
-        "Numel",
-        "Torchic"
-      ],
-      "9-16": [
-        "Darumaka",
-        "Drilbur",
-        "Houndour",
-        "Phanpy",
-        "Growlithe",
-        "Lampent"
-      ],
+      "1-8": ["Slugma", "Nincada", "Vulpix", "Sandshrew", "Numel", "Torchic", "Chimchar"],
+      "9-16": ["Houndour", "Phanpy", "Growlithe", "Torchic", "Hippopotas", "Magby"],
       "17-25": [
         "Charmeleon",
         "Combusken",
@@ -1016,15 +735,15 @@
         "Gabite",
         "Ponyta"
       ],
-      "26-36": ["Piloswine", "Sandslash", "Camerupt", "Torkoal", "Darmanitan"],
-      "37-50": ["Golurk", "Magmar", "Donphan", "Houndoom", "Rapidash"]
+      "26-36": ["Piloswine", "Sandslash", "Camerupt", "Torkoal", "Magcargo"],
+      "37-50": ["Magmar", "Donphan", "Houndoom", "Rapidash", "Rhydon"]
     },
     "leaders": {
       "1-8": ["Magcargo", "Sandslash", "Camerupt", "Ninetales"],
-      "9-16": ["Heatmor", "Claydol", "Houndoom", "Ninetales"],
-      "17-25": ["Volcarona", "Arcanine", "Garchomp"],
-      "26-36": ["Entei", "Heatran", "Victini"],
-      "37-50": ["Heatran", "Landorus"]
+      "9-16": ["Claydol", "Houndoom", "Ninetales", "Flareon"],
+      "17-25": ["Arcanine", "Garchomp", "Infernape"],
+      "26-36": ["Entei", "Heatran", "Ho_Oh"],
+      "37-50": ["Heatran", "Garchomp"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -1050,32 +769,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Litwick",
-        "Roggenrola",
-        "Bonsly",
-        "Duskull",
-        "Shuppet",
-        "Yamask",
-        "Gastly"
-      ],
-      "9-16": ["Aron", "Drifloon", "Cranidos", "Shieldon", "Kabuto", "Lampent"],
-      "17-25": [
-        "Boldore",
-        "Archen",
-        "Haunter",
-        "Pupitar",
-        "Sudowoodo",
-        "Lairon"
-      ],
+      "1-8": ["Bonsly", "Duskull", "Shuppet", "Gastly", "Geodude", "Larvitar", "Aron"],
+      "9-16": ["Aron", "Drifloon", "Cranidos", "Shieldon", "Kabuto", "Sableye"],
+      "17-25": ["Haunter", "Pupitar", "Sudowoodo", "Lairon", "Graveler", "Corsola"],
       "26-36": ["Misdreavus", "Banette", "Dusclops", "Solrock", "Froslass"],
-      "37-50": ["Cofagrigus", "Mismagius", "Rampardos", "Drifblim", "Gengar"]
+      "37-50": ["Mismagius", "Rampardos", "Drifblim", "Gengar", "Spiritomb"]
     },
     "leaders": {
-      "1-8": ["Rotom", "Banette", "Cofagrigus", "Shuckle"],
-      "9-16": ["Bastiodon", "Kabutops", "Drifblim", "Chandelure"],
-      "17-25": ["Aggron", "Archeops", "Tyranitar"],
-      "26-36": ["Terrakion", "Tyranitar", "Giratina"],
+      "1-8": ["Rotom", "Banette", "Shuckle", "Spiritomb"],
+      "9-16": ["Bastiodon", "Kabutops", "Drifblim", "Spiritomb"],
+      "17-25": ["Aggron", "Tyranitar"],
+      "26-36": ["Tyranitar", "Giratina"],
       "37-50": ["Tyranitar", "Giratina"]
     },
     "wallMaterial": "void",
@@ -1112,14 +816,7 @@
         "Venonat",
         "Exeggcute"
       ],
-      "9-16": [
-        "Oddish",
-        "Skorupi",
-        "Cacnea",
-        "Deerling",
-        "Nuzleaf",
-        "Swadloon"
-      ],
+      "9-16": ["Oddish", "Skorupi", "Cacnea", "Nuzleaf", "Snover", "Kricketune"],
       "17-25": [
         "Kricketune",
         "Dustox",
@@ -1128,15 +825,15 @@
         "Bayleef",
         "Grovyle"
       ],
-      "26-36": ["Cherrim", "Masquerain", "Cacturne", "Sawsbuck", "Shiftry"],
-      "37-50": ["Durant", "Bellossom", "Vileplume", "Leavanny", "Scyther"]
+      "26-36": ["Cherrim", "Masquerain", "Cacturne", "Shiftry", "Ludicolo"],
+      "37-50": ["Bellossom", "Vileplume", "Scyther", "Vespiquen", "Heracross"]
     },
     "leaders": {
       "1-8": ["Volbeat", "Cherrim", "Venomoth", "Exeggutor"],
-      "9-16": ["Heracross", "Leavanny", "Pinsir", "Shuckle"],
-      "17-25": ["Exeggutor", "Sceptile", "Volcarona"],
-      "26-36": ["Celebi", "Genesect", "Shaymin"],
-      "37-50": ["Celebi", "Genesect"]
+      "9-16": ["Heracross", "Pinsir", "Shuckle", "Abomasnow"],
+      "17-25": ["Exeggutor", "Sceptile", "Meganium"],
+      "26-36": ["Celebi", "Shaymin"],
+      "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -1172,14 +869,7 @@
         "Staryu"
       ],
       "9-16": ["Goldeen", "Krabby", "Seel", "Chinchou", "Clamperl", "Mantyke"],
-      "17-25": [
-        "Palpitoad",
-        "Wailmer",
-        "Croconaw",
-        "Prinplup",
-        "Wartortle",
-        "Bibarel"
-      ],
+      "17-25": ["Wailmer", "Croconaw", "Prinplup", "Wartortle", "Bibarel", "Onix"],
       "26-36": ["Seaking", "Lanturn", "Crawdaunt", "Dewgong", "Kingler"],
       "37-50": ["Gorebyss", "Huntail", "Gliscor", "Mamoswine", "Kingdra"]
     },
@@ -1187,7 +877,7 @@
       "1-8": ["Floatzel", "Tentacruel", "Starmie", "Cloyster"],
       "9-16": ["Huntail", "Mantine", "Relicanth", "Floatzel"],
       "17-25": ["Blastoise", "Gyarados", "Milotic"],
-      "26-36": ["Suicune", "Landorus", "Manaphy"],
+      "26-36": ["Suicune", "Manaphy", "Garchomp"],
       "37-50": ["Kyogre", "Palkia"]
     },
     "_probabilidadPorOferta": {
@@ -1232,7 +922,7 @@
         "Parasect",
         "Wartortle"
       ],
-      "26-36": ["Cherrim", "Basculin", "Dewgong", "Kingler", "Shiftry"],
+      "26-36": ["Cherrim", "Dewgong", "Kingler", "Shiftry", "Lanturn"],
       "37-50": ["Ludicolo", "Slowbro", "Slowking", "Victreebel", "Golduck"]
     },
     "leaders": {
@@ -1266,15 +956,7 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Spearow",
-        "Swablu",
-        "Psyduck",
-        "Woobat",
-        "Buizel",
-        "Tentacool",
-        "Staryu"
-      ],
+      "1-8": ["Spearow", "Swablu", "Psyduck", "Buizel", "Tentacool", "Staryu", "Natu"],
       "9-16": [
         "Natu",
         "Shellos",
@@ -1283,15 +965,15 @@
         "Skiploom",
         "Clamperl"
       ],
-      "17-25": ["Ledian", "Yanma", "Murkrow", "Togetic", "Swoobat", "Emolga"],
+      "17-25": ["Ledian", "Yanma", "Murkrow", "Togetic", "Mothim", "Gligar"],
       "26-36": ["Golbat", "Swellow", "Jumpluff", "Lumineon", "Xatu"],
       "37-50": ["Gorebyss", "Altaria", "Floatzel", "Golduck", "Wailord"]
     },
     "leaders": {
-      "1-8": ["Fearow", "Altaria", "Sigilyph", "Golduck"],
+      "1-8": ["Fearow", "Altaria", "Golduck", "Xatu"],
       "9-16": ["Gorebyss", "Huntail", "Floatzel", "Tentacruel"],
       "17-25": ["Lapras", "Milotic", "Togekiss"],
-      "26-36": ["Tornadus", "Dragonite", "Salamence"],
+      "26-36": ["Dragonite", "Salamence", "Lugia"],
       "37-50": ["Dragonite", "Manaphy"]
     },
     "_probabilidadPorOferta": {
@@ -1318,39 +1000,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Makuhita",
-        "Riolu",
-        "Croagunk",
-        "Machop",
-        "Mankey",
-        "Timburr"
-      ],
-      "9-16": [
-        "Woobat",
-        "Delibird",
-        "Mantyke",
-        "Drifloon",
-        "Pidgeotto",
-        "Mienfoo"
-      ],
-      "17-25": [
-        "Archen",
-        "Combusken",
-        "Gurdurr",
-        "Machoke",
-        "Monferno",
-        "Togetic"
-      ],
+      "1-8": ["Tyrogue", "Makuhita", "Riolu", "Croagunk", "Machop", "Mankey", "Meditite"],
+      "9-16": ["Delibird", "Mantyke", "Drifloon", "Pidgeotto", "Natu", "Machop"],
+      "17-25": ["Combusken", "Machoke", "Monferno", "Togetic", "Murkrow", "Beautifly"],
       "26-36": ["Hitmonchan", "Hitmonlee", "Hitmontop", "Primeape", "Hariyama"],
-      "37-50": ["Dodrio", "Swanna", "Hariyama", "Vespiquen", "Pidgeot"]
+      "37-50": ["Dodrio", "Hariyama", "Vespiquen", "Pidgeot", "Xatu"]
     },
     "leaders": {
       "1-8": ["Hitmonchan", "Hitmonlee", "Hitmontop", "Primeape"],
-      "9-16": ["Toxicroak", "Drifblim", "Mienshao", "Lucario"],
-      "17-25": ["Conkeldurr", "Machamp", "Archeops"],
-      "26-36": ["Cobalion", "Thundurus", "Tornadus"],
+      "9-16": ["Toxicroak", "Drifblim", "Lucario", "Heracross"],
+      "17-25": ["Machamp", "Blaziken", "Togekiss"],
+      "26-36": ["Dragonite", "Salamence", "Rayquaza"],
       "37-50": ["Dragonite", "Salamence"]
     },
     "_probabilidadPorOferta": {
@@ -1377,33 +1037,18 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Swinub",
-        "Roggenrola",
-        "Spheal",
-        "Snorunt",
-        "Cubchoo",
-        "Smoochum",
-        "Vanillite"
-      ],
+      "1-8": ["Swinub", "Spheal", "Snorunt", "Smoochum", "Bonsly", "Delibird", "Geodude"],
       "9-16": ["Aron", "Delibird", "Snover", "Rhyhorn", "Shieldon", "Anorith"],
-      "17-25": [
-        "Boldore",
-        "Graveler",
-        "Vanillish",
-        "Archen",
-        "Sealeo",
-        "Lairon"
-      ],
+      "17-25": ["Graveler", "Sealeo", "Lairon", "Onix", "Sneasel", "Corsola"],
       "26-36": ["Piloswine", "Jynx", "Dewgong", "Froslass", "Glalie"],
       "37-50": ["Sealeo", "Jynx", "Dewgong", "Froslass", "Glalie"]
     },
     "leaders": {
-      "1-8": ["Froslass", "Glalie", "Beartic", "Cryogonal"],
-      "9-16": ["Abomasnow", "Armaldo", "Beartic", "Glaceon"],
-      "17-25": ["Lapras", "Vanilluxe", "Archeops"],
-      "26-36": ["Terrakion", "Tyranitar", "Kyurem"],
-      "37-50": ["Terrakion", "Kyurem"]
+      "1-8": ["Froslass", "Glalie", "Jynx", "Aerodactyl"],
+      "9-16": ["Abomasnow", "Armaldo", "Glaceon", "Lapras"],
+      "17-25": ["Lapras", "Walrein", "Aggron"],
+      "26-36": ["Tyranitar"],
+      "37-50": ["Tyranitar"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -1429,30 +1074,15 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Ralts",
-        "Wynaut",
-        "Chingling",
-        "Gothita",
-        "Smoochum",
-        "Mime_Jr_",
-        "Spoink"
-      ],
-      "9-16": ["Solosis", "Munna", "Abra", "Drowzee", "Elgyem", "Drifloon"],
-      "17-25": [
-        "Kirlia",
-        "Duosion",
-        "Gothorita",
-        "Kadabra",
-        "Wobbuffet",
-        "Metang"
-      ],
+      "1-8": ["Ralts", "Wynaut", "Chingling", "Smoochum", "Mime_Jr_", "Spoink", "Meditite"],
+      "9-16": ["Abra", "Drowzee", "Drifloon", "Natu", "Exeggcute", "Unown"],
+      "17-25": ["Kirlia", "Kadabra", "Wobbuffet", "Metang", "Medicham", "Sableye"],
       "26-36": ["Chimecho", "Dusclops", "Jynx", "Mr_Mime", "Grumpig"],
-      "37-50": ["Hypno", "Beheeyem", "Gothitelle", "Reuniclus", "Alakazam"]
+      "37-50": ["Hypno", "Alakazam", "Slowbro", "Slowking", "Bronzong"]
     },
     "leaders": {
       "1-8": ["Chimecho", "Jynx", "Mr_Mime", "Grumpig"],
-      "9-16": ["Musharna", "Sigilyph", "Drifblim", "Espeon"],
+      "9-16": ["Drifblim", "Espeon", "Slowbro", "Slowking"],
       "17-25": ["Espeon", "Exeggutor", "Metagross"],
       "26-36": ["Deoxys", "Latios", "Mew"],
       "37-50": ["Latias", "Metagross"]
@@ -1481,33 +1111,18 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Wooper",
-        "Diglett",
-        "Purrloin",
-        "Trapinch",
-        "Sandile",
-        "Sandshrew",
-        "Numel"
-      ],
-      "9-16": ["Vibrava", "Rhyhorn", "Scraggy", "Krokorok", "Sableye", "Onix"],
-      "17-25": [
-        "Graveler",
-        "Gabite",
-        "Pupitar",
-        "Zweilous",
-        "Dugtrio",
-        "Sneasel"
-      ],
+      "1-8": ["Wooper", "Diglett", "Trapinch", "Sandshrew", "Numel", "Carvanha", "Barboach"],
+      "9-16": ["Vibrava", "Rhyhorn", "Sableye", "Onix", "Nuzleaf", "Phanpy"],
+      "17-25": ["Graveler", "Gabite", "Pupitar", "Dugtrio", "Sneasel", "Mightyena"],
       "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
-      "37-50": ["Golurk", "Rhydon", "Scrafty", "Golem", "Drapion"]
+      "37-50": ["Rhydon", "Golem", "Drapion", "Spiritomb", "Shiftry"]
     },
     "leaders": {
-      "1-8": ["Quagsire", "Liepard", "Sandslash", "Camerupt"],
-      "9-16": ["Scrafty", "Steelix", "Krookodile", "Flygon"],
-      "17-25": ["Garchomp", "Hydreigon", "Tyranitar"],
-      "26-36": ["Darkrai", "Landorus", "Groudon"],
-      "37-50": ["Darkrai", "Hydreigon"]
+      "1-8": ["Quagsire", "Sandslash", "Camerupt", "Sharpedo"],
+      "9-16": ["Steelix", "Flygon", "Spiritomb", "Umbreon"],
+      "17-25": ["Garchomp", "Tyranitar"],
+      "26-36": ["Darkrai", "Groudon", "Garchomp"],
+      "37-50": ["Darkrai", "Garchomp"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -1542,14 +1157,7 @@
         "Eevee",
         "Teddiursa"
       ],
-      "9-16": [
-        "Clefairy",
-        "Deerling",
-        "Staravia",
-        "Buneary",
-        "Loudred",
-        "Herdier"
-      ],
+      "9-16": ["Clefairy", "Staravia", "Buneary", "Loudred", "Pidgeotto", "Farfetch_d"],
       "17-25": [
         "Lickitung",
         "Munchlax",
@@ -1559,11 +1167,11 @@
         "Furret"
       ],
       "26-36": ["Linoone", "Kecleon", "Persian", "Vigoroth", "Fearow"],
-      "37-50": ["Castform", "Linoone", "Watchog", "Wigglytuff", "Audino"]
+      "37-50": ["Castform", "Linoone", "Wigglytuff"]
     },
     "leaders": {
       "1-8": ["Kangaskhan", "Miltank", "Tauros", "Ursaring"],
-      "9-16": ["Staraptor", "Exploud", "Stoutland", "Ursaring"],
+      "9-16": ["Staraptor", "Exploud", "Ursaring", "Kangaskhan"],
       "17-25": ["Lickilicky", "Snorlax", "Togekiss"],
       "26-36": ["Togekiss", "Regigigas", "Slaking"],
       "37-50": ["Togekiss", "Slaking"]
@@ -1592,23 +1200,8 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Swinub",
-        "Baltoy",
-        "Geodude",
-        "Gible",
-        "Larvitar",
-        "Golett",
-        "Stunky"
-      ],
-      "9-16": [
-        "Cubone",
-        "Hippopotas",
-        "Houndour",
-        "Zorua",
-        "Pawniard",
-        "Vibrava"
-      ],
+      "1-8": ["Swinub", "Baltoy", "Geodude", "Gible", "Larvitar", "Stunky", "Numel"],
+      "9-16": ["Cubone", "Hippopotas", "Houndour", "Vibrava", "Stunky", "Nuzleaf"],
       "17-25": [
         "Graveler",
         "Marshtomp",
@@ -1618,14 +1211,14 @@
         "Marowak"
       ],
       "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
-      "37-50": ["Golurk", "Rhydon", "Bisharp", "Golem", "Houndoom"]
+      "37-50": ["Rhydon", "Golem", "Houndoom", "Spiritomb", "Drapion"]
     },
     "leaders": {
-      "1-8": ["Absol", "Skuntank", "Golurk", "Spiritomb"],
+      "1-8": ["Absol", "Skuntank", "Spiritomb", "Claydol"],
       "9-16": ["Claydol", "Drapion", "Houndoom", "Umbreon"],
       "17-25": ["Swampert", "Garchomp", "Tyranitar"],
-      "26-36": ["Swampert", "Darkrai", "Landorus"],
-      "37-50": ["Hydreigon", "Groudon"]
+      "26-36": ["Swampert", "Darkrai", "Garchomp"],
+      "37-50": ["Groudon", "Darkrai"]
     },
     "_probabilidadPorOferta": {
       "1-8": "1.504%",
@@ -1651,30 +1244,15 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Makuhita",
-        "Meditite",
-        "Riolu",
-        "Bronzor",
-        "Croagunk",
-        "Klink",
-        "Timburr"
-      ],
-      "9-16": ["Machop", "Magnemite", "Aron", "Pawniard", "Scraggy", "Mienfoo"],
-      "17-25": [
-        "Combusken",
-        "Gurdurr",
-        "Machoke",
-        "Monferno",
-        "Medicham",
-        "Lairon"
-      ],
-      "26-36": ["Klang", "Hitmonchan", "Hitmonlee", "Primeape", "Magneton"],
-      "37-50": ["Scrafty", "Bisharp", "Toxicroak", "Bronzong", "Heracross"]
+      "1-8": ["Makuhita", "Meditite", "Riolu", "Bronzor", "Croagunk", "Beldum", "Machop"],
+      "9-16": ["Machop", "Magnemite", "Aron", "Shieldon", "Mawile"],
+      "17-25": ["Combusken", "Machoke", "Monferno", "Medicham", "Lairon", "Metang"],
+      "26-36": ["Hitmonchan", "Hitmonlee", "Primeape", "Magneton", "Lairon"],
+      "37-50": ["Toxicroak", "Bronzong", "Heracross", "Hariyama", "Bastiodon"]
     },
     "leaders": {
       "1-8": ["Medicham", "Hariyama", "Toxicroak", "Lucario"],
-      "9-16": ["Toxicroak", "Escavalier", "Bronzong", "Mienshao"],
+      "9-16": ["Toxicroak", "Bronzong", "Bastiodon", "Heracross"],
       "17-25": ["Aggron", "Blaziken", "Infernape"],
       "26-36": ["Heatran", "Jirachi", "Dialga"],
       "37-50": ["Jirachi", "Metagross"]
@@ -1720,22 +1298,15 @@
         "Kabuto",
         "Omanyte"
       ],
-      "17-25": [
-        "Nosepass",
-        "Archen",
-        "Marshtomp",
-        "Gabite",
-        "Dugtrio",
-        "Marowak"
-      ],
+      "17-25": ["Nosepass", "Marshtomp", "Gabite", "Dugtrio", "Marowak", "Sudowoodo"],
       "26-36": ["Gligar", "Piloswine", "Sandslash", "Whiscash", "Gastrodon"],
       "37-50": ["Relicanth", "Bastiodon", "Kabutops", "Rampardos", "Claydol"]
     },
     "leaders": {
       "1-8": ["Quagsire", "Sandslash", "Lunatone", "Solrock"],
       "9-16": ["Bastiodon", "Kabutops", "Omastar", "Rampardos"],
-      "17-25": ["Swampert", "Archeops", "Garchomp"],
-      "26-36": ["Terrakion", "Garchomp", "Landorus"],
+      "17-25": ["Swampert", "Garchomp"],
+      "26-36": ["Garchomp", "Tyranitar", "Groudon"],
       "37-50": ["Garchomp", "Groudon"]
     },
     "_probabilidadPorOferta": {
@@ -1762,15 +1333,7 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Slugma",
-        "Vulpix",
-        "Numel",
-        "Magby",
-        "Tepig",
-        "Charmander",
-        "Sandshrew"
-      ],
+      "1-8": ["Slugma", "Vulpix", "Numel", "Charmander", "Sandshrew", "Chimchar"],
       "9-16": [
         "Charmander",
         "Cyndaquil",
@@ -1779,23 +1342,16 @@
         "Growlithe",
         "Rhyhorn"
       ],
-      "17-25": [
-        "Charmeleon",
-        "Quilava",
-        "Ponyta",
-        "Marowak",
-        "Rhydon",
-        "Pignite"
-      ],
-      "26-36": ["Marowak", "Magcargo", "Camerupt", "Darmanitan", "Rhydon"],
-      "37-50": ["Houndoom", "Rapidash", "Rhyperior", "Magmortar", "Emboar"]
+      "17-25": ["Charmeleon", "Quilava", "Ponyta", "Marowak", "Combusken", "Gabite"],
+      "26-36": ["Marowak", "Magcargo", "Camerupt", "Torkoal", "Rhydon", "Magmar"],
+      "37-50": ["Houndoom", "Rapidash", "Rhyperior", "Magmortar", "Magmar"]
     },
     "leaders": {
       "1-8": ["Magcargo", "Sandslash", "Camerupt", "Torkoal"],
-      "9-16": ["Heatmor", "Claydol", "Ninetales", "Excadrill"],
+      "9-16": ["Claydol", "Ninetales", "Houndoom", "Donphan"],
       "17-25": ["Charizard", "Arcanine", "Garchomp"],
-      "26-36": ["Entei", "Heatran"],
-      "37-50": ["Landorus", "Victini"]
+      "26-36": ["Heatran", "Groudon"],
+      "37-50": ["Groudon", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.772%",
@@ -1821,45 +1377,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Sunkern",
-        "Cherubi",
-        "Budew",
-        "Cottonee",
-        "Petilil",
-        "Paras",
-        "Shroomish"
-      ],
-      "9-16": [
-        "Bulbasaur",
-        "Chikorita",
-        "Exeggcute",
-        "Snover",
-        "Cacnea",
-        "Swadloon"
-      ],
-      "17-25": [
-        "Roselia",
-        "Archen",
-        "Ivysaur",
-        "Parasect",
-        "Pupitar",
-        "Tangela"
-      ],
-      "26-36": ["Cherrim", "Breloom", "Cacturne", "Lilligant", "Whimsicott"],
-      "37-50": [
-        "Lilligant",
-        "Whimsicott",
-        "Victreebel",
-        "Abomasnow",
-        "Leavanny"
-      ]
+      "1-8": ["Sunkern", "Cherubi", "Budew", "Paras", "Shroomish", "Bellsprout", "Hoppip"],
+      "9-16": ["Bulbasaur", "Chikorita", "Exeggcute", "Snover", "Cacnea", "Lileep"],
+      "17-25": ["Roselia", "Ivysaur", "Parasect", "Pupitar", "Tangela", "Corsola"],
+      "26-36": ["Cherrim", "Breloom", "Cacturne", "Ludicolo", "Shiftry"],
+      "37-50": ["Victreebel", "Abomasnow", "Ludicolo", "Shiftry", "Armaldo"]
     },
     "leaders": {
       "1-8": ["Sunflora", "Cherrim", "Carnivine", "Tropius"],
-      "9-16": ["Ferrothorn", "Abomasnow", "Leavanny", "Shuckle"],
-      "17-25": ["Tangrowth", "Archeops", "Tyranitar"],
-      "26-36": ["Virizion", "Celebi", "Shaymin"],
+      "9-16": ["Abomasnow", "Shuckle", "Cradily", "Leafeon"],
+      "17-25": ["Tangrowth", "Tyranitar"],
+      "26-36": ["Celebi", "Shaymin", "Tyranitar"],
       "37-50": ["Celebi", "Shaymin"]
     },
     "_probabilidadPorOferta": {
@@ -1886,40 +1414,18 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Litwick",
-        "Purrloin",
-        "Sandile",
-        "Duskull",
-        "Shuppet",
-        "Carvanha",
-        "Pawniard"
-      ],
-      "9-16": [
-        "Zorua",
-        "Drifloon",
-        "Scraggy",
-        "Krokorok",
-        "Lampent",
-        "Vullaby"
-      ],
-      "17-25": [
-        "Lampent",
-        "Sableye",
-        "Haunter",
-        "Murkrow",
-        "Mightyena",
-        "Zweilous"
-      ],
-      "26-36": ["Lampent", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
-      "37-50": ["Cofagrigus", "Spiritomb", "Mismagius", "Drifblim", "Gengar"]
+      "1-8": ["Duskull", "Shuppet", "Carvanha", "Gastly", "Stunky", "Houndour", "Poochyena"],
+      "9-16": ["Drifloon", "Houndour", "Nuzleaf", "Stunky", "Sableye", "Shedinja"],
+      "17-25": ["Sableye", "Haunter", "Murkrow", "Mightyena"],
+      "26-36": ["Haunter", "Murkrow", "Mightyena", "Sableye"],
+      "37-50": ["Spiritomb", "Mismagius", "Drifblim", "Gengar", "Froslass"]
     },
     "leaders": {
-      "1-8": ["Liepard", "Banette", "Sharpedo", "Bisharp"],
-      "9-16": ["Scrafty", "Bisharp", "Drifblim", "Mandibuzz"],
-      "17-25": ["Chandelure", "Umbreon", "Hydreigon"],
-      "26-36": ["Umbreon", "Darkrai", "Hydreigon"],
-      "37-50": ["Darkrai", "Hydreigon"]
+      "1-8": ["Banette", "Sharpedo", "Absol", "Spiritomb"],
+      "9-16": ["Drifblim", "Spiritomb", "Drapion", "Houndoom"],
+      "17-25": ["Umbreon"],
+      "26-36": ["Umbreon", "Darkrai", "Tyranitar"],
+      "37-50": ["Darkrai", "Tyranitar"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.772%",
@@ -1945,25 +1451,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Roggenrola",
-        "Bonsly",
-        "Beldum",
-        "Bronzor",
-        "Geodude",
-        "Klink",
-        "Larvitar"
-      ],
+      "1-8": ["Bonsly", "Beldum", "Bronzor", "Geodude", "Larvitar"],
       "9-16": ["Magnemite", "Aron", "Rhyhorn", "Anorith", "Lileep", "Onix"],
-      "17-25": ["Mawile", "Boldore", "Graveler", "Archen", "Pupitar", "Metang"],
-      "26-36": ["Lairon", "Klang", "Forretress", "Magneton", "Skarmory"],
+      "17-25": ["Mawile", "Graveler", "Pupitar", "Metang", "Onix", "Sudowoodo"],
+      "26-36": ["Lairon", "Forretress", "Magneton", "Skarmory", "Magcargo"],
       "37-50": ["Rhydon", "Armaldo", "Cradily", "Golem", "Bronzong"]
     },
     "leaders": {
       "1-8": ["Corsola", "Sudowoodo", "Solrock", "Skarmory"],
       "9-16": ["Cradily", "Bronzong", "Steelix", "Aerodactyl"],
-      "17-25": ["Archeops", "Metagross", "Tyranitar"],
-      "26-36": ["Cobalion", "Jirachi", "Metagross"],
+      "17-25": ["Metagross", "Tyranitar"],
+      "26-36": ["Jirachi", "Metagross", "Heatran"],
       "37-50": ["Heatran", "Metagross"]
     },
     "_probabilidadPorOferta": {
@@ -1990,32 +1488,17 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Litwick",
-        "Bonsly",
-        "Duskull",
-        "Shuppet",
-        "Larvitar",
-        "Yamask",
-        "Gastly"
-      ],
-      "9-16": ["Aron", "Drifloon", "Anorith", "Lileep", "Lampent", "Nosepass"],
-      "17-25": [
-        "Sableye",
-        "Archen",
-        "Haunter",
-        "Pupitar",
-        "Sudowoodo",
-        "Lairon"
-      ],
+      "1-8": ["Bonsly", "Duskull", "Shuppet", "Larvitar", "Gastly", "Geodude", "Aron"],
+      "9-16": ["Aron", "Drifloon", "Anorith", "Lileep", "Nosepass", "Sableye"],
+      "17-25": ["Sableye", "Haunter", "Pupitar", "Sudowoodo", "Lairon", "Corsola"],
       "26-36": ["Misdreavus", "Rotom", "Banette", "Dusclops", "Froslass"],
-      "37-50": ["Cofagrigus", "Cradily", "Mismagius", "Drifblim", "Gengar"]
+      "37-50": ["Cradily", "Mismagius", "Drifblim", "Gengar", "Spiritomb"]
     },
     "leaders": {
       "1-8": ["Rotom", "Banette", "Lunatone", "Solrock"],
       "9-16": ["Relicanth", "Spiritomb", "Armaldo", "Cradily"],
-      "17-25": ["Aggron", "Archeops", "Tyranitar"],
-      "26-36": ["Terrakion", "Tyranitar", "Giratina"],
+      "17-25": ["Aggron", "Tyranitar"],
+      "26-36": ["Tyranitar", "Giratina"],
       "37-50": ["Tyranitar", "Giratina"]
     },
     "_probabilidadPorOferta": {
@@ -2042,33 +1525,18 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Litwick",
-        "Purrloin",
-        "Sandile",
-        "Duskull",
-        "Shuppet",
-        "Deino",
-        "Yamask"
-      ],
-      "9-16": ["Stunky", "Zorua", "Nuzleaf", "Scraggy", "Krokorok", "Lampent"],
-      "17-25": [
-        "Vullaby",
-        "Sableye",
-        "Haunter",
-        "Murkrow",
-        "Mightyena",
-        "Zweilous"
-      ],
-      "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
-      "37-50": ["Skuntank", "Shiftry", "Cofagrigus", "Mismagius", "Gengar"]
+      "1-8": ["Duskull", "Shuppet", "Gastly", "Carvanha", "Stunky", "Houndour", "Poochyena"],
+      "9-16": ["Stunky", "Nuzleaf", "Houndour", "Sableye", "Drifloon", "Shedinja"],
+      "17-25": ["Sableye", "Haunter", "Murkrow", "Mightyena"],
+      "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena"],
+      "37-50": ["Skuntank", "Shiftry", "Mismagius", "Gengar", "Spiritomb"]
     },
     "leaders": {
-      "1-8": ["Rotom", "Liepard", "Banette", "Absol"],
-      "9-16": ["Scrafty", "Drapion", "Zoroark", "Chandelure"],
-      "17-25": ["Chandelure", "Umbreon", "Hydreigon"],
-      "26-36": ["Umbreon", "Darkrai", "Hydreigon"],
-      "37-50": ["Darkrai", "Hydreigon"]
+      "1-8": ["Rotom", "Banette", "Absol", "Sharpedo"],
+      "9-16": ["Drapion", "Spiritomb", "Houndoom", "Drifblim"],
+      "17-25": ["Umbreon"],
+      "26-36": ["Umbreon", "Darkrai", "Tyranitar"],
+      "37-50": ["Darkrai", "Tyranitar"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.772%",
@@ -2094,15 +1562,7 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Wooper",
-        "Diglett",
-        "Nincada",
-        "Roggenrola",
-        "Barboach",
-        "Baltoy",
-        "Golett"
-      ],
+      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Baltoy", "Bonsly", "Numel"],
       "9-16": [
         "Cubone",
         "Hippopotas",
@@ -2111,23 +1571,16 @@
         "Kabuto",
         "Omanyte"
       ],
-      "17-25": [
-        "Boldore",
-        "Marshtomp",
-        "Corsola",
-        "Gabite",
-        "Pupitar",
-        "Marowak"
-      ],
+      "17-25": ["Marshtomp", "Corsola", "Gabite", "Pupitar", "Marowak", "Graveler"],
       "26-36": ["Dugtrio", "Marowak", "Piloswine", "Whiscash", "Gastrodon"],
-      "37-50": ["Golurk", "Bastiodon", "Kabutops", "Omastar", "Donphan"]
+      "37-50": ["Bastiodon", "Kabutops", "Omastar", "Donphan", "Rhydon"]
     },
     "leaders": {
       "1-8": ["Quagsire", "Lunatone", "Solrock", "Whiscash"],
       "9-16": ["Bastiodon", "Kabutops", "Omastar", "Claydol"],
       "17-25": ["Swampert", "Garchomp", "Tyranitar"],
-      "26-36": ["Terrakion", "Garchomp", "Landorus"],
-      "37-50": ["Landorus", "Groudon"]
+      "26-36": ["Garchomp", "Tyranitar", "Groudon"],
+      "37-50": ["Groudon", "Garchomp"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.772%",
@@ -2153,40 +1606,18 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Slugma",
-        "Diglett",
-        "Litwick",
-        "Sandile",
-        "Sandshrew",
-        "Golett",
-        "Numel"
-      ],
-      "9-16": [
-        "Darumaka",
-        "Drilbur",
-        "Houndour",
-        "Growlithe",
-        "Krokorok",
-        "Lampent"
-      ],
-      "17-25": [
-        "Charmeleon",
-        "Quilava",
-        "Gabite",
-        "Ponyta",
-        "Pignite",
-        "Dugtrio"
-      ],
-      "26-36": ["Magcargo", "Piloswine", "Camerupt", "Torkoal", "Darmanitan"],
-      "37-50": ["Darmanitan", "Golurk", "Magmar", "Houndoom", "Rapidash"]
+      "1-8": ["Slugma", "Diglett", "Sandshrew", "Numel", "Vulpix", "Trapinch", "Baltoy"],
+      "9-16": ["Houndour", "Growlithe", "Torchic", "Phanpy", "Rhyhorn", "Magby"],
+      "17-25": ["Charmeleon", "Quilava", "Gabite", "Ponyta", "Dugtrio", "Monferno"],
+      "26-36": ["Magcargo", "Piloswine", "Camerupt", "Torkoal", "Gastrodon"],
+      "37-50": ["Magmar", "Houndoom", "Rapidash", "Torkoal", "Rhydon"]
     },
     "leaders": {
       "1-8": ["Magcargo", "Sandslash", "Camerupt", "Torkoal"],
-      "9-16": ["Heatmor", "Claydol", "Donphan", "Houndoom"],
-      "17-25": ["Emboar", "Arcanine", "Garchomp"],
-      "26-36": ["Entei", "Heatran", "Victini"],
-      "37-50": ["Landorus", "Ho_Oh"]
+      "9-16": ["Claydol", "Donphan", "Houndoom", "Ninetales"],
+      "17-25": ["Arcanine", "Garchomp", "Typhlosion"],
+      "26-36": ["Entei", "Heatran", "Ho_Oh"],
+      "37-50": ["Ho_Oh", "Garchomp"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.772%",
@@ -2212,32 +1643,17 @@
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Wooper",
-        "Swinub",
-        "Purrloin",
-        "Barboach",
-        "Trapinch",
-        "Gible",
-        "Carvanha"
-      ],
-      "9-16": ["Stunky", "Zorua", "Vibrava", "Krokorok", "Palpitoad", "Onix"],
-      "17-25": [
-        "Sableye",
-        "Marshtomp",
-        "Murkrow",
-        "Gabite",
-        "Pupitar",
-        "Zweilous"
-      ],
+      "1-8": ["Wooper", "Swinub", "Barboach", "Trapinch", "Gible", "Carvanha", "Stunky"],
+      "9-16": ["Stunky", "Vibrava", "Onix", "Houndour", "Rhyhorn", "Hippopotas"],
+      "17-25": ["Sableye", "Marshtomp", "Murkrow", "Gabite", "Pupitar", "Mightyena"],
       "26-36": ["Mightyena", "Marowak", "Gligar", "Quagsire", "Sneasel"],
       "37-50": ["Absol", "Skuntank", "Spiritomb", "Claydol", "Drapion"]
     },
     "leaders": {
-      "1-8": ["Quagsire", "Liepard", "Sharpedo", "Whiscash"],
-      "9-16": ["Houndoom", "Seismitoad", "Steelix", "Krookodile"],
-      "17-25": ["Swampert", "Hydreigon", "Tyranitar"],
-      "26-36": ["Swampert", "Darkrai", "Landorus"],
+      "1-8": ["Quagsire", "Sharpedo", "Whiscash", "Absol"],
+      "9-16": ["Houndoom", "Steelix", "Claydol", "Flygon"],
+      "17-25": ["Swampert", "Tyranitar", "Garchomp"],
+      "26-36": ["Swampert", "Darkrai", "Garchomp"],
       "37-50": ["Darkrai", "Garchomp"]
     },
     "_probabilidadPorOferta": {
@@ -2281,15 +1697,15 @@
         "Cranidos",
         "Anorith"
       ],
-      "17-25": ["Onix", "Archen", "Marshtomp", "Gabite", "Dugtrio", "Marowak"],
+      "17-25": ["Onix", "Marshtomp", "Gabite", "Dugtrio", "Marowak", "Sudowoodo"],
       "26-36": ["Marowak", "Piloswine", "Sandslash", "Camerupt", "Whiscash"],
-      "37-50": ["Golurk", "Armaldo", "Golem", "Rampardos", "Donphan"]
+      "37-50": ["Armaldo", "Golem", "Rampardos", "Donphan", "Rhydon"]
     },
     "leaders": {
       "1-8": ["Quagsire", "Sandslash", "Camerupt", "Lunatone"],
       "9-16": ["Relicanth", "Armaldo", "Rampardos", "Claydol"],
-      "17-25": ["Swampert", "Archeops", "Garchomp"],
-      "26-36": ["Terrakion", "Garchomp", "Landorus"],
+      "17-25": ["Swampert", "Garchomp"],
+      "26-36": ["Garchomp", "Tyranitar", "Groudon"],
       "37-50": ["Garchomp", "Groudon"]
     },
     "_probabilidadPorOferta": {
@@ -2316,31 +1732,16 @@
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Nidoran_M",
-        "Nidoran_F",
-        "Ekans",
-        "Bagon",
-        "Dratini",
-        "Gulpin",
-        "Trubbish"
-      ],
-      "9-16": ["Axew", "Grimer", "Unown", "Koffing", "Nidorina", "Nidorino"],
-      "17-25": [
-        "Minun",
-        "Fraxure",
-        "Castform",
-        "Dragonair",
-        "Shelgon",
-        "Misdreavus"
-      ],
-      "26-36": ["Arbok", "Seviper", "Swalot", "Garbodor", "Manectric"],
-      "37-50": ["Garbodor", "Raichu", "Electabuzz", "Weezing", "Muk"]
+      "1-8": ["Nidoran_M", "Nidoran_F", "Ekans", "Bagon", "Dratini", "Gulpin", "Stunky"],
+      "9-16": ["Grimer", "Unown", "Koffing", "Nidorina", "Nidorino", "Vibrava"],
+      "17-25": ["Minun", "Castform", "Dragonair", "Shelgon", "Misdreavus", "Gabite"],
+      "26-36": ["Arbok", "Seviper", "Swalot", "Manectric", "Skuntank"],
+      "37-50": ["Raichu", "Electabuzz", "Weezing", "Muk", "Skuntank"]
     },
     "leaders": {
-      "1-8": ["Arbok", "Seviper", "Swalot", "Garbodor"],
+      "1-8": ["Arbok", "Seviper", "Swalot", "Skuntank"],
       "9-16": ["Weezing", "Muk", "Nidoking", "Nidoqueen"],
-      "17-25": ["Haxorus", "Dragonite", "Salamence"],
+      "17-25": ["Dragonite", "Salamence", "Garchomp"],
       "26-36": ["Raikou", "Deoxys", "Salamence"],
       "37-50": ["Latios", "Mew"]
     },
@@ -2379,30 +1780,16 @@
         "Mankey",
         "Delibird"
       ],
-      "9-16": [
-        "Natu",
-        "Woobat",
-        "Skiploom",
-        "Drifloon",
-        "Pidgeotto",
-        "Rufflet"
-      ],
-      "17-25": [
-        "Ledian",
-        "Beautifly",
-        "Butterfree",
-        "Archen",
-        "Togetic",
-        "Swoobat"
-      ],
+      "9-16": ["Natu", "Skiploom", "Drifloon", "Pidgeotto", "Delibird", "Mantyke"],
+      "17-25": ["Ledian", "Beautifly", "Butterfree", "Togetic", "Murkrow", "Mothim"],
       "26-36": ["Pelipper", "Hitmonchan", "Hitmonlee", "Jumpluff", "Xatu"],
       "37-50": ["Pidgeot", "Toxicroak", "Drifblim", "Heracross", "Scyther"]
     },
     "leaders": {
       "1-8": ["Noctowl", "Hitmontop", "Primeape", "Swellow"],
-      "9-16": ["Altaria", "Sigilyph", "Drifblim", "Braviary"],
-      "17-25": ["Gyarados", "Togekiss", "Archeops"],
-      "26-36": ["Thundurus", "Tornadus", "Dragonite"],
+      "9-16": ["Altaria", "Drifblim", "Mantine", "Aerodactyl"],
+      "17-25": ["Gyarados", "Togekiss"],
+      "26-36": ["Dragonite", "Salamence", "Lugia"],
       "37-50": ["Salamence", "Lugia"]
     },
     "_probabilidadPorOferta": {
@@ -2432,15 +1819,15 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Pignite", "Lunatone", "Solrock", "Torkoal", "Darmanitan"],
-      "37-50": ["Ponyta", "Magcargo", "Camerupt", "Torkoal", "Darmanitan"]
+      "26-36": ["Lunatone", "Solrock", "Torkoal", "Magcargo", "Camerupt"],
+      "37-50": ["Ponyta", "Magcargo", "Camerupt", "Torkoal", "Magmar"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Entei", "Heatran", "Victini"],
-      "37-50": ["Heatran", "Victini"]
+      "26-36": ["Entei", "Heatran", "Ho_Oh"],
+      "37-50": ["Heatran", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
@@ -2469,8 +1856,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
-      "37-50": ["Cofagrigus", "Spiritomb", "Mismagius", "Drapion", "Gengar"]
+      "26-36": ["Sableye", "Haunter", "Murkrow", "Mightyena"],
+      "37-50": ["Spiritomb", "Mismagius", "Drapion", "Gengar", "Froslass"]
     },
     "leaders": {
       "1-8": [],
@@ -2507,34 +1894,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": [
-        "Arbok",
-        "Granbull",
-        "Purugly",
-        "Hitmonlee",
-        "Hitmontop",
-        "Primeape",
-        "Seviper",
-        "Zangoose",
-        "Stantler",
-        "Swalot",
-        "Garbodor",
-        "Manectric"
-      ],
-      "37-50": [
-        "Seviper",
-        "Swalot",
-        "Garbodor",
-        "Druddigon",
-        "Raichu",
-        "Electabuzz",
-        "Electrode",
-        "Kangaskhan",
-        "Weezing",
-        "Alakazam",
-        "Muk",
-        "Ursaring"
-      ]
+      "26-36": ["Arbok", "Granbull", "Purugly", "Hitmonlee", "Hitmontop", "Primeape", "Seviper", "Zangoose", "Stantler", "Swalot", "Manectric", "Skuntank"],
+      "37-50": ["Seviper", "Swalot", "Raichu", "Electabuzz", "Electrode", "Kangaskhan", "Weezing", "Alakazam", "Muk", "Ursaring", "Skuntank", "Altaria"]
     },
     "leaders": {
       "1-8": [],
@@ -2577,8 +1938,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Terrakion", "Tyranitar", "Kyurem"],
-      "37-50": ["Tyranitar", "Kyurem"]
+      "26-36": ["Tyranitar", "Dialga"],
+      "37-50": ["Tyranitar", "Dialga"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
@@ -2588,7 +1949,7 @@
       "37-50": "6.188%"
     },
     "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ice", "rock"]
+    "encounterTypes": ["ice", "rock", "steel"]
   },
   {
     "id": "sky-island",
@@ -2608,13 +1969,13 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Noctowl", "Golbat", "Swellow", "Ninjask", "Tropius"],
-      "37-50": ["Druddigon", "Mantine", "Altaria", "Sigilyph", "Scyther"]
+      "37-50": ["Mantine", "Altaria", "Scyther", "Staraptor", "Drifblim"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Tornadus", "Latias", "Latios"],
+      "26-36": ["Latias", "Latios", "Dragonite"],
       "37-50": ["Latias", "Latios"]
     },
     "_probabilidadPorOferta": {
@@ -2644,14 +2005,14 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Qwilfish", "Jynx", "Basculin", "Sharpedo", "Alomomola"],
+      "26-36": ["Qwilfish", "Jynx", "Sharpedo", "Lumineon", "Crawdaunt"],
       "37-50": ["Octillery", "Slowking", "Golduck", "Politoed", "Wailord"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Suicune", "Manaphy", "Kyurem"],
+      "26-36": ["Suicune", "Manaphy", "Palkia"],
       "37-50": ["Manaphy", "Kyogre"]
     },
     "_probabilidadPorOferta": {
@@ -2719,7 +2080,7 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Noctowl", "Masquerain", "Ninjask", "Dodrio", "Grumpig"],
-      "37-50": ["Hypno", "Beheeyem", "Gothitelle", "Reuniclus", "Alakazam"]
+      "37-50": ["Hypno", "Alakazam", "Slowbro", "Slowking", "Bronzong"]
     },
     "leaders": {
       "1-8": [],
@@ -2755,14 +2116,14 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Klang", "Lunatone", "Forretress", "Magneton", "Skarmory"],
-      "37-50": ["Durant", "Relicanth", "Ferrothorn", "Escavalier", "Bronzong"]
+      "26-36": ["Lunatone", "Forretress", "Magneton", "Skarmory", "Lairon"],
+      "37-50": ["Relicanth", "Bronzong", "Armaldo", "Cradily", "Bastiodon"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Cobalion", "Genesect", "Jirachi"],
+      "26-36": ["Jirachi", "Metagross", "Heatran"],
       "37-50": ["Heatran", "Jirachi"]
     },
     "_probabilidadPorOferta": {
@@ -2799,8 +2160,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Terrakion", "Tyranitar", "Kyurem"],
-      "37-50": ["Tyranitar", "Kyurem"]
+      "26-36": ["Tyranitar", "Darkrai"],
+      "37-50": ["Tyranitar", "Darkrai"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
@@ -2810,7 +2171,7 @@
       "37-50": "3.177%"
     },
     "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ice", "rock"]
+    "encounterTypes": ["ice", "rock", "dark"]
   },
   {
     "id": "hidden-land",
@@ -2829,8 +2190,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Carnivine", "Chimecho", "Girafarig", "Tropius", "Maractus"],
-      "37-50": ["Beheeyem", "Musharna", "Gothitelle", "Reuniclus", "Alakazam"]
+      "26-36": ["Carnivine", "Chimecho", "Girafarig", "Tropius", "Jumpluff"],
+      "37-50": ["Alakazam", "Hypno", "Slowbro", "Slowking", "Bronzong"]
     },
     "leaders": {
       "1-8": [],
@@ -2866,15 +2227,15 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Liepard", "Sharpedo", "Absol", "Crawdaunt", "Skuntank"],
-      "37-50": ["Heatmor", "Magmar", "Rapidash", "Honchkrow", "Weavile"]
+      "26-36": ["Sharpedo", "Absol", "Crawdaunt", "Skuntank", "Sneasel"],
+      "37-50": ["Magmar", "Rapidash", "Honchkrow", "Weavile", "Torkoal"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Darkrai", "Heatran", "Victini"],
-      "37-50": ["Ho_Oh", "Reshiram"]
+      "26-36": ["Darkrai", "Heatran", "Entei"],
+      "37-50": ["Ho_Oh"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
@@ -2904,7 +2265,7 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Chimecho", "Girafarig", "Jynx", "Mr_Mime", "Grumpig"],
-      "37-50": ["Beheeyem", "Musharna", "Gothitelle", "Sigilyph", "Alakazam"]
+      "37-50": ["Alakazam", "Hypno", "Slowbro", "Slowking", "Bronzong"]
     },
     "leaders": {
       "1-8": [],
@@ -2940,8 +2301,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Vullaby", "Haunter", "Murkrow", "Mightyena", "Zweilous"],
-      "37-50": ["Spiritomb", "Bisharp", "Mismagius", "Drifblim", "Gengar"]
+      "26-36": ["Haunter", "Murkrow", "Mightyena", "Sableye"],
+      "37-50": ["Spiritomb", "Mismagius", "Drifblim", "Gengar", "Drapion"]
     },
     "leaders": {
       "1-8": [],
@@ -2977,8 +2338,8 @@
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Dragonair", "Klang", "Forretress", "Magneton", "Skarmory"],
-      "37-50": ["Durant", "Druddigon", "Ferrothorn", "Altaria", "Escavalier"]
+      "26-36": ["Dragonair", "Forretress", "Magneton", "Skarmory", "Lairon"],
+      "37-50": ["Altaria", "Bastiodon", "Bronzong"]
     },
     "leaders": {
       "1-8": [],

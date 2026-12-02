@@ -7,7 +7,7 @@ import { drawEffects, drawFang, attackElement, attackTint } from './abilities.js
 import { attackMotion } from './attack-motion.js';
 import { drawItems } from './items.js';
 import { drawHud } from './hud.js';
-import { PLAYER_GRACE_MS, FADE_MS, MAP_H, MAP_W, TILE, RTILE, ZOOM } from './constants.js';
+import { PLAYER_GRACE_MS, FADE_MS, DIR_VEC, MAP_H, MAP_W, TILE, RTILE, ZOOM } from './constants.js';
 import { game } from './state.js';
 
 import { loadTileset, drawTerrainTile } from './tileset-atlas.js';
@@ -114,6 +114,41 @@ export function draw() {
   for (let cy=Math.floor(rowStart/chunkSize);cy<=Math.floor(rowEnd/chunkSize);cy++)
     for (let cx=Math.floor(colStart/chunkSize);cx<=Math.floor(colEnd/chunkSize);cx++)
       drawTerrainChunk(drawingContext,cx,cy,palettePhase,sparklePhase,cameraX,cameraY);
+  // Los avisos se dibujan sobre el suelo, detrás de todos los cuerpos y objetos.
+  drawingContext.save();
+  drawingContext.fillStyle = 'rgba(255,60,55,.23)';
+  for (const entity of game.entities) {
+    const w = entity.warning;
+    if (!w || !entity.hp || gameTime() >= w.until) continue;
+    if (w.projectile) {
+      if (w.projectile.finishedImpact || w.projectile.cancelled || !game.effects.includes(w.projectile)) continue;
+    } else if (w.cast ? entity.abilityCast !== w.cast : entity.state !== 'Attack') continue;
+    const x = w.x * ZOOM - cameraX, y = w.y * ZOOM - cameraY;
+    drawingContext.save();
+    drawingContext.translate(x,y);
+    drawingContext.beginPath();
+    if (w.area) drawingContext.arc(0,0,w.reach*ZOOM,0,Math.PI*2);
+    else {
+      const [dx,dy] = DIR_VEC[w.dir];
+      drawingContext.rotate(Math.atan2(dy,dx));
+      if (w.cut) {
+        const radius=w.reach*ZOOM, center=.65*radius;
+        drawingContext.rect(0,-radius,center+radius,2*radius);
+        drawingContext.clip();
+        drawingContext.beginPath();
+        drawingContext.arc(center,0,radius,0,Math.PI*2);
+      } else {
+        const radius=w.width*ZOOM, end=w.reach*ZOOM;
+        drawingContext.moveTo(0,-radius);
+        drawingContext.arc(end,0,radius,-Math.PI/2,Math.PI/2);
+        drawingContext.lineTo(0,radius);
+        drawingContext.closePath();
+      }
+    }
+    drawingContext.fill();
+    drawingContext.restore();
+  }
+  drawingContext.restore();
   if(game.portal){
     const icon={stairs:stairsImage,objective:objectiveImage,portal:portalImage}[game.portal.kind];
     drawingContext.drawImage(icon,game.portal.x*RTILE-cameraX,game.portal.y*RTILE-cameraY,RTILE,RTILE);
@@ -143,7 +178,7 @@ export function draw() {
       Math.floor(animation.img.height / animation.fh) - 1,
     );
     const correction = entity.state === 'Attack' && !usesWeaponEffect ? animation.offsets?.[row]?.[entity.frame] : null;
-    const stationary = !!entity.relicWeapon && entity.state==='Attack' || usesWeaponEffect || (entity.state === 'Attack' && entity.attackAnimation === entity.anims.Shoot);
+    const stationary = !!entity.basicMove?.kind && entity.state==='Attack' || !!entity.relicWeapon && entity.state==='Attack' || usesWeaponEffect || (entity.state === 'Attack' && entity.attackAnimation === entity.anims.Shoot);
     const shiftX = (stationary ? 0 : offset.x*ZOOM) + (correction?.x ?? 0)*scale;
     const shiftY = (stationary ? 0 : offset.y*ZOOM) + (correction?.y ?? 0)*scale;
     const now = gameTime();
@@ -159,7 +194,7 @@ export function draw() {
     if (entity.shiny && !entity.shinySheet) filters.push('hue-rotate(100deg) saturate(1.45)');
     if (filters.length) drawingContext.filter=[drawingContext.filter==='none'?'':drawingContext.filter,...filters].join(' ').trim();
     if(entity.shellUntil>now)drawingContext.filter=theme.shellFilter;
-    if (entity.isPlayer && game.amuletUntil > now) drawingContext.filter = theme.amuletFilter;
+
     if (entity.evasionUntil > now) drawingContext.filter = theme.evasionFilter;
     if (elapsed < 110) drawingContext.filter = theme.hitFilter;
     const flash = now - entity.championFlash;
@@ -170,13 +205,14 @@ export function draw() {
         game.held.has('golden')?theme.goldenFilter:''].filter(Boolean).join(' ');
       drawingContext.filter=tint || 'none';
     }
-    const element = entity.state === 'Attack' ? attackElement(entity) : null;
+    const element = entity.state === 'Attack' && !entity.basicMove?.tackle ? attackElement(entity) : null;
     if ((entity.state==='Spin' || entity.state==='Charge') && actorRule(entity,'poisonAttack'))
       drawingContext.filter=attackTint('poison');
-    const hasWeapon = entity.relicWeapon || usesWeaponEffect ||
+    const hasWeapon = entity.basicMove?.kind || entity.relicWeapon || usesWeaponEffect ||
       ['ancient','acuatic','rock_thrower'].some(id => (entity.isPlayer ? game.held : entity.benefits)?.has(id));
     if(entity.shockUntil>now)drawingContext.filter='sepia(1) saturate(8) brightness(1.25)';
     if (element && !hasWeapon) drawingContext.filter=attackTint(element);
+    if ((entity.isPlayer ? game.amuletUntil : entity.buffUntil) > now) drawingContext.filter = theme.amuletFilter;
     drawingContext.drawImage(
       animation.img,
       entity.frame * animation.fw,
@@ -191,7 +227,7 @@ export function draw() {
 
     drawingContext.restore();
     if (usesWeaponEffect) {
-      const horn = entity.doubleStrike ? offset.secondWeapon : (entity.isPlayer?game.held:entity.benefits).has('rhyhorn_horn');
+      const horn = (entity.isPlayer?game.held:entity.benefits).has('rhyhorn_horn');
       const gold = entity.isPlayer && synergyActive(horn?'goldHorn':'goldSpike');
       drawFang(drawingContext,entity.dir,screenX+offset.x*ZOOM,screenY+offset.y*ZOOM,
         ZOOM,offset.opacity,actorRule(entity,'fireAttack')?'fire_spike':horn?'fang':'spine',attackTint(element) ?? (gold?theme.goldenWeaponFilter:'none'));

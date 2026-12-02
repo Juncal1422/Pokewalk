@@ -81,7 +81,9 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     );
     const count = visualEffect.frameCount ?? sheet.columns;
     const frame =
-      visualEffect.kind === 'bone_throw'
+      visualEffect.kind === 'fireball' && visualEffect.weapon
+        ? Math.floor((simulationTime - visualEffect.start) / 55) % 2
+        : visualEffect.kind === 'bone_throw'
         ? Math.floor((simulationTime - visualEffect.spinStart) / 45) % count
         : (visualEffect.firstFrame ?? 0) +
           Math.min(
@@ -101,7 +103,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       ((visualEffect.follow?.y ?? visualEffect.y) - lift) * renderZoom -
       cameraY;
     const poison =
-      actor &&
+      actor && !visualEffect.fixedElement &&
       actorRule(actor, 'poisonAttack') &&
       ![
         'heal',
@@ -141,7 +143,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     drawingContext.save();
     if (
       visualEffect.owner &&
-      actorRule(visualEffect.owner, 'fireAttack') &&
+      !visualEffect.fixedElement && actorRule(visualEffect.owner, 'fireAttack') &&
       (visualEffect.weapon || visualEffect.kind === 'flare')
     )
       drawingContext.filter = game.canvasTheme.fireFilter;
@@ -580,7 +582,7 @@ const projectileSpeeds = {
 };
 
 function setProjectileTravel(projectile, owner) {
-  projectile.speed = projectileSpeeds[projectile.kind]
+  projectile.speed = (projectileSpeeds[projectile.kind] ?? 0.1)
     * (1 + actorRule(owner, 'projectileBonus'));
   projectile.ms = projectile.reach / projectile.speed;
 }
@@ -588,6 +590,7 @@ function setProjectileTravel(projectile, owner) {
 // Fija el origen, alcance y daño del proyectil en el instante del disparo.
 function launchFlare(owner, directionIndex) {
   const projectile = effect('flare', owner.x, owner.y, 750, directionIndex);
+  if (!owner.isPlayer && owner.warning) owner.warning.projectile = projectile;
   const fiery = game.pokemon.get(owner.dex).types.includes('fire');
   Object.assign(projectile, {
     owner,
@@ -682,6 +685,10 @@ export function elementalHit(
       rock: 0.5,
       steel: 0.5,
     },
+    normal: {rock:.5, steel:.5, ghost:.5},
+    fairy: {fighting:2, dragon:2, dark:2, fire:.5, poison:.5, steel:.5},
+    ice: {grass:2, ground:2, flying:2, dragon:2, fire:.5, water:.5, ice:.5, steel:.5},
+    fighting: {normal:2, ice:2, rock:2, dark:2, steel:2, poison:.5, flying:.5, psychic:.5, bug:.5, fairy:.5, ghost:.5},
     electric: {
       water: 2,
       flying: 2,
@@ -821,15 +828,16 @@ export function knockback(owner, target, steps) {
 }
 
 // Un ataque a distancia sustituye al contacto. El primer cuerpo absorbe el proyectil.
-export function launchWeapon(owner, kind) {
+export function launchWeapon(owner, kind, move = null) {
   const projectile = effect(kind, owner.x, owner.y, 260, owner.dir, owner);
   const relicShot = ['bone_throw', 'iron_bomb'].includes(kind);
   Object.assign(projectile, {
     owner,
     originX: owner.x,
     originY: owner.y,
-    reach: attackReach(owner.stats) * (relicShot ? 2 : 1),
-    element: {
+    reach: attackReach(owner.stats) * (move?.range ?? (relicShot ? 2 : 1)),
+    fixedElement: !!move,
+    element: move?.element ?? {
       fire_spike: 'fire',
       watergun: 'water',
       rock_throw: 'rock',
@@ -839,6 +847,8 @@ export function launchWeapon(owner, kind) {
     weapon: true,
     relicShot,
   });
+  if (move) projectile.attackTint = move.tint ? move.element : null;
+  if (kind === 'fireball') projectile.frameCount = 2;
   setProjectileTravel(projectile, owner);
   if (kind === 'bone_throw') {
     projectile.spinStart = projectile.start;
@@ -850,6 +860,7 @@ export function launchWeapon(owner, kind) {
     projectile.attackTint = null;
   }
   if (kind === 'iron_bomb') projectile.frameCount = 9;
+  if (!owner.isPlayer && owner.warning) owner.warning.projectile = projectile;
 }
 
 // Cada tramo tiene su propio registro de impactos. El regreso persigue al lanzador.
@@ -932,6 +943,10 @@ function advanceBone(fx, fraction, now) {
 
 // Impacto terminal de un proyectil. La bomba reserva los fotogramas 10–12 para la explosión.
 function projectileImpact(projectile, x, y) {
+  if (projectile.kind === 'fireball') {
+    const impact = effect('fireball', x, y, 175, projectile.dir, projectile.owner);
+    Object.assign(impact, {firstFrame:2, frameCount:10, attackTint:null, fixedElement:true});
+  }
   if (projectile.kind === 'bone_throw')
     effect('bone_impact', x, y, 130, 0, projectile.owner);
   if (projectile.kind === 'iron_bomb') {
@@ -1141,7 +1156,7 @@ export function updateWildAbility(wild) {
     (benefitId === 'gunpowder_core'
       ? 72
       : attackReach(wild.stats) *
-        (benefitId === 'hooh_brooch' ? 4 : benefitId === 'rock_core' ? 3 : 1)) +
+        (benefitId === 'hooh_brooch' ? 4 : benefitId === 'rock_core' ? 3 : game.benefits.get(benefitId)?.rules?.burstRange ?? 1)) +
     bodyRadius(player);
   let activeCast = wild.abilityCast;
   if (!activeCast) {
@@ -1179,6 +1194,19 @@ export function updateWildAbility(wild) {
       dir: wild.dir,
       hit: new Set(),
     };
+    const aimed = ['hooh_brooch','groudons_scale'].includes(benefitId);
+    const origin = destination ?? wild;
+    let reach = range - bodyRadius(player);
+    if (benefitId === 'groudons_scale') {
+      // La cadena llega hasta el último centro de erupción anterior al muro.
+      const [dx,dy] = DIR_VEC[wild.dir], length = Math.hypot(dx,dy);
+      const step = game.benefits.get(benefitId).rules.eruptionStep;
+      reach = 0;
+      while (hasSight({x:wild.x+dx*reach/length,y:wild.y+dy*reach/length},
+                      {x:wild.x+dx*(reach+step)/length,y:wild.y+dy*(reach+step)/length})) reach += step;
+    }
+    wild.warning = {x:origin.x, y:origin.y, dir:wild.dir, area:!aimed,
+      reach, width:benefitId === 'groudons_scale' ? 8 : 10, cast:wild.abilityCast, until:simulationTime+700};
     wild.path = [];
     setState(wild, 'Charge');
     return true;
@@ -1199,13 +1227,7 @@ export function updateWildAbility(wild) {
       activeCast.spinStart = simulationTime;
       effect('fangaround', wild.x, wild.y, 560).follow = wild;
     } else if (benefitId === 'hooh_brooch') {
-      const direction =
-        (Math.round(
-          Math.atan2(player.x - wild.x, player.y - wild.y) / (Math.PI / 4),
-        ) +
-          8) %
-        8;
-      launchFlare(wild, direction);
+      launchFlare(wild, activeCast.dir);
     } else if (benefitId === 'gunpowder_core') {
       blast(wild);
     } else if (benefitId === 'seer') {
@@ -1213,6 +1235,7 @@ export function updateWildAbility(wild) {
       wild.unbuffedStats = { ...wild.stats };
       for (const key of ['attack', 'speed', 'attackSpeed'])
         wild.stats[key] += 50;
+      effect('curse', wild.x, wild.y, 350).follow = wild;
       wild.buffUntil = simulationTime + 10000;
     } else if (specials.has(benefitId)) releaseSpecial(wild, benefitId);
     else if (utilities.has(benefitId))
@@ -1282,6 +1305,7 @@ export function tickAbilities() {
       else if (utilities.has(activeCast.id))
         utilityCast(activeCast.id, player, activeCast.destination);
       else if (activeCast.id === 'seer') {
+        effect('curse', player.x, player.y, 350).follow = player;
         game.amuletUntil = simulationTime + 10000;
         player.stats = playerStats(
           game.pokemon.get(player.dex),
@@ -1414,8 +1438,9 @@ export function tickAbilities() {
       for (const enemy of game.entities) {
         if (
           visualEffect.hit?.has(enemy) ||
-          enemy.ally ||
-          enemy.isPlayer === visualEffect.owner.isPlayer ||
+          (visualEffect.weapon
+            ? visualEffect.owner.isPlayer ? enemy.isPlayer || enemy.ally : enemy !== (visualEffect.owner.prey ?? game.player)
+            : enemy.ally || enemy.isPlayer === visualEffect.owner.isPlayer) ||
           !enemy.hp
         )
           continue;
@@ -1446,7 +1471,7 @@ export function tickAbilities() {
           closestTarget ?? visualEffect,
         )
       ) {
-        if (visualEffect.relicShot) {
+        if (visualEffect.relicShot || visualEffect.kind === 'fireball') {
           projectileImpact(
             visualEffect,
             visualEffect.originX +
@@ -1462,14 +1487,14 @@ export function tickAbilities() {
       if (closestTarget) {
         visualEffect.hit?.add(closestTarget);
         visualEffect.travel = travel;
-        if (visualEffect.relicShot)
+        if (visualEffect.relicShot || visualEffect.kind === 'fireball')
           projectileImpact(visualEffect, closestTarget.x, closestTarget.y);
         if (visualEffect.weapon && Math.random() < dodgeChance(closestTarget)) {
           closestTarget.missUntil = simulationTime + 750;
           playSound('miss');
           if (visualEffect.kind === 'fire_spike') return lifetimeFraction < 1;
           visualEffect.finishedImpact = true;
-          return !visualEffect.relicShot && lifetimeFraction < 1;
+          return visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
         }
         const critical =
           visualEffect.weapon && criticalHit(visualEffect.owner, closestTarget);
@@ -1486,7 +1511,7 @@ export function tickAbilities() {
             visualEffect.element,
             !visualEffect.weapon,
             critical,
-            visualEffect.kind === 'fire_spike',
+            visualEffect.fixedElement || visualEffect.kind === 'fire_spike',
           ) &&
           visualEffect.weapon
         ) {
@@ -1498,7 +1523,7 @@ export function tickAbilities() {
         }
         if (visualEffect.kind === 'fire_spike') return lifetimeFraction < 1;
         visualEffect.finishedImpact = true;
-        return !visualEffect.relicShot && lifetimeFraction < 1;
+        return visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
       }
       visualEffect.travel = travel;
     }
