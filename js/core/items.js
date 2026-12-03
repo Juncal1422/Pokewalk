@@ -2,7 +2,7 @@ import {applyShinyAppearance} from '../data/pokemon-data.js';
 import {rule} from './modifiers.js';
 import { assetUrl } from './asset-url.js';
 import { showWorldNotice } from './world-notices.js';
-import {discover,checkpoint} from './collection.js';
+import {discover,checkpoint,unlockRelic,checkRelicThresholds} from './collection.js';
 import {playSound} from './audio.js';
 import { levelUp } from './experience.js';
 import { effect, pickupEffect } from './abilities.js';
@@ -37,6 +37,7 @@ export function dropNewItem(origin) {
 }
 
 export function refreshEssenceAttack() {
+  checkRelicThresholds();
   const player=game.player;
   if (player && [...game.inventory].some(id=>game.items?.[id]?.attackEssence))
     player.stats=settleStats(game.pokemon.get(player.dex),game.progress,player.bonuses,player.stats);
@@ -94,7 +95,7 @@ export function spawnFloorItems() {
     const item=game.items[itemId];
     return !(itemId==='revive' && (game.reviveSpent || game.drops.some(drop=>drop.id==='revive'))) && (item.consumable || game.inventory.size < 75) && !item.berry && !item.objective && !game.inventory.has(itemId) && !(item.oncePerMission && mission.candyPlaced);
   });
-  if (sites.length && available.length && mission.itemsPlaced < 3 && Math.random() < (.10 + rule('itemChance'))*(game.runRelics?.has('debugger')?1.5:1)) {
+  if (sites.length && available.length && mission.itemsPlaced < 3 && Math.random() < (.10 + rule('itemChance'))) {
     const itemId=available[Math.floor(Math.random() * available.length)];
     place(itemId);
     if (game.items[itemId].oncePerMission) mission.candyPlaced=true;
@@ -108,7 +109,7 @@ export function spawnFloorItems() {
 // La Semilla crece sólo con las nuevas recogidas que disparan Brote acuático.
 function collectEssence(player,drop,type,units){
   const candy = 'candy_'+(type==='fighting'?'fight':type);
-  let quantity=units*(game.runRelics?.has('debugger')?4:1)*(game.inventory.has(candy)?2:1);
+  let quantity=units*(game.inventory.has(candy)?2:1);
   if(['grass','water','fire'].includes(type))quantity*=rule('tropicalEssence')||1;
   if(type==='grass' && rule('healGrass') && player.hp<player.stats.hpMax){
     const healed=Math.min(quantity,player.stats.hpMax-player.hp);
@@ -200,6 +201,8 @@ export function collectItems(player, strike = null) {
     console.info('[Objeto] Recogido', item.name);
     player.hp = Math.min(player.stats.hpMax, player.hp + Math.ceil(player.stats.hpMax * (item.healFraction || 0) * (1 + (item.healFraction?amount('minty'):0))));
     const healed = player.hp - previous.hp;
+    if (item.berry && healed >= 50) unlockRelic('leftovers');
+    if (item.spriteFilter || drop.id === 'shiny_elixir') unlockRelic('jade_pearl');
     if (item.berry && game.held.has('minty')) pickupEffect(player,'leaf_aura');
     if (item.berry && healed > 0 && rule('berryPulse')) for (const enemy of game.entities) {
       if (!enemy.isPlayer && !enemy.ally && enemy.hp)

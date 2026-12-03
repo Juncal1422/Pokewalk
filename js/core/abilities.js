@@ -1,4 +1,4 @@
-import { relics } from './collection.js';
+import { checkRelicThresholds, relics } from './collection.js';
 import { assetUrl } from './asset-url.js';
 import { playSound } from './audio.js';
 import { gameTime, cooldownTime } from './clock.js';
@@ -654,7 +654,6 @@ export function elementalHit(
     },
     poison: {
       grass: 2,
-      fairy: 2,
       poison: 0.5,
       ground: 0.5,
       rock: 0.5,
@@ -691,9 +690,8 @@ export function elementalHit(
       steel: 0.5,
     },
     normal: {rock:.5, steel:.5, ghost:.5},
-    fairy: {fighting:2, dragon:2, dark:2, fire:.5, poison:.5, steel:.5},
     ice: {grass:2, ground:2, flying:2, dragon:2, fire:.5, water:.5, ice:.5, steel:.5},
-    fighting: {normal:2, ice:2, rock:2, dark:2, steel:2, poison:.5, flying:.5, psychic:.5, bug:.5, fairy:.5, ghost:.5},
+    fighting: {normal:2, ice:2, rock:2, dark:2, steel:2, poison:.5, flying:.5, psychic:.5, bug:.5, ghost:.5},
     electric: {
       water: 2,
       flying: 2,
@@ -1322,6 +1320,7 @@ export function tickAbilities() {
           game.progress,
           player.bonuses,
         );
+        checkRelicThresholds();
       } else if (activeCast.id === 'gunpowder_core') blast(player);
       else if (activeCast.id === 'hooh_brooch')
         launchFlare(player, activeCast.dir);

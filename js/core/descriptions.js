@@ -1,6 +1,6 @@
 import {labels,statText} from './stats.js';
 
-const types={fairy:'Hada',fire:'Fuego',water:'Agua',grass:'Planta',electric:'Eléctrico',ice:'Hielo',dragon:'Dragón',normal:'Normal',flying:'Volador',rock:'Roca',ground:'Tierra',ghost:'Fantasma',fighting:'Lucha',dark:'Siniestro',psychic:'Psíquico',steel:'Acero',poison:'Veneno',bug:'Bicho'};
+const types={fire:'Fuego',water:'Agua',grass:'Planta',electric:'Eléctrico',ice:'Hielo',dragon:'Dragón',normal:'Normal',flying:'Volador',rock:'Roca',ground:'Tierra',ghost:'Fantasma',fighting:'Lucha',dark:'Siniestro',psychic:'Psíquico',steel:'Acero',poison:'Veneno',bug:'Bicho'};
 const signed=n=>(n>0?'+':'')+String(n).replace('-','−');
 const phrases={
   lowHPAttack:r=>r.lowHPAttack,

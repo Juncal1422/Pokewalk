@@ -3,7 +3,6 @@
   src: url("../assets/ui/wondermail.ttf") format("truetype");
 }
 
-/* Tema. Los valores RGB separados por espacios admiten una opacidad independiente. */
 #poke-walk-app {
   --font-interface: Wondermail, sans-serif;
   --text-primary: #fff;
@@ -43,8 +42,7 @@
   --cooldown-opacity: .8;
   --pixel-art-rendering: pixelated;
 
-  /* Fondos del gremio y atlas de los catálogos. Cada pareja se sortea al abrir su pantalla. */
-  --guild-default-background: url("../assets/ui/bgdefault.png");
+    --guild-default-background: url("../assets/ui/bgdefault.png");
   --guild-home-background-1: url("../assets/ui/bg1.png");
   --guild-home-background-2: url("../assets/ui/bg2.png");
   --guild-benefits-background-1: url("../assets/ui/bgbenefits1.png");
@@ -63,8 +61,7 @@
   --catalog-benefits-art: url("../assets/ui/beneficios.png");
   --catalog-relics-art: url("../assets/ui/reliquias.png");
 
-  /* Paleta compartida por las fichas de la mazmorra y las tarjetas de mejora. */
-  --essence-normal: 73 70 65;
+    --essence-normal: 73 70 65;
   --essence-fire: 98 40 33;
   --essence-water: 32 61 97;
   --essence-electric: 85 69 25;
@@ -82,16 +79,14 @@
   --essence-dark: 52 48 55;
   --essence-steel: 54 69 75;
 
-  /* Marcos HTML. En el bloque de asignación se puede usar cualquiera de estas variantes o none. */
-  --textbox-blue: url("../assets/ui/textbox-b.png");
+    --textbox-blue: url("../assets/ui/textbox-b.png");
   --textbox-blue-thin: url("../assets/ui/textbox-b-thin.png");
   --textbox-green: url("../assets/ui/textbox-g.png");
   --textbox-pink: url("../assets/ui/textbox-p.png");
   --textbox-slice: 16;
   --textbox-width: 8px;
 
-  /* Marcos del HUD dibujado en canvas. Usar blue, blue-thin, green, pink o none. */
-  --hud-health-textbox: blue;
+    --hud-health-textbox: blue;
   --hud-essences-textbox: blue;
   --hud-stats-textbox: blue-thin;
   --hud-mission-textbox: blue;
@@ -111,8 +106,7 @@
   --hud-scale: 1.2;
   --hud-stats-scale: 1.15;
 
-  /* Dibujo de la mazmorra. Los filtros se aplican al sprite durante el estado correspondiente. */
-  --dungeon-void: #0b0d12;
+    --dungeon-void: #0b0d12;
   --player-shadow: rgb(30 64 175 / 42%);
   --other-pokemon-shadow: rgb(0 0 0 / 42%);
   --player-grace-opacity: .2;
@@ -137,8 +131,7 @@
   --healing-notice-color: #79ed8e;
   --world-notice-outline: #123;
 
-  /* Escalas de panel HTML. */
-  --guild-zoom: 1.2;
+    --guild-zoom: 1.2;
   --floor-pokemon-zoom: 1.08;
   --nearby-loot-zoom: 1.4;
   --equipment-zoom: 1.2;
@@ -146,7 +139,6 @@
   --upgrade-max-zoom: 1.2;
 }
 
-/* Asignación de textbox por elemento. Un ancho de 0 elimina también el espacio del marco. */
 #guild-screen button { --textbox-frame: var(--textbox-green); }
 #guild-screen label { --textbox-frame: var(--textbox-blue); }
 #guild-screen .guild-introduction-message { --textbox-frame: var(--textbox-green); }
@@ -178,7 +170,6 @@
   background-clip: padding-box;
 }
 
-/* Contenedor, elementos ocultos y gráficos pixelados, incluidos los fondos del gremio. */
 #poke-walk-app {
   position: fixed;
   inset: 0;
@@ -197,7 +188,6 @@
 .pokemon-portrait, .essence-icon { vertical-align: middle; }
 #poke-walk-app .essence-icon { width: 38.4px; height: 38.4px; }
 
-/* Gremio, tablón y bienvenida. JavaScript escoge el arte de fondo de cada pantalla. */
 #guild-screen {
   position: fixed;
   inset: 0;
@@ -273,7 +263,6 @@
 }
 #emblem-reward-notice img { width: 24px; vertical-align: middle; }
 
-/* Colección y crónicas. El tablero de catálogo usa su propio atlas de 144 × 144. */
 .guild-record-list { width:min(94vw, 1120px); max-height:70dvh; overflow:auto; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); display: grid; gap: 4px; max-width: min(94vw, 1120px); }
 #guild-screen .guild-record-list p { padding: 6px; }
 .collection-menu-grid {
@@ -320,7 +309,6 @@
 .adventure-summary ol { columns: 2; margin: 5px 0; padding-left: 2em; }
 .adventure-summary li { break-inside: avoid; }
 
-/* Mazmorra, avisos y paneles del piso. */
 #dungeon-viewport, #dungeon-canvas { width: 100%; height: 100%; display: block; }
 #dungeon-canvas { touch-action: none; outline: none; }
 #dungeon-notice {
@@ -397,7 +385,6 @@
   #floor-pokemon-panel { top: 110px; }
 }
 
-/* Equipo, beneficios, recargas y descripciones bajo el puntero. */
 #equipment-panel, #species-benefit-panel {
   position: absolute;
   display: grid;
@@ -480,7 +467,6 @@
 }
 .catalog-tooltip { padding: 5px; }
 
-/* Mejoras. El diálogo y el backdrop son transparentes; cada tarjeta conserva su marco. */
 #mission-upgrade-dialog {
   width: max-content;
   max-width: none;
@@ -525,7 +511,6 @@
   #mission-upgrade-dialog button { padding: 1px; --frame-width: 7px; font-size: 15px; }
 }
 
-/* El control sigue disponible cuando se pliega el panel dibujado en el canvas. */
 #toggle-stats {
   position: absolute;
   bottom: 3px;
@@ -540,3 +525,11 @@
 .has-attack-star {position:relative}
 .has-attack-star .attack-star {position:absolute;top:1px;right:2px;font: bold 14px sans-serif;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #111);pointer-events:none}
 #species-benefit-panel .inactive-affinity {filter:saturate(.4)}
+
+#guild-screen .locked-silhouette { filter: brightness(0); }
+#guild-screen .badge-host { position: relative; }
+#guild-screen .badge-host img.relic-new { position: absolute; top: 0; right: 0; width: clamp(12px, 2.4vmin, 24px); height: auto; pointer-events: none; }
+#guild-screen .emblem-balance { position: absolute; top: 2%; right: 3%; display: flex; align-items: center; gap: .35em; }
+#guild-screen .emblem-balance img { width: 1.4em; }
+#guild-screen .unlock-notice { position: absolute; bottom: 8%; padding: .6em 1em; background: #172539; color: white; pointer-events: none; }
+#guild-screen .species-profile { overflow-y: auto; max-height: 65vh; }

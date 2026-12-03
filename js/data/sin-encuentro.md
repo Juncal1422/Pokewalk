@@ -1,5 +1,5 @@
 # Cobertura de encuentros
 
-Sin asignar: Blissey, Crobat, Dusknoir, Electivire, Gallade, Gardevoir, Magnezone, Phione, Porygon_Z, Scizor.
+Todas las especies tienen un encuentro ordinario o un encuentro de líder asociado a una reliquia.
 
 Líderes reservados a sus reliquias: Articuno, Moltres, Regice, Regirock, Registeel, Zapdos.

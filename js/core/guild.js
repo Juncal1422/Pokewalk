@@ -3,7 +3,7 @@ import { assetUrl } from './asset-url.js';
 import {game} from './state.js';
 import {element,portrait,gem} from './pokemon-panel.js';
 import {playSound} from './audio.js';
-import {biomeRequirement,biomeAvailable,biomeLeaderList,isUnlocked,relics,saveCollection,emptyCollection,parseCollection} from './collection.js';
+import {biomeRequirement,biomeAvailable,seenSpecies,isUnlocked,relics,saveCollection,emptyCollection,parseCollection} from './collection.js';
 import {benefitSynergies} from './benefits.js';
 import {labels,statText} from './stats.js';
 
@@ -52,6 +52,38 @@ export function warmGuildBackgrounds(dialog) {
     for (const variable of [backgroundVariables.get('home'), defaultBackground, ...backgroundVariables.values()])
       await decodeBackground(variable, dialog);
   })();
+}
+
+function newBadge(control) {
+  const badge=icon('effects/new.png');
+  badge.className='relic-new';
+  control.classList.add('badge-host');
+  control.append(badge);
+}
+
+function lockedCard(image, pokemon=false, requirement='') {
+  const message='Desbloquea este '+(pokemon?'pokémon':'objeto')+' para ver sus detalles';
+  const card=button('???',()=>{
+    const dialog=document.querySelector('#guild-screen');
+    dialog.querySelector('.unlock-notice')?.remove();
+    const notice=element('p',message);
+    notice.className='unlock-notice';
+    notice.setAttribute('role','status');
+    dialog.append(notice);
+    setTimeout(()=>notice.remove(),2800);
+  });
+  image.classList.add('locked-silhouette');
+  card.prepend(image);
+  card.title=requirement;
+  return card;
+}
+
+function silhouette(row) {
+  const image=new Image();
+  image.alt='';
+  image.src='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/'+row.dex+'.png';
+  image.className='locked-silhouette';
+  return image;
 }
 
 // Crea un control nativo que también funciona con teclado.
@@ -114,7 +146,7 @@ function listPage(title,entries,page,back) {
     body.style.setProperty('--catalog-art','var(--catalog-' + sectionArt[title] + '-art)');
     const tip=element('aside');tip.className='catalog-tooltip';tip.hidden=true;tip.setAttribute('role','tooltip');
     for(const cell of body.children){
-      const label=cell.textContent.trim(),detail=cell.title;
+      const label=cell.getAttribute('aria-label') ?? cell.textContent.trim(),detail=cell.title;
       cell.removeAttribute('title');cell.setAttribute('aria-label',label);
       for(const node of [...cell.childNodes])if(node.nodeType===3)node.remove();
       const show=event=>{tip.textContent=[label,detail].filter(Boolean).join(' · ');tip.hidden=false;positionTooltip(tip,event,cell);};
@@ -126,6 +158,12 @@ function listPage(title,entries,page,back) {
   }
   if(!tiled && !entries.length)body.append(element('p','Todavía no hay registros.'));
   dialog.append(body);
+  if (title==='Tienda del Gremio') {
+    const balance=element('span',String(game.collection.emblems));
+    balance.className='emblem-balance';
+    balance.setAttribute('aria-label',game.collection.emblems+' emblemas');
+    balance.prepend(icon('ui/emblem.png'));dialog.append(balance);
+  }
   const nav=element('nav');
   if(pages>1){
     for(const [step,arrow] of [[-1,'w'],[1,'e']]){
@@ -159,8 +197,10 @@ function historyDetail(run,back) {
     for(const id of ids){
       const entry=lookup(id);
       if(!entry){section.append(element('span',String(id)));continue;}
-      const image=isForm?portrait(entry):icon(entry.image.replace('assets/',''));
-      image.alt=image.title=entry.name;section.append(image);
+      const known=isForm?seenSpecies(id):isUnlocked(title==='Objetos'?'items':'starterBenefits',id);
+      const image=isForm?(known?portrait(entry):silhouette(entry)):icon(entry.image.replace('assets/',''));
+      if (!known) image.classList.add('locked-silhouette');
+      image.alt=image.title=known?entry.name:'???';section.append(image);
     }
     record.append(section);
   }
@@ -191,7 +231,17 @@ function speciesPage(row,back){
   card.append(portrait(row),...row.essences.map(gem));
   for(const [key,value] of Object.entries(row.stats))card.append(element('p',(labels[key]??key)+' · '+value));
   const benefit=game.donors.get(row.name);
-  if(benefit){const image=icon(benefit.image.replace('assets/',''));image.alt=image.title=benefit.name;card.append(image);}
+  if(benefit){const image=icon(benefit.image.replace('assets/',''));const known=isUnlocked('starterBenefits',benefit.id);
+    if (!known) image.classList.add('locked-silhouette');
+    image.alt=image.title=known?benefit.name:'???';card.append(image);}
+  for (const biome of game.biomes) {
+    for (const [role,roster] of [['Salvaje',biome.wild],['Líder',biome.leaders]]) {
+      const special=role==='Líder' && Object.values(relics).find(r=>r.biome===biome.id && r.dex===row.dex);
+      const bands=special ? [(biome.level>5?'26':'25')+'–50 · '+special.name] :
+        Object.keys(roster).filter(band=>roster[band].includes(row.dex));
+      if (bands.length) card.append(element('p',biome.name+' · '+role+' · Misiones '+bands.join(', ')));
+    }
+  }
   dialog.append(card,button('Volver',back));
 }
 
@@ -200,7 +250,7 @@ function catalogCard(id,record,action){
   if(!record)return element('p',id);
   const card=button(record.name,action??(()=>{}));card.prepend(icon(record.image.replace('assets/','')));
   if (game.benefits.get(id)===record && (record.alternate || record.basicAttack || record.element || record.attackType)) {
-    const colors={normal:'#bbb8a6',fairy:'#ef9bd3',fire:'#ff793c',water:'#509aff',grass:'#78c950',
+    const colors={normal:'#bbb8a6',fire:'#ff793c',water:'#509aff',grass:'#78c950',
       electric:'#f6d63c',ice:'#83dcdf',ground:'#dfbb6d',rock:'#c4ad59',steel:'#acb9cf',
       psychic:'#fb6999',fighting:'#ce5450',flying:'#ad9afa'};
     const types=record.alternate?.types;
@@ -222,6 +272,7 @@ function collectionMenu(back) {
     Historial:data.history.slice().reverse().map(run=>()=>button(new Date(run.date).toLocaleDateString('es')+' · '+run.status+' · '+run.missions.length+' misiones',()=>historyDetail(run,()=>open('Historial')))),
     Pokédex:[...game.pokemon.keys()].map(id=>()=>{const row=game.pokemon.get(id);
       if(!row)return element('p',String(id));
+      if (!seenSpecies(id)) return lockedCard(silhouette(row),true);
       const card=button(row.name,()=>speciesPage(row,()=>open('Pokédex')));
       card.prepend(portrait(row));return card;
     }),
@@ -229,54 +280,79 @@ function collectionMenu(back) {
       const required = biomeRequirement(biome);
       const label = biome.name + (biomeAvailable(biome) ? '' : ' · Bloqueado');
       return button(label, () => {
-        const rows = biomeLeaderList(biome).map(({dex,relicId,available}) => () => {
-          const species = game.pokemon.get(dex);
-          const entry = element('p', species.name + (available ? '' : ' · Bloqueado') +
-            (relicId ? ' · Misión 25 · '+relics[relicId].name : ''));
-          entry.prepend(portrait(species));
-          return entry;
-        });
+        const found=data.encounters[biome.id];
+        const rows=[];
+        for (const [key,label] of [['wild','Salvaje'],['leaders','Líder']])
+          for (const dex of found?.[key] ?? []) {
+            const row=game.pokemon.get(dex);
+            if (row) rows.push(()=>{const entry=element('p',label+' · '+row.name);entry.prepend(portrait(row));return entry});
+          }
         if (required && !biomeAvailable(biome)) rows.unshift(() => element('p','Completa una aventura con '+required.name+'.'));
-        listPage('Líderes · '+biome.name, rows, 0, () => open('Biomas'));
+        listPage('Encuentros · '+biome.name, rows, 0, () => open('Biomas'));
       });
     }),
-    Objetos:Object.keys(game.items).map(id=>()=>catalogCard(id,game.items[id])),
-    Beneficios:[...game.benefits.keys()].map(id=>()=>catalogCard(id,game.benefits.get(id),()=>{
-      const benefit=game.benefits.get(id);
-      const donors=[...game.pokemon.values()].filter(row=>benefit?.pokemon.includes(row.name));
-      const combinations=benefitSynergies(id).map(text=>()=>element('p',text));
-      const owned=data.starterBenefits.includes(id), active=data.starterBenefit===id;
-      const select=()=>button(owned?(active?'Desactivar beneficio inicial':'Activar como beneficio inicial'):'Desbloquear en la tienda del Gremio',()=>{
-        if(!owned)return shop(()=>open('Beneficios'));
-        data.starterBenefit=active?null:id;saveCollection();open('Beneficios');
+    Objetos:Object.entries(game.items).map(([id,item])=>()=>isUnlocked('items',id)
+      ? catalogCard(id,item,()=>listPage(item.name,[()=>element('p',item.description)],0,()=>open('Objetos')))
+      : lockedCard(icon(item.image.replace('assets/','')))),
+    Beneficios:[...game.benefits].map(([id,benefit])=>()=>{
+      if (!data.starterBenefits.includes(id)) return lockedCard(icon(benefit.image.replace('assets/','')));
+      return catalogCard(id,benefit,()=>{
+        const active=data.starterBenefit===id;
+        const select=()=>button(active?'Desactivar beneficio inicial':'Activar como beneficio inicial',()=>{
+          data.starterBenefit=active?null:id;saveCollection();open('Beneficios');
+        });
+        const donors=[...game.pokemon.values()].filter(row=>benefit.pokemon.includes(row.name)).map(row=>()=>{
+          const known=seenSpecies(row.dex);
+          const entry=element('p',known?row.name:'???');entry.prepend(known?portrait(row):silhouette(row));return entry;
+        });
+        listPage(benefit.name,[()=>element('p',benefit.description),select,...benefitSynergies(id).map(text=>()=>element('p',text)),...donors],0,()=>open('Beneficios'));
       });
-      listPage(benefit?.name??id,[select,...combinations,...donors.map(row=>()=>{const entry=element('p',row.name);entry.prepend(portrait(row));return entry})],0,()=>open('Beneficios'));
-    })),
-    Reliquias:Object.keys(relics).filter(id=>!relics[id].biome || isUnlocked('relics',id)).map(id=>()=>{const enabled=data.enabled.includes(id);const control=button((enabled?'Activa · ':'Inactiva · ')+(relics[id]?.name??id),()=>{
-      if(!data.relics.includes(id))return;
-      if(enabled)data.enabled=data.enabled.filter(key=>key!==id);else equipRelic(id);saveCollection();open('Reliquias')});control.title=relics[id].description;control.setAttribute('aria-pressed',enabled);control.prepend(icon(relics[id].image??'relics/'+id+'.png'));return control})
+    }),
+    Reliquias:Object.entries(relics).map(([id,relic])=>()=>{
+      const image=icon(relic.image??'relics/'+id+'.png');
+      if (!isUnlocked('relics',id)) return lockedCard(image,false,relic.requirement);
+      const enabled=data.enabled.includes(id);
+      const control=button((enabled?'Activa · ':'Inactiva · ')+relic.name,()=>{
+        if(enabled)data.enabled=data.enabled.filter(key=>key!==id);else equipRelic(id);
+        saveCollection();open('Reliquias');
+      });
+      control.prepend(image);control.title=relic.description;control.setAttribute('aria-pressed',enabled);
+      if (data.unreadRelics.includes(id)) {
+        newBadge(control);
+        const read=()=>{
+          if (!data.unreadRelics.includes(id)) return;
+          data.unreadRelics=data.unreadRelics.filter(key=>key!==id);
+          control.querySelector('.relic-new')?.remove();saveCollection();
+        };
+        control.addEventListener('pointerenter',read);control.addEventListener('focus',read);
+      }
+      return control;
+    })
   };
   // Reconstruye la página para reflejar inmediatamente la activación de reliquias.
   function open(name){listPage(name,lists[name],0,again)}
   const grid=element('section');grid.className='collection-menu-grid';
   for(const name of Object.keys(lists)){
-    const entry=button(name,()=>open(name));grid.append(entry);
+    const entry=button(name,()=>open(name));if(name==='Reliquias' && data.unreadRelics.length)newBadge(entry);grid.append(entry);
   }
   dialog.append(grid);
   dialog.append(button('Volver',back));
 }
 
-// Compra y saldo se escriben juntos. Las reliquias nuevas quedan activadas.
+// El precio y el permiso permanente del beneficio se guardan en la misma operación.
 function shop(back) {
   const data=game.collection;
   const entries=[...game.benefits].map(([id,benefit])=>()=>{
     const owned=data.starterBenefits.includes(id);
-    const card=catalogCard(id,benefit,()=>{
-      if(data.starterBenefits.includes(id) || data.emblems<1)return;
-      data.emblems--;data.starterBenefits.push(id);saveCollection();shop(back);
+    const image=icon(benefit.image.replace('assets/',''));
+    if (!owned && !data.benefits.includes(id)) return lockedCard(image);
+    const card=button(benefit.name,()=>{
+      if (data.starterBenefits.includes(id) || data.emblems<20) return;
+      data.emblems-=20;data.starterBenefits.push(id);saveCollection();shop(back);
     });
-    card.title=benefit.description+' · '+(owned?'Desbloqueado':'1 emblema')+' · Saldo '+data.emblems;
-    card.setAttribute('aria-disabled',String(owned || data.emblems<1));
+    card.prepend(image);
+    card.title=owned?'Comprado':'20 emblemas';
+    card.setAttribute('aria-disabled',String(owned || data.emblems<20));
     return card;
   });
   listPage('Tienda del Gremio',entries,0,back);
@@ -310,8 +386,10 @@ export async function visitGuild() {
   if(!game.collection.intro)await introduction();
   await new Promise(resolve=>{
     // Importar o eliminar puede cambiar si ya se ha leído la bienvenida.
-    async function home(){if(!game.collection.intro)await introduction();const dialog=screen('Pommedew');dialog.append(button('Nueva Aventura',resolve),button('Tienda del Gremio',()=>shop(home)),
-      button('Colección',()=>collectionMenu(home)),button('Ajustes',()=>settings(home)))}
+    async function home(){if(!game.collection.intro)await introduction();const dialog=screen('Pommedew');const collection=button('Colección',()=>collectionMenu(home));
+      if(game.collection.unreadRelics.length)newBadge(collection);
+      dialog.append(button('Nueva Aventura',resolve),button('Tienda del Gremio',()=>shop(home)),
+      collection,button('Ajustes',()=>settings(home)))}
     home();
   });
 }

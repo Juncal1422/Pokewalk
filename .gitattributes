@@ -1,4 +1,3 @@
-# Los archivos de distribución incluyen los efectos usados por el juego.
 sounds/*.wav export-ignore
 "sounds/Catch Item.wav" -export-ignore
 "sounds/Charge.wav" -export-ignore

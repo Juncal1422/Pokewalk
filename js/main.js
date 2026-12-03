@@ -4,7 +4,7 @@ import { assetUrl } from './core/asset-url.js';
 import { warmGuildBackgrounds, visitGuild, selectMission, guildMessage } from './core/guild.js';
 import {
   loadCollection,
-  beginChronicle,
+  beginChronicle, unlockRelic,
   recordFloor,
   settleMission,
   checkpoint,
@@ -23,7 +23,7 @@ import { loadEncountersCatalog } from './data/encounters.js';
 import { chooseReward } from './core/rewards.js';
 import { projectReward } from './core/benefits.js';
 import { loadEffects, tickAbilities, pickupEffect } from './core/abilities.js';
-import { loadHud, essenceNames } from './core/hud.js';
+import { loadHud } from './core/hud.js';
 import { loadBiomes } from './data/biomes.js';
 import { DEFAULT_DEX, FADE_MS, TILE } from './core/constants.js';
 import { updateEntity, loadLevel, showToast } from './core/entities.js';
@@ -141,7 +141,7 @@ async function nextLevel() {
         if (option) {
           state = projectReward(state, option);
           selectedForms.push(state.row.dex);
-          if (!state.allStats) selectedBenefits.push(state.benefit.id);
+          if (!option.bonus && state.benefit) selectedBenefits.push(state.benefit.id);
         }
       }
       const nextMission = await selectMission(
@@ -408,6 +408,7 @@ function frame(timestamp) {
 export async function startGame({
   root = document.querySelector('#game-root') || document.body,
 } = {}) {
+  document.title = 'Pokewalk 1.0';
   root.__pokeWalkCleanup?.();
   resetGameState();
   resetClock();
@@ -505,9 +506,7 @@ export async function startGame({
     const firstMission = await selectMission(missionOffers(1, 5));
     game.runRelics = new Set(game.collection.enabled);
     // Asignar el saldo inicial también hace idempotente un reintento de carga desde el gremio.
-    game.essences = game.runRelics.has('debugger')
-      ? Object.fromEntries(essenceNames.map((type) => [type, 100]))
-      : {};
+    game.essences = {};
     try {
       const resourceError = await battleResources;
       if (resourceError) {
@@ -522,6 +521,7 @@ export async function startGame({
     }
   }
   beginChronicle();
+  if (game.held.has('guild_leyend')) unlockRelic('guild_ring');
   game.adventure = game.collection.history.length;
   recordFloor();
   game.canvas.focus();

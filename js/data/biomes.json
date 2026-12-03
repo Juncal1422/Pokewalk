@@ -24,7 +24,7 @@
         "Tangela"
       ],
       "26-36": ["Vigoroth", "Chansey", "Jumpluff", "Ludicolo", "Shiftry"],
-      "37-50": ["Ambipom", "Clefable", "Bellossom", "Victreebel", "Vileplume"]
+      "37-50": ["Ambipom", "Clefable", "Bellossom", "Victreebel", "Vileplume", "Blissey"]
     },
     "leaders": {
       "1-8": ["Cherrim", "Carnivine", "Girafarig", "Tropius"],
@@ -132,7 +132,7 @@
       "37-50": "0.221%"
     },
     "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["grass", "fairy"]
+    "encounterTypes": ["grass"]
   },
   {
     "id": "autumn-forest",
@@ -335,7 +335,7 @@
         "Grovyle"
       ],
       "26-36": ["Mothim", "Wormadam", "Tropius", "Ludicolo", "Cacturne"],
-      "37-50": ["Bellossom", "Victreebel", "Vileplume", "Abomasnow", "Scyther"]
+      "37-50": ["Bellossom", "Victreebel", "Vileplume", "Abomasnow", "Scyther", "Scizor"]
     },
     "leaders": {
       "1-8": ["Pinsir", "Tropius", "Carnivine", "Heracross"],
@@ -417,7 +417,7 @@
       "9-16": ["Pichu", "Magnemite", "Voltorb", "Elekid", "Luxio", "Flaaffy"],
       "17-25": ["Pikachu", "Munchlax", "Pachirisu", "Plusle", "Togetic", "Minun"],
       "26-36": ["Purugly", "Girafarig", "Lanturn", "Magneton", "Manectric"],
-      "37-50": ["Manectric", "Pidgeot", "Lopunny", "Dodrio", "Rotom"]
+      "37-50": ["Manectric", "Pidgeot", "Lopunny", "Dodrio", "Rotom", "Electivire"]
     },
     "leaders": {
       "1-8": ["Lanturn", "Manectric", "Rotom", "Stantler"],
@@ -692,7 +692,7 @@
       "9-16": ["Cubone", "Rhyhorn", "Kabuto", "Lileep", "Omanyte", "Vibrava"],
       "17-25": ["Marshtomp", "Corsola", "Gabite", "Dugtrio", "Marowak", "Sudowoodo"],
       "26-36": ["Piloswine", "Sandslash", "Camerupt", "Whiscash", "Gastrodon"],
-      "37-50": ["Rhydon", "Cradily", "Kabutops", "Omastar", "Donphan"]
+      "37-50": ["Rhydon", "Cradily", "Kabutops", "Omastar", "Donphan", "Crobat"]
     },
     "leaders": {
       "1-8": ["Sandslash", "Donphan", "Hippowdon", "Shuckle"],
@@ -967,7 +967,7 @@
       ],
       "17-25": ["Ledian", "Yanma", "Murkrow", "Togetic", "Mothim", "Gligar"],
       "26-36": ["Golbat", "Swellow", "Jumpluff", "Lumineon", "Xatu"],
-      "37-50": ["Gorebyss", "Altaria", "Floatzel", "Golduck", "Wailord"]
+      "37-50": ["Gorebyss", "Altaria", "Floatzel", "Golduck", "Wailord", "Phione"]
     },
     "leaders": {
       "1-8": ["Fearow", "Altaria", "Golduck", "Xatu"],
@@ -1167,7 +1167,7 @@
         "Furret"
       ],
       "26-36": ["Linoone", "Kecleon", "Persian", "Vigoroth", "Fearow"],
-      "37-50": ["Castform", "Linoone", "Wigglytuff"]
+      "37-50": ["Castform", "Linoone", "Wigglytuff", "Gallade"]
     },
     "leaders": {
       "1-8": ["Kangaskhan", "Miltank", "Tauros", "Ursaring"],
@@ -1184,7 +1184,7 @@
       "37-50": "0.837%"
     },
     "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fairy", "normal"]
+    "encounterTypes": ["normal"]
   },
   {
     "id": "barren-valley",
@@ -1248,7 +1248,7 @@
       "9-16": ["Machop", "Magnemite", "Aron", "Shieldon", "Mawile"],
       "17-25": ["Combusken", "Machoke", "Monferno", "Medicham", "Lairon", "Metang"],
       "26-36": ["Hitmonchan", "Hitmonlee", "Primeape", "Magneton", "Lairon"],
-      "37-50": ["Toxicroak", "Bronzong", "Heracross", "Hariyama", "Bastiodon"]
+      "37-50": ["Toxicroak", "Bronzong", "Heracross", "Hariyama", "Bastiodon", "Magnezone"]
     },
     "leaders": {
       "1-8": ["Medicham", "Hariyama", "Toxicroak", "Lucario"],
@@ -1418,7 +1418,7 @@
       "9-16": ["Drifloon", "Houndour", "Nuzleaf", "Stunky", "Sableye", "Shedinja"],
       "17-25": ["Sableye", "Haunter", "Murkrow", "Mightyena"],
       "26-36": ["Haunter", "Murkrow", "Mightyena", "Sableye"],
-      "37-50": ["Spiritomb", "Mismagius", "Drifblim", "Gengar", "Froslass"]
+      "37-50": ["Spiritomb", "Mismagius", "Drifblim", "Gengar", "Froslass", "Dusknoir"]
     },
     "leaders": {
       "1-8": ["Banette", "Sharpedo", "Absol", "Spiritomb"],
@@ -1895,7 +1895,7 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Arbok", "Granbull", "Purugly", "Hitmonlee", "Hitmontop", "Primeape", "Seviper", "Zangoose", "Stantler", "Swalot", "Manectric", "Skuntank"],
-      "37-50": ["Seviper", "Swalot", "Raichu", "Electabuzz", "Electrode", "Kangaskhan", "Weezing", "Alakazam", "Muk", "Ursaring", "Skuntank", "Altaria"]
+      "37-50": ["Seviper", "Swalot", "Raichu", "Electabuzz", "Electrode", "Kangaskhan", "Weezing", "Alakazam", "Muk", "Ursaring", "Skuntank", "Altaria", "Gardevoir"]
     },
     "leaders": {
       "1-8": [],
@@ -2080,7 +2080,7 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Noctowl", "Masquerain", "Ninjask", "Dodrio", "Grumpig"],
-      "37-50": ["Hypno", "Alakazam", "Slowbro", "Slowking", "Bronzong"]
+      "37-50": ["Hypno", "Alakazam", "Slowbro", "Slowking", "Bronzong", "Porygon_Z"]
     },
     "leaders": {
       "1-8": [],

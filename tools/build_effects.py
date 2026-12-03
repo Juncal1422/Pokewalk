@@ -1,4 +1,4 @@
-"""Ejecutar desde cualquier carpeta con Python y Pillow tras editar assets/effects."""
+
 import json
 import re
 from pathlib import Path
@@ -30,7 +30,7 @@ def join(rows):
 
 
 def build():
-    """Conserva las celdas editadas y añade las hojas nuevas al pie del atlas."""
+
     source = INDEX.read_text()
     entries = {k: json.loads(v) for k,v in re.findall(r'  (\w+): (\{[^}]+\})', source)}
     atlas = Image.open(EFFECTS/'effects.png').convert('RGB')
@@ -63,7 +63,7 @@ def build():
         atlas.save(EFFECTS/'effects.png',optimize=True)
         INDEX.write_text(source[:source.rindex('};')] + ''.join(
             '  '+k+': '+json.dumps(v)+',\n' for k,v in entries.items() if not re.search(r'^  '+k+r':',source,re.M))+'};\n')
-    # Si todos los colores caben en una paleta, ambas copias mantienen los RGB exactos.
+
     if atlas.getcolors(256):
         indexed = atlas.quantize(colors=256,dither=Image.Dither.NONE)
         indexed.save(EFFECTS/'effects.png',optimize=True)

@@ -6,7 +6,13 @@
     "image": "assets/benefits/heritage_earth.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Sandshrew", "Sandslash", "Wooper", "Quagsire"],
+    "pokemon": [
+      "Sandshrew",
+      "Sandslash",
+      "Wooper",
+      "Hippopotas",
+      "Dugtrio"
+    ],
     "stats": {
       "defense": 10
     },
@@ -48,7 +54,11 @@
     "image": "assets/benefits/heritage_fire.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Magby", "Ponyta"],
+    "pokemon": [
+      "Magby",
+      "Ponyta",
+      "Vulpix"
+    ],
     "stats": {
       "attack": 10
     },
@@ -73,12 +83,8 @@
     "pokemon": [
       "Poliwag",
       "Poliwhirl",
-      "Poliwrath",
-      "Politoed",
       "Seel",
-      "Dewgong",
-      "Remoraid",
-      "Octillery"
+      "Remoraid"
     ],
     "stats": {
       "range": 10
@@ -127,7 +133,11 @@
     "image": "assets/benefits/reinforced.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Sudowoodo", "Pineco", "Forretress", "Relicanth"],
+    "pokemon": [
+      "Sudowoodo",
+      "Forretress",
+      "Relicanth"
+    ],
     "stats": {
       "defense": 25,
       "block": 25
@@ -140,7 +150,11 @@
     "image": "assets/benefits/scaled.png",
     "active": false,
     "amount": 0,
-    "pokemon": ["Magikarp", "Gyarados"],
+    "pokemon": [
+      "Magikarp",
+      "Gyarados",
+      "Pineco"
+    ],
     "stats": {
       "defense": 10,
       "speed": 10,
@@ -202,7 +216,12 @@
     "image": "assets/benefits/protected.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Krabby", "Kingler", "Beldum", "Metang", "Metagross"],
+    "pokemon": [
+      "Krabby",
+      "Kingler",
+      "Metang",
+      "Metagross"
+    ],
     "stats": {
       "block": 10
     }
@@ -227,7 +246,8 @@
       "Azurill",
       "Marill",
       "Azumarill",
-      "Luvdisc"
+      "Luvdisc",
+      "Pichu"
     ],
     "stats": {}
   },
@@ -270,7 +290,6 @@
     "amount": 0.05,
     "pokemon": [
       "Diglett",
-      "Dugtrio",
       "Kabuto",
       "Kabutops",
       "Electrike",
@@ -359,7 +378,6 @@
     "active": false,
     "amount": 0,
     "pokemon": [
-      "Leafeon",
       "Sunkern",
       "Sunflora",
       "Budew",
@@ -374,7 +392,7 @@
   {
     "id": "royalty",
     "name": "Realeza",
-    "description": "{slot} Paraliza durante 1,5 s a los enemigos cercanos. {cooldown}",
+    "description": "{stats} {slot} Paraliza durante 1,5 s a los enemigos cercanos. {cooldown}",
     "image": "assets/benefits/royalty.png",
     "active": true,
     "amount": 30,
@@ -384,13 +402,16 @@
       "Raikou",
       "Entei",
       "Suicune",
-      "Slakoth",
-      "Vigoroth",
       "Slaking",
-      "Combee",
       "Vespiquen"
     ],
-    "stats": {},
+    "stats": {
+      "size": 20,
+      "attack": 20,
+      "defense": 20,
+      "range": -15,
+      "attackSpeed": -15
+    },
     "slot": "q"
   },
   {
@@ -494,7 +515,6 @@
     "amount": 20,
     "pokemon": [
       "Spinarak",
-      "Ariados",
       "Wurmple",
       "Silcoon",
       "Beautifly",
@@ -520,7 +540,8 @@
       "Regigigas"
     ],
     "stats": {
-      "range": -10
+      "range": -10,
+      "attack": 15
     },
     "spriteanimations": ["Strike", "Charge"],
     "basicAttack": "un golpe de hierro con empuje ×1,6"
@@ -587,7 +608,6 @@
     "active": false,
     "pokemon": [
       "Rapidash",
-      "Vulpix",
       "Ninetales",
       "Moltres",
       "Slugma",
@@ -615,7 +635,7 @@
       "Finneon",
       "Lumineon",
       "Horsea",
-      "Seadra"
+      "Octillery"
     ],
     "stats": {},
     "spriteanimations": ["Shoot", "Charge"],
@@ -669,7 +689,15 @@
       "freezeMs": 1000
     },
     "active": true,
-    "pokemon": ["Lapras", "Glaceon"],
+    "pokemon": [
+      "Lapras",
+      "Glaceon",
+      "Shellder",
+      "Cloyster",
+      "Dewgong",
+      "Sealeo",
+      "Walrein"
+    ],
     "slot": "q",
     "amount": 60
   },
@@ -698,7 +726,7 @@
     "alternate": {
       "kind": "dealer_slap",
       "range": 1,
-      "types": ["normal", "fairy"],
+      "types": ["normal"],
       "area": true
     },
     "name": "Crupier",
@@ -764,11 +792,17 @@
     "image": "assets/benefits/nobility.png",
     "rules": {},
     "active": false,
-    "pokemon": ["Mantyke", "Mantine"],
+    "pokemon": [
+      "Mantyke",
+      "Mantine",
+      "Combee",
+      "Slakoth",
+      "Vigoroth"
+    ],
     "stats": {
-      "size": 20,
-      "attack": 20,
-      "defense": 20,
+      "size": 10,
+      "attack": 10,
+      "defense": 10,
       "range": -15,
       "attackSpeed": -15
     }
@@ -785,16 +819,12 @@
     "active": false,
     "pokemon": [
       "Teddiursa",
-      "Ursaring",
       "Trapinch",
       "Vibrava",
-      "Flygon",
       "Snorunt",
       "Glalie",
-      "Froslass",
       "Shinx",
-      "Luxio",
-      "Luxray"
+      "Luxio"
     ],
     "stats": {
       "speed": 15
@@ -849,10 +879,7 @@
     "pokemon": [
       "Caterpie",
       "Metapod",
-      "Butterfree",
-      "Mareep",
-      "Flaaffy",
-      "Ampharos"
+      "Mareep"
     ],
     "stats": {
       "evasion": 15,
@@ -879,7 +906,11 @@
       "Meditite",
       "Medicham",
       "Makuhita",
-      "Hariyama"
+      "Hariyama",
+      "Machop",
+      "Machoke",
+      "Machamp",
+      "Poliwrath"
     ],
     "stats": {
       "critical": 15,
@@ -904,7 +935,6 @@
     "active": false,
     "pokemon": [
       "Exeggutor",
-      "Ludicolo",
       "Seedot",
       "Nuzleaf",
       "Shiftry",
@@ -976,7 +1006,6 @@
       "Mime_Jr_",
       "Mr_Mime",
       "Glameow",
-      "Purugly",
       "Uxie",
       "Mesprit",
       "Azelf",
@@ -994,7 +1023,14 @@
       "exitRange": 4
     },
     "active": false,
-    "pokemon": ["Shellos", "Gastrodon"],
+    "pokemon": [
+      "Shellos",
+      "Gastrodon",
+      "Luxray",
+      "Flygon",
+      "Ursaring",
+      "Froslass"
+    ],
     "stats": {},
     "alternate": {
       "kind": "swift_star",
@@ -1048,7 +1084,14 @@
       "push": 40
     },
     "active": true,
-    "pokemon": ["Kingdra", "Lugia", "Kyogre"],
+    "pokemon": [
+      "Kingdra",
+      "Lugia",
+      "Kyogre",
+      "Seadra",
+      "Dratini",
+      "Dragonair"
+    ],
     "slot": "e",
     "amount": 45
   },
@@ -1103,11 +1146,6 @@
     "rules": {},
     "active": false,
     "pokemon": [
-      "Machop",
-      "Machoke",
-      "Machamp",
-      "Dratini",
-      "Dragonair",
       "Dragonite",
       "Torchic",
       "Combusken",
@@ -1135,7 +1173,6 @@
       "Turtwig",
       "Grotle",
       "Torterra",
-      "Hippopotas",
       "Hippowdon"
     ],
     "stats": {
@@ -1150,7 +1187,11 @@
     "image": "assets/benefits/lax.png",
     "rules": {},
     "active": false,
-    "pokemon": ["Shellder", "Cloyster", "Aron", "Lairon", "Aggron"],
+    "pokemon": [
+      "Aron",
+      "Lairon",
+      "Aggron"
+    ],
     "stats": {
       "defense": 20,
       "attackSpeed": -10
@@ -1167,11 +1208,9 @@
       "Vaporeon",
       "Shuckle",
       "Spheal",
-      "Sealeo",
-      "Walrein",
       "Piplup",
       "Prinplup",
-      "Empoleon"
+      "Quagsire"
     ],
     "stats": {
       "defense": 20,
@@ -1229,7 +1268,12 @@
     "image": "assets/benefits/brave.png",
     "rules": {},
     "active": false,
-    "pokemon": ["Breloom"],
+    "pokemon": [
+      "Breloom",
+      "Muk",
+      "Purugly",
+      "Empoleon"
+    ],
     "stats": {
       "attack": 20,
       "speed": -10
@@ -1262,7 +1306,13 @@
     "image": "assets/benefits/good_vision.png",
     "rules": {},
     "active": false,
-    "pokemon": ["Ledyba", "Ledian", "Flareon", "Hoothoot", "Noctowl"],
+    "pokemon": [
+      "Ledyba",
+      "Ledian",
+      "Hoothoot",
+      "Noctowl",
+      "Butterfree"
+    ],
     "stats": {
       "range": 30,
       "attackSpeed": -15
@@ -1277,7 +1327,15 @@
       "tropicalEssence": 3
     },
     "active": false,
-    "pokemon": ["Feebas", "Milotic", "Exeggcute", "Lotad", "Lombre"],
+    "pokemon": [
+      "Feebas",
+      "Milotic",
+      "Exeggcute",
+      "Lotad",
+      "Lombre",
+      "Politoed",
+      "Ludicolo"
+    ],
     "stats": {},
     "affinity": {
       "water": 0.5,
@@ -1296,7 +1354,6 @@
     "active": false,
     "pokemon": [
       "Grimer",
-      "Muk",
       "Onix",
       "Steelix",
       "Munchlax",
@@ -1323,7 +1380,8 @@
       "Tentacool",
       "Tentacruel",
       "Croagunk",
-      "Shroomish"
+      "Shroomish",
+      "Ariados"
     ],
     "stats": {},
     "rules": {
@@ -1338,7 +1396,14 @@
     "description": "Flotas sobre agua, lava y abismos, incluso después de cambiar de forma.",
     "image": "assets/benefits/levitating.png",
     "active": false,
-    "pokemon": ["Hoppip", "Skiploom", "Jumpluff", "Latias", "Latios"],
+    "pokemon": [
+      "Hoppip",
+      "Skiploom",
+      "Jumpluff",
+      "Latias",
+      "Latios",
+      "Beldum"
+    ],
     "stats": {},
     "rules": {
       "floatHeight": 7
@@ -1385,7 +1450,8 @@
       "Charizard",
       "Cyndaquil",
       "Quilava",
-      "Typhlosion"
+      "Typhlosion",
+      "Flareon"
     ]
   },
   {
@@ -1404,7 +1470,8 @@
       "Venusaur",
       "Chikorita",
       "Bayleef",
-      "Meganium"
+      "Meganium",
+      "Leafeon"
     ]
   },
   {
@@ -1453,12 +1520,13 @@
       "Elekid",
       "Electabuzz",
       "Electivire",
-      "Pichu",
       "Pikachu",
       "Raichu",
       "Plusle",
       "Minun",
-      "Pachirisu"
+      "Pachirisu",
+      "Flaaffy",
+      "Ampharos"
     ]
   },
   {
