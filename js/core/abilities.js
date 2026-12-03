@@ -140,8 +140,8 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     }
     const width = visualEffect.diameter
         ? visualEffect.diameter * renderZoom
-        : sheet.width * scale * (visualEffect.kind === 'bird' ? .75 : 1),
-      height = visualEffect.diameter ? width : sheet.height * scale * (visualEffect.kind === 'bird' ? .75 : 1);
+        : sheet.width * scale * (visualEffect.kind === 'bird' ? .375 : 1),
+      height = visualEffect.diameter ? width : sheet.height * scale * (visualEffect.kind === 'bird' ? .375 : 1);
     drawingContext.save();
     if (
       visualEffect.owner &&
@@ -331,7 +331,7 @@ function utilityCast(id, owner, destination) {
   }
   if (id === 'royalty') {
     for (const target of game.entities) {
-      if (!target.hp || target.dash?.until > gameTime() || target.ally || target.isPlayer === owner.isPlayer)
+      if (!target.hp || target.dash?.until > gameTime() || target.ally || target === owner)
         continue;
       if (
         Math.hypot(owner.x - target.x, owner.y - target.y) <=
@@ -354,7 +354,7 @@ function utilityCast(id, owner, destination) {
       if (
         enemy.hp &&
         !enemy.ally &&
-        enemy.isPlayer !== owner.isPlayer &&
+        enemy !== owner &&
         Math.hypot(enemy.x - owner.x, enemy.y - owner.y) <=
           attackReach(owner.stats)
       )
@@ -779,8 +779,7 @@ function blast(owner) {
   for (const target of game.entities) {
     if (
       target.ally ||
-      !target.hp ||
-      (target !== owner && owner.isPlayer === target.isPlayer)
+      !target.hp
     )
       continue;
     if (
@@ -805,7 +804,7 @@ function spin(owner, activeCast, elapsed) {
   for (const target of game.entities) {
     if (
       target.ally ||
-      target.isPlayer === owner.isPlayer ||
+      target === owner ||
       !target.hp ||
       activeCast.hit.has(target)
     )
@@ -895,7 +894,7 @@ function advanceBone(fx, fraction, now) {
     : length;
   for (const target of game.entities) {
     if (
-      target.isPlayer === owner.isPlayer ||
+      target === owner ||
       target.ally ||
       !target.hp ||
       fx.hit.has(target) || target.dash?.until > now
@@ -973,7 +972,7 @@ export function featherStun(owner) {
     if (
       !target.hp || target.dash?.until > now ||
       target.ally ||
-      target.isPlayer === owner.isPlayer ||
+      target === owner ||
       Math.hypot(target.x - owner.x, target.y - owner.y) >
         attackReach(owner.stats)
     )
@@ -1063,7 +1062,7 @@ function releaseSpecial(owner, id) {
       if (
         !target.hp ||
         target.ally ||
-        target.isPlayer === owner.isPlayer ||
+        target === owner ||
         Math.hypot(target.x - owner.x, target.y - owner.y) >
           radius + bodyRadius(target)
       )
@@ -1121,7 +1120,7 @@ function erupt(x, y, chain) {
     if (
       !target.hp ||
       target.ally ||
-      target.isPlayer === chain.owner.isPlayer ||
+      target === chain.owner ||
       chain.hit.has(target)
     )
       continue;
@@ -1406,7 +1405,7 @@ export function tickAbilities() {
         if (
           !target.hp ||
           target.ally ||
-          target.isPlayer === visualEffect.owner.isPlayer || target.dash?.until > simulationTime ||
+          target === visualEffect.owner || target.dash?.until > simulationTime ||
           visualEffect.hit.has(target)
         )
           continue;
@@ -1449,9 +1448,8 @@ export function tickAbilities() {
       for (const enemy of game.entities) {
         if (
           enemy.dash?.until > simulationTime || visualEffect.hit?.has(enemy) ||
-          (visualEffect.weapon
-            ? visualEffect.owner.isPlayer ? enemy.isPlayer || enemy.ally : enemy !== (visualEffect.owner.prey ?? game.player)
-            : enemy.ally || enemy.isPlayer === visualEffect.owner.isPlayer) ||
+          enemy === visualEffect.owner ||
+          (enemy.ally && !(visualEffect.weapon && visualEffect.owner.prey === enemy)) ||
           !enemy.hp
         )
           continue;

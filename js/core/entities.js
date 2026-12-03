@@ -141,11 +141,18 @@ export function triggerAttack(attacker, moveOverride=null) {
   // Sólo los modificadores direccionales usan la trayectoria del colmillo durante el golpe.
   attacker.relicWeapon = [...held].map(id=>game.benefits.get(id)?.weapon).find(Boolean);
   attacker.fangStrike = !attacker.relicWeapon && (held.has('rhyhorn_horn') || held.has('spiky'));
-  const weapon = [...held].map(id => game.benefits.get(id)).find(benefit => benefit?.spriteanimations);
-  const action = move.kind ? (move.area || move.contact ? 'Strike' : 'Shoot')
-    : ['peck','shadow_tag'].includes(attacker.relicWeapon) ? 'Charge'
-    : attacker.relicWeapon === 'double_fang' ? 'Attack' : attacker.relicWeapon ? 'Shoot' : null;
-  attacker.attackAnimation = attacker.anims[action] ?? weapon?.spriteanimations.filter(name => !(move.id === 'ancient' && name === 'Strike' && attacker.anims.Strike?.sourceAction === 'Attack')).map(name => attacker.anims[name]).find(Boolean) ?? attacker.anims.Attack;
+  const anims = attacker.anims;
+  if (move.id === 'ancient') {
+    attacker.attackAnimation = (anims.Strike?.sourceAction !== 'Attack' && anims.Strike) || anims.Charge;
+  } else if (move.id === 'fighter') {
+    attacker.attackAnimation = anims.Strike ?? anims.Attack;
+  } else if (move.id || move.kind || move.area) {
+    // Algunas formas declaran Shoot como una copia del golpe físico.
+    const shot = anims.Shoot;
+    attacker.attackAnimation = shot && !['Strike','Attack'].includes(shot.sourceAction) ? shot : anims.Charge;
+  } else {
+    attacker.attackAnimation = anims.Attack;
+  }
   attacker.strikesDone = 0;
   const animation = attacker.attackAnimation;
   const frames = Array.from({length: animation.frames}, (_, frame) => animation.durs[frame] || 8);
@@ -216,7 +223,7 @@ function resolveImpact(attacker) {
   }
   if(!replacement && weapons?.has('ancient'))effect('iron_hit',attacker.x+directionX*reach,attacker.y+directionY*reach,230,attacker.dir,attacker);
   for (const target of game.entities) {
-    if (!target.hp || target===attacker || (attacker.isPlayer ? target.ally : target!==(attacker.prey??game.player))) continue;
+    if (!target.hp || target===attacker || (attacker.isPlayer ? target.ally : (move.tackle || target.ally) && target !== (attacker.prey ?? game.player))) continue;
     if (!hasSight(attacker,target)) continue;
     if (move.area ? Math.hypot(target.x-attacker.x,target.y-attacker.y)>reach+bodyRadius(target) : cut && replacement!=='shadow_tag' ? ((target.x-attacker.x)*directionX+(target.y-attacker.y)*directionY<=0 ||
         Math.hypot(target.x-attacker.x-directionX*reach*.65,target.y-attacker.y-directionY*reach*.65)>reach+bodyRadius(target))
@@ -263,7 +270,7 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
   const defendingBenefits=combatBenefits(target)??new Set();
   if (!exact && attacker!==target) {
     if (!attacker.isPlayer && !attacker.ally && game.mission.number < 25)
-      incomingDamage *= .5 + .02 * (game.mission.number - 1);
+      incomingDamage *= .25 + .03 * (game.mission.number - 1);
     if (target.isPlayer && simulationTime - target.lastHit < PLAYER_GRACE_MS) return;
     const species = game.pokemon.get(attacker.dex), targetSpecies = game.pokemon.get(target.dex);
     if (attacker !== target && species.essences.some(type => targetSpecies.essences.includes(type))) incomingDamage *= 1 - amount('heartbreaker',defendingBenefits);
@@ -291,7 +298,7 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
       effect('leaf_aura',target.x,target.y,350).follow=target;
     }
     if(actorRule(target,'reflectCritical'))for(const enemy of game.entities){
-      if(enemy.hp && !enemy.ally && enemy.isPlayer!==target.isPlayer)inflictDamage(target,enemy,damage,false,false,true);
+      if(enemy.hp && !enemy.ally && enemy!==target)inflictDamage(target,enemy,damage,false,false,true);
     }
   }
   if(defendingBenefits.has('champion')){
