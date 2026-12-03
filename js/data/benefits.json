@@ -64,7 +64,7 @@
   },
   {
     "id": "heritage_water",
-    "alternate": { "kind": "waterspout", "range": 1, "types": ["water"] },
+    "alternate": { "kind": "waterspout", "range": 1, "element": "water" },
     "name": "Herencia de Agua",
     "description": "{stats} Reduce un 10 por ciento la recarga de ambas activas.",
     "image": "assets/benefits/heritage_water.png",
@@ -604,7 +604,7 @@
     "name": "Acuático",
     "description": "Permite al pokémon nadar y otorga resistencia al tipo Agua.",
     "image": "assets/benefits/acuatic.png",
-    "affinity": {"water": 0.5},
+    "affinity": { "water": 0.5 },
     "active": false,
     "amount": 0,
     "pokemon": [
