@@ -1,5 +1,5 @@
 import { useActive } from './abilities.js';
-import { setState, triggerAttack, startDash } from './entities.js';
+import { setState, triggerAttack, releaseHeldAttack, startDash } from './entities.js';
 import { game } from './state.js';
 
 // Vincula teclado, puntero y pérdida de foco al canvas y devuelve el controlador de los eventos.
@@ -13,6 +13,7 @@ export function attachInput() {
 
   // Vacía las direcciones pulsadas y detiene la marcha al perder el foco.
   function cancelInput() {
+    releaseHeldAttack(game.player,true);
     game.keys = Object.create(null);
     const player = game.player;
     // Soltar movimiento detiene la marcha sin interrumpir un impacto o un ataque en curso.
@@ -40,6 +41,8 @@ export function attachInput() {
       y:(event.clientY-rect.top)*gameCanvas.height/rect.height};
   });
   listen(gameCanvas,'pointerleave',()=>{game.hudPointer=null;});
+  listen(window,'pointerup',event=>{if(event.isPrimary && event.button===0)releaseHeldAttack(game.player);});
+  listen(window,'pointercancel',cancelInput);
   listen(window, 'keyup', event => {
     const key = event.key.toLowerCase();
     delete game.keys[key];

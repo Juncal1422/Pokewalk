@@ -99,7 +99,7 @@ export function bodyRadius(entity) {
 function terrainFree(entity, x, y) {
   const radius = bodyRadius(entity);
   const species = game.pokemon.get(entity.dex);
-  const canCrossTerrain = !entity.ally && !game.bossArena && ['water','void','lava'].includes(game.currentBiome.terrain) && game.currentBiome.canCross.some(skill => species[skill]);
+  const canCrossTerrain = !entity.ally && !game.bossArena && ['water','void','lava'].includes(game.currentBiome.terrain) && game.currentBiome.canCross.some(skill => (species[skill] || (skill === "swim" && entity.isPlayer && game.currentBiome.terrain === "water" && game.held.has("acuatic"))));
   return groundFree(x, y, radius, canCrossTerrain || !!combatBenefits(entity)?.has('levitating'));
 }
 
@@ -131,6 +131,11 @@ export function triggerAttack(attacker) {
   const move = attacker.plannedAttack ?? chooseBasic(attacker);
   attacker.plannedAttack = null;
   attacker.basicMove = move;
+  if (move.holdMs) {
+    attacker.heldAttack = {move,start:gameTime()};
+    return true;
+  }
+  attacker.basicImpactAt = move.windupMs ? gameTime()+move.windupMs : 0;
   const held = new Set(move.legacy ? [move.id] : []);
   attacker.impactPending = true;
   // Sólo los modificadores direccionales usan la trayectoria del colmillo durante el golpe.
@@ -139,7 +144,7 @@ export function triggerAttack(attacker) {
   const weapon = [...held].map(id => game.benefits.get(id)).find(benefit => benefit?.spriteanimations);
   const action = move.kind ? (move.area || move.contact ? 'Strike' : 'Shoot')
     : ['peck','shadow_tag'].includes(attacker.relicWeapon) ? 'Charge'
-    : attacker.relicWeapon === 'bite' ? 'Attack' : attacker.relicWeapon ? 'Shoot' : null;
+    : attacker.relicWeapon === 'double_fang' ? 'Attack' : attacker.relicWeapon ? 'Shoot' : null;
   attacker.attackAnimation = attacker.anims[action] ?? weapon?.spriteanimations.map(name => attacker.anims[name]).find(Boolean) ?? attacker.anims.Attack;
   attacker.strikesDone = 0;
   const animation = attacker.attackAnimation;
@@ -157,11 +162,11 @@ export function triggerAttack(attacker) {
 export function warnBasic(attacker) {
   const move = attacker.plannedAttack;
   const weapon = move.legacy && game.benefits.get(move.id)?.weapon;
-  const cut = ['peck','bite'].includes(weapon);
+  const cut = ['peck','double_fang'].includes(weapon);
   const shot = move.kind && !move.contact && !move.area || ['bone_throw','iron_bomb'].includes(weapon) ||
     ['rock_thrower','acuatic'].includes(move.id);
   attacker.warning = {x:attacker.x, y:attacker.y, dir:attacker.dir, area:move.area,
-    reach:move.range * attackReach(attacker.stats), cut, width:shot ? 10 : BODY_RADIUS*attacker.stats.size/100,
+    reach:move.radius ?? move.range * attackReach(attacker.stats), cut, width:shot ? 10 : BODY_RADIUS*attacker.stats.size/100,
     preparing:true, launchAt:gameTime()+200, until:gameTime()+700};
 }
 
@@ -171,7 +176,7 @@ function resolveImpact(attacker) {
   attacker.impactPending = false;
   const [deltaX, deltaY] = DIR_VEC[attacker.dir];
   const directionLength = Math.hypot(deltaX, deltaY), directionX = deltaX / directionLength, directionY = deltaY / directionLength;
-  const reach = attackReach(attacker.stats);
+  const reach = attacker.basicMove.radius ?? attackReach(attacker.stats) * (attacker.basicMove.area ? attacker.basicMove.range : 1);
   const strikeRadius = BODY_RADIUS * attacker.stats.size / 100;
   // Distancia al segmento delantero, común al golpe y a la recogida al atacar.
   function inStrike(x, y, radius) {
@@ -191,6 +196,7 @@ function resolveImpact(attacker) {
     const distance = move.area ? 0 : reach * .65;
     const fx = effect(move.kind,attacker.x+directionX*distance,attacker.y+directionY*distance,220,attacker.dir,attacker);
     fx.diameter = reach * 2;
+    fx.row = move.row;
     fx.fixedElement = true;
     fx.attackTint = move.tint ? move.element : null;
   }
@@ -198,7 +204,7 @@ function resolveImpact(attacker) {
   if(replacement==='peck' && (combatBenefits(attacker).has('igneous') || combatBenefits(attacker).has('flaming'))){
     launchWeapon(attacker,'fire_spike');return;
   }
-  const cut=['peck','shadow_tag','bite'].includes(replacement);
+  const cut=['peck','shadow_tag','double_fang'].includes(replacement);
   if(replacement && !cut){launchWeapon(attacker,replacement);return;}
   if(replacement==='shadow_tag'){
     effect(replacement,attacker.x,attacker.y,200,attacker.dir,attacker).shadowReach=reach;
@@ -411,6 +417,7 @@ export async function loadLevel(pokedexNumber, mission, floor, bonuses = game.pl
     game.entities.push(enemy);
   });
   spawnFloorItems();
+  if (game.rescueAlly && game.held.has('music')) effect('musical',player.x,player.y,500).follow=player;
   console.info('[Piso]', floor, mission.name, enemyDexNumbers);
 }
 
@@ -454,7 +461,34 @@ export function startDash(player) {
 }
 
 // Procesa controles o IA y avanza la animación hasta el impacto y el final de la acción.
+export function releaseHeldAttack(owner, cancel=false) {
+  const held=owner?.heldAttack;
+  if (!held) return;
+  owner.heldAttack=null;
+  const valid=owner.hp && !game.changingLevel && !game.cast && ['Idle','Walk','Charge'].includes(owner.state)
+    && !(owner.paralyzedUntil>gameTime() || owner.frozenUntil>gameTime() || owner.dash?.until>gameTime());
+  if (owner.state==='Charge' && !game.cast) setState(owner,'Idle');
+  if (cancel || !valid || gameTime()-held.start<held.move.holdMs) return;
+  owner.basicMove=held.move;
+  owner.relicWeapon=null;
+  owner.strikesDone=0;
+  resolveImpact(owner);
+}
+
 export function updateEntity(entity) {
+  if (entity.heldAttack) {
+    if (!entity.hp || game.cast || entity.state==='Hurt' || entity.paralyzedUntil>gameTime() ||
+        entity.frozenUntil>gameTime() || game.changingLevel || entity.dash?.until>gameTime()) releaseHeldAttack(entity,true);
+    else if (gameTime()-entity.heldAttack.start>=300) {
+      setState(entity,'Charge');
+      entity.frame=Math.floor((gameTime()-entity.heldAttack.start)/90)%(entity.anims.Charge??entity.anims.Idle).frames;
+      return;
+    }
+  }
+  if (entity.state==='Attack' && entity.basicImpactAt && entity.impactPending) {
+    if (gameTime() < Math.max(entity.basicImpactAt,entity.reactAfter??0)) return;
+    resolveImpact(entity);
+  }
   if(entity.windPush && entity.hp){
     const push=entity.windPush,remaining=Math.min(push.step,push.remaining);
     const x=entity.x,y=entity.y;

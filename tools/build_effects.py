@@ -1,7 +1,6 @@
 """Ejecutar desde cualquier carpeta con Python y Pillow tras editar assets/effects."""
 import json
 import re
-import sys
 from pathlib import Path
 from PIL import Image, ImageChops
 
@@ -12,18 +11,6 @@ aliases = {'electricball': 'electric_ball', 'rock_explosion/pieces': 'rock_explo
            'bone_throw/impact': 'bone_impact', 'heal_aura/pieces': 'heal_pieces'}
 
 
-def transparent_source(path, save=False):
-    with Image.open(path) as original:
-        image = original.convert('RGBA')
-    red, green, blue, alpha = image.split()
-    white = ImageChops.darker(ImageChops.darker(red, green), blue).point(lambda v: 255 if v == 255 else 0)
-    if ImageChops.multiply(white, alpha).getbbox():
-        image.paste((0, 0, 0, 0), mask=white)
-        if save:
-            image.save(path)
-    return image
-
-
 def frame_files(folder):
     return sorted((p for p in folder.glob('*.png') if p.stem.split('_')[0].isdigit()),
                   key=lambda p: int(p.stem.split('_')[0]))
@@ -32,7 +19,7 @@ def frame_files(folder):
 def join(rows):
     if len({len(row) for row in rows}) != 1:
         raise ValueError(f'Número desigual de fotogramas en {rows[0][0].parent}')
-    images = [[transparent_source(p) for p in row] for row in rows]
+    images = [[Image.open(p).convert("RGBA") for p in row] for row in rows]
     w = max(im.width for row in images for im in row)
     h = max(im.height for row in images for im in row)
     sheet = Image.new('RGBA', (w * len(rows[0]), h * len(rows)))
@@ -43,53 +30,51 @@ def join(rows):
 
 
 def build():
-    for icon in (ROOT / 'assets/benefits').glob('*.png'):
-        transparent_source(icon, save=True)
+    """Conserva las celdas editadas y añade las hojas nuevas al pie del atlas."""
     source = INDEX.read_text()
-    entries = {}
-    comments = {}
-    for comment, key, value in re.findall(r'(?:  // ([^\n]+)\n)?  (\w+): (\{[^}]+\})', source):
-        entries[key] = json.loads(re.sub(r'(?<=[{,])(\w+):', r'"\1":', value))
-        comments[key] = comment
-    parts, lines = [], []
-    x = y = row_height = 0
+    entries = {k: json.loads(v) for k,v in re.findall(r'  (\w+): (\{[^}]+\})', source)}
+    atlas = Image.open(EFFECTS/'effects.png').convert('RGB')
+    key_color = (255, 0, 255)
+    x, y, height = 0, atlas.height, 0
+    additions = []
     for folder in sorted(p for p in EFFECTS.rglob('*') if p.is_dir() and not p.name.isdigit()):
         path = folder.relative_to(EFFECTS).as_posix()
-        key = aliases.get(path, folder.name)
+        key = aliases.get(path, path.replace('/', '_').replace('-', '_'))
+        if key in entries:
+            continue
         rows = [frame_files(d) for d in sorted(folder.iterdir()) if d.is_dir() and d.name.isdigit()]
-        if not rows and frame_files(folder):
+        if not rows:
             rows = [frame_files(folder)]
-        sheet_path = folder / (folder.name + '.png')
-        entry = entries.get(key, {'offsetX': 0, 'offsetY': 0})
-        if rows:
-            sheet, w, h = join(rows)
-            sheet.save(sheet_path)
-        else:
-            sheet = transparent_source(sheet_path)
-            w, h = (entry['width'], entry['height']) if key in entries else (32, 32)
-        if sheet.width % w or sheet.height % h:
-            raise ValueError(f'Dimensiones incompatibles en {path}')
-        if x + sheet.width > 3072:
-            x, y, row_height = 0, y + row_height, 0
-        entry.update(x=x, y=y, width=w, height=h, columns=sheet.width//w, rows=sheet.height//h)
-        parts.append((x, y, sheet))
-        lines.append('  // '+(comments.get(key) or 'Hoja de '+path)+ '\n  '+key+': '+json.dumps(entry)+',\n')
+        if not rows[0]:
+            continue
+        sheet,w,h = join(rows)
+        if x + sheet.width > atlas.width:
+            x,y,height = 0,y+height,0
+        additions.append((sheet,x,y))
+        entries[key] = dict(x=x,y=y,width=w,height=h,columns=len(rows[0]),rows=len(rows),offsetX=0,offsetY=0)
         x += sheet.width
-        row_height = max(row_height, sheet.height)
-    atlas = Image.new('RGBA', (max(x+im.width for x, y, im in parts), y+row_height))
-    for x, y, im in parts:
-        atlas.paste(im, (x, y))
-    # La paleta exacta reduce la descarga del atlas sin cuantizar el pixel art.
-    colors = atlas.getcolors(256)
-    if colors:
-        palette = [rgba for _, rgba in colors]
-        by_color = {int.from_bytes(bytes(rgba), sys.byteorder): i for i, rgba in enumerate(palette)}
-        indices = bytes(map(by_color.__getitem__, memoryview(atlas.tobytes()).cast('I')))
-        atlas = Image.frombytes('P', atlas.size, indices)
-        atlas.putpalette(bytes(value for rgba in palette for value in rgba[:3]))
-        atlas.info['transparency'] = bytes(rgba[3] for rgba in palette)
-    atlas.save(EFFECTS/'effects.png', optimize=True)
-    INDEX.write_text(source.split('export const')[0]+'export const effectSheets = {\n'+''.join(lines)+'};\n')
+        height = max(height,sheet.height)
+    if additions:
+        canvas = Image.new('RGB',(max(atlas.width,max(x+im.width for im,x,y in additions)),y+height),key_color)
+        canvas.paste(atlas)
+        for im,x,y in additions:
+            canvas.paste(im,(x,y),im.getchannel('A'))
+        atlas = canvas
+        atlas.save(EFFECTS/'effects.png',optimize=True)
+        INDEX.write_text(source[:source.rindex('};')] + ''.join(
+            '  '+k+': '+json.dumps(v)+',\n' for k,v in entries.items() if not re.search(r'^  '+k+r':',source,re.M))+'};\n')
+    # Si todos los colores caben en una paleta, ambas copias mantienen los RGB exactos.
+    if atlas.getcolors(256):
+        indexed = atlas.quantize(colors=256,dither=Image.Dither.NONE)
+        indexed.save(EFFECTS/'effects.png',optimize=True)
+        palette = indexed.getpalette()
+        alpha = bytes(0 if tuple(palette[i:i+3]) == key_color else 255 for i in range(0,len(palette),3))
+        indexed.save(EFFECTS/'effects_transparent.png',transparency=alpha,optimize=True)
+    else:
+        diff = ImageChops.difference(atlas, Image.new('RGB',atlas.size,key_color))
+        r,g,b = diff.split()
+        atlas.putalpha(ImageChops.lighter(ImageChops.lighter(r,g),b).point(lambda n: 255 if n else 0))
+        atlas.save(EFFECTS/'effects_transparent.png',optimize=True)
 
 
 if __name__ == '__main__':

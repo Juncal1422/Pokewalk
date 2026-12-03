@@ -19,7 +19,7 @@ export function benefitAttack(owner, id) {
     if (element) return {id, kind:'radiant_spike', range:1, element, tint:true};
   }
   const spec = benefit?.alternate;
-  if (spec) {
+  if (spec && (!spec.holdMs || owner.isPlayer)) {
     const element = spec.element ?? types.find(type => spec.types.includes(type));
     if (element) return {...spec, id, element};
   }

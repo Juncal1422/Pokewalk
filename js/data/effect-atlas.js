@@ -77,14 +77,12 @@ export const effectSheets = {
   heal_aura: {"x": 0, "y": 1440, "width": 72, "height": 64, "columns": 35, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Hoja de hydro_burst
   hydro_burst: {"offsetX": 0, "offsetY": 0, "x": 2520, "y": 1440, "width": 32, "height": 24, "columns": 2, "rows": 8},
-  // Hoja de ice_beam
-  ice_beam: {"offsetX": 0, "offsetY": 0, "x": 2584, "y": 1440, "width": 40, "height": 40, "columns": 6, "rows": 8},
   // Hoja de ice_spike
   ice_spike: {"offsetX": 0, "offsetY": 0, "x": 2824, "y": 1440, "width": 16, "height": 16, "columns": 1, "rows": 8},
   // Hoja de iron_bomb
   iron_bomb: {"x": 0, "y": 1760, "width": 32, "height": 32, "columns": 13, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Impacto de Ancestral.
-  iron_hit: {"x": 416, "y": 1760, "width": 72, "height": 56, "columns": 9, "rows": 8, "offsetX": 0, "offsetY": 6},
+  iron_hit: {"x": 416, "y": 1760, "width": 72, "height": 56, "columns": 5, "rows": 8, "offsetX": 0, "offsetY": 6},
   // Hoja de leaf
   leaf: {"x": 1064, "y": 1760, "width": 24, "height": 16, "columns": 20, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Hoja de leaf_aura
@@ -141,4 +139,14 @@ export const effectSheets = {
   waterspout: {"offsetX": 0, "offsetY": 0, "x": 0, "y": 3928, "width": 48, "height": 40, "columns": 7, "rows": 1},
   // Defensa de Sedal.
   webshield: {"x": 336, "y": 3928, "width": 32, "height": 40, "columns": 11, "rows": 1, "offsetX": 0, "offsetY": 0},
+  crupier_gamble: {"x": 0, "y": 3968, "width": 80, "height": 88, "columns": 37, "rows": 1, "offsetX": 0, "offsetY": 0},
+  fire_core_orb_impact: {"x": 0, "y": 4056, "width": 120, "height": 104, "columns": 15, "rows": 1, "offsetX": 0, "offsetY": 0},
+  ice_spike_impact: {"x": 1800, "y": 4056, "width": 32, "height": 32, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
+  musical: {"x": 0, "y": 4160, "width": 88, "height": 72, "columns": 21, "rows": 1, "offsetX": 0, "offsetY": 0},
+  spiked: {"x": 1848, "y": 4160, "width": 56, "height": 56, "columns": 20, "rows": 1, "offsetX": 0, "offsetY": 0},
+  swift_star: {"x": 2968, "y": 4160, "width": 48, "height": 32, "columns": 1, "rows": 8, "offsetX": 0, "offsetY": 0},
+  swift_star_pieces: {"x": 0, "y": 4416, "width": 16, "height": 16, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
+  triple_punch: {"x": 64, "y": 4416, "width": 48, "height": 48, "columns": 3, "rows": 8, "offsetX": 0, "offsetY": 0},
+  watergun_impact: {"x": 208, "y": 4416, "width": 24, "height": 24, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
+  x_scissor: {"x": 304, "y": 4416, "width": 96, "height": 80, "columns": 21, "rows": 1, "offsetX": 0, "offsetY": 0},
 };

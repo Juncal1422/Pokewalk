@@ -468,3 +468,9 @@ El catálogo jugable contiene los números 001–493. Cada uno de los 82 benefic
 - `benefitAttack` resuelve una opción individual, incluidas Doble estocada y las afinidades del cuerno. `currentBasic` elige entre las disponibles en la forma actual. `selectBasic` guarda la elección manual y mide los 30 s hasta el siguiente cambio con el reloj de simulación. El panel izquierdo marca la opción en uso y muestra los segundos restantes. Una nueva aventura reinicia la elección.
 - Los modificadores de básico se conservan al obtener otro. Si varios beneficios conservados tienen una activa de la misma tecla, se anuncia y ejecuta la más reciente. La elección del básico es independiente de Q y E.
 - `warnBasic` anuncia la geometría y fija la dirección antes de lanzar. Recibir daño aplaza la reacción del enemigo al menos 250 ms, cancela un aviso pendiente y retrasa el impacto de un básico en curso. El proyectil bird se dibuja al 75 % de su tamaño.
+
+### Edición del atlas y cargas de Herencia
+
+Edita assets/effects/effects.png con fondo #FF00FF. tools/build_effects.py conserva las celdas registradas, añade las nuevas secuencias y genera effects_transparent.png para el juego. El índice comparte coordenadas entre ambas imágenes. Los impactos de proyectil siguen al blanco al hacer contacto. iron_hit usa las antiguas columnas 1, 2, 4, 3 y 6.
+
+Al seleccionar Herencia de Tierra o Fuego como básico, la pulsación prepara Charge a los 300 ms. releaseHeldAttack mide el tiempo total desde el clic y resuelve el área al soltar tras 1250 o 700 ms respectivamente. Tierra usa la segunda fila de rock_explosion. El círculo del suelo muestra el radio efectivo al completar la carga. Núcleo de Roca carga 300 ms y alcanza 50 píxeles. Acuático permite nadar y su watergun requiere una forma Agua. Tirarrocas lanza a doble rango y resta diez puntos a ambas velocidades. El Crupier salvaje sólo usa sus básicos.

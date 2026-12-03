@@ -1,3 +1,4 @@
+import {attackReach} from './stats.js';
 import {actorRule} from './modifiers.js';
 import { assetUrl } from './asset-url.js';
 import { drawWorldNotices } from './world-notices.js';
@@ -147,6 +148,13 @@ export function draw() {
     }
     drawingContext.fill();
     drawingContext.restore();
+  }
+  const charge=player.heldAttack;
+  if (charge && gameTime()-charge.start>=charge.move.holdMs) {
+    drawingContext.fillStyle='rgba(255,215,100,.32)';
+    drawingContext.beginPath();
+    drawingContext.arc(player.x*ZOOM-cameraX,player.y*ZOOM-cameraY,attackReach(player.stats)*charge.move.range*ZOOM,0,Math.PI*2);
+    drawingContext.fill();
   }
   drawingContext.restore();
   if(game.portal){

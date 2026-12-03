@@ -25,7 +25,7 @@ const effectAtlas = new Image();
 // Todos los efectos comparten una textura; el catálogo localiza su celda y origen.
 export async function loadEffects() {
   effectAtlas.src = assetUrl(
-    '../../assets/effects/effects.png',
+    '../../assets/effects/effects_transparent.png',
     import.meta.url,
   ).href;
   await effectAtlas.decode();
@@ -164,12 +164,12 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       drawingContext.filter = attackTint(visualEffect.attackTint ?? 'poison');
     if (visualEffect.filter) drawingContext.filter = visualEffect.filter;
     const base = sheet.base ?? sheet.height / 2;
-    const row =
+    const row = visualEffect.row ?? (
       sheet.rows === 8
         ? visualEffect.kind === 'peck'
           ? (visualEffect.dir + 2) % 8
           : visualEffect.dir
-        : 0;
+        : 0);
     if (visualEffect.shadowReach) {
       const dir = visualEffect.dir,
         [dx, dy] = DIR_VEC[dir],
@@ -567,6 +567,7 @@ export function useActive(slot) {
     ['dealer', 'mamoswine_fang'].includes(benefitId) ? 'Spin' : 'Charge',
   );
 
+  if (benefitId === 'dealer') effect('crupier_gamble',player.x,player.y,benefit.rules.shuffleMs/2).follow=player;
   if (benefitId === 'mamoswine_fang')
     effect('fangaround', player.x, player.y, 560).follow = player;
 }
@@ -579,7 +580,7 @@ const projectileSpeeds = {
   fire_spike: 25 / (520 / 1.5),
   rock_throw: 0.10,
   flare: 0.12,
-  spine: 32 / (1360 / 1.5),
+  spiked: 32 / (1360 / 1.5),
 };
 
 function setProjectileTravel(projectile, owner) {
@@ -755,7 +756,7 @@ export function attackTint(element) {
 // Crea ocho proyectiles equidistantes cuyo daño depende de la defensa al recibir el crítico.
 export function releaseSpines(owner) {
   for (let directionIndex = 0; directionIndex < 8; directionIndex++) {
-    const projectile = effect('spine', owner.x, owner.y, 680, directionIndex);
+    const projectile = effect('spiked', owner.x, owner.y, 680, directionIndex);
     Object.assign(projectile, {
       owner,
       originX: owner.x,
@@ -925,7 +926,7 @@ function advanceBone(fx, fraction, now) {
       crit,
       true,
     );
-    projectileImpact(fx, target.x, target.y);
+    projectileImpact(fx, target.x, target.y,target);
   }
   fx.x += (vx * step) / (length || 1);
   fx.y += (vy * step) / (length || 1);
@@ -943,13 +944,14 @@ function advanceBone(fx, fraction, now) {
 }
 
 // Impacto terminal de un proyectil. La bomba reserva los fotogramas 10–12 para la explosión.
-function projectileImpact(projectile, x, y) {
+function projectileImpact(projectile, x, y, target=null) {
+  const kind=projectile.kind==='bone_throw' ? 'bone_impact' : projectile.kind+'_impact';
+  if (effectSheets[kind]) effect(kind,x,y,180,projectile.dir,projectile.owner).follow=target;
   if (projectile.kind === 'fireball') {
     const impact = effect('fireball', x, y, 175, projectile.dir, projectile.owner);
     Object.assign(impact, {firstFrame:2, frameCount:10, attackTint:null, fixedElement:true});
   }
-  if (projectile.kind === 'bone_throw')
-    effect('bone_impact', x, y, 130, 0, projectile.owner);
+
   if (projectile.kind === 'iron_bomb') {
     const blast = effect('iron_bomb', x, y, 140, 0, projectile.owner);
     blast.firstFrame = 9;
@@ -1074,7 +1076,7 @@ function releaseSpecial(owner, id) {
     };
     erupt(owner.x, owner.y, chain);
   } else if (id === 'rock_core') {
-    const radius = 3 * attackReach(owner.stats);
+    const radius = 50;
     const aura = effect('rock_aura', owner.x, owner.y, 1000);
     Object.assign(aura, {
       owner,
@@ -1150,11 +1152,11 @@ export function updateWildAbility(wild) {
   const benefitId = wild.activeBenefit,
     player = game.player,
     simulationTime = gameTime();
-  if (wild.frozenUntil > simulationTime || !benefitId || !wild.hp || !player.hp)
+  if (benefitId === 'dealer' || wild.frozenUntil > simulationTime || !benefitId || !wild.hp || !player.hp)
     return false;
   const distance = Math.hypot(player.x - wild.x, player.y - wild.y);
   const range =
-    (benefitId === 'gunpowder_core'
+    (benefitId === 'rock_core' ? 50 : benefitId === 'gunpowder_core'
       ? 72
       : attackReach(wild.stats) *
         (benefitId === 'hooh_brooch' ? 4 : benefitId === 'rock_core' ? 3 : game.benefits.get(benefitId)?.rules?.burstRange ?? 1)) +
@@ -1220,7 +1222,7 @@ export function updateWildAbility(wild) {
       8;
   const chargeDuration =
     game.benefits.get(benefitId)?.rules?.shuffleMs ??
-    (benefitId === 'rock_core' ? 1000 : 500);
+    (benefitId === 'rock_core' ? 300 : 500);
   if (simulationTime - activeCast.start < chargeDuration) return true;
   if (!activeCast.released) {
     activeCast.released = true;
@@ -1292,7 +1294,7 @@ export function tickAbilities() {
         game.benefits.get(activeCast.id)?.rules?.shuffleMs ??
         (activeCast.id === 'mamoswine_fang'
           ? 560
-          : ['rock_core', 'seer'].includes(activeCast.id)
+          : activeCast.id === 'rock_core' ? 300 : activeCast.id === 'seer'
             ? 500
             : activeCast.id === 'gunpowder_core'
               ? 350
@@ -1424,7 +1426,7 @@ export function tickAbilities() {
     if (
       visualEffect.weapon ||
       visualEffect.kind === 'flare' ||
-      visualEffect.kind === 'spine'
+      visualEffect.kind === 'spiked'
     ) {
       const [deltaX, deltaY] = DIR_VEC[visualEffect.dir],
         directionLength = Math.hypot(deltaX, deltaY);
@@ -1489,14 +1491,13 @@ export function tickAbilities() {
       if (closestTarget) {
         visualEffect.hit?.add(closestTarget);
         visualEffect.travel = travel;
-        if (visualEffect.relicShot || visualEffect.kind === 'fireball')
-          projectileImpact(visualEffect, closestTarget.x, closestTarget.y);
+        projectileImpact(visualEffect, closestTarget.x, closestTarget.y,closestTarget);
         if (visualEffect.weapon && Math.random() < dodgeChance(closestTarget)) {
           closestTarget.missUntil = simulationTime + 750;
           playSound('miss');
           if (visualEffect.kind === 'fire_spike') return lifetimeFraction < 1;
           visualEffect.finishedImpact = true;
-          return visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
+          return !effectSheets[visualEffect.kind+'_impact'] && visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
         }
         const critical =
           visualEffect.weapon && criticalHit(visualEffect.owner, closestTarget);
@@ -1525,7 +1526,7 @@ export function tickAbilities() {
         }
         if (visualEffect.kind === 'fire_spike') return lifetimeFraction < 1;
         visualEffect.finishedImpact = true;
-        return visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
+        return !effectSheets[visualEffect.kind+'_impact'] && visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
       }
       visualEffect.travel = travel;
     }

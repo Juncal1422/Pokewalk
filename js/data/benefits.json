@@ -6,9 +6,23 @@
     "image": "assets/benefits/heritage_earth.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Sandshrew", "Sandslash", "Wooper", "Quagsire"],
+    "pokemon": [
+      "Sandshrew",
+      "Sandslash",
+      "Wooper",
+      "Quagsire"
+    ],
     "stats": {
       "defense": 10
+    },
+    "alternate": {
+      "kind": "rock_explosion",
+      "range": 2,
+      "element": "ground",
+      "holdMs": 1250,
+      "area": true,
+      "power": 1.5,
+      "row": 1
     }
   },
   {
@@ -39,9 +53,21 @@
     "image": "assets/benefits/heritage_fire.png",
     "active": false,
     "amount": 0.1,
-    "pokemon": ["Magby", "Ponyta"],
+    "pokemon": [
+      "Magby",
+      "Ponyta"
+    ],
     "stats": {
       "attack": 10
+    },
+    "alternate": {
+      "kind": "small_explosion",
+      "range": 1,
+      "element": "fire",
+      "holdMs": 700,
+      "area": true,
+      "power": 1.5,
+      "row": 0
     }
   },
   {
@@ -410,9 +436,18 @@
   },
   {
     "id": "rock_core",
-    "alternate": {"kind": "rock_explosion", "range": 1, "types": ["rock"], "area": true},
+    "alternate": {
+      "kind": "rock_explosion",
+      "range": 1,
+      "types": [
+        "rock"
+      ],
+      "area": true,
+      "radius": 50,
+      "windupMs": 300
+    },
     "name": "Núcleo de roca",
-    "description": "{slot} Carga 0,5 s y libera un aura durante 1 s. Daño y radio triples. {cooldown}",
+    "description": "{slot} Carga 0,3 s y libera un aura de radio 50 durante 1 s. Inflige el triple de tu ataque. {cooldown}",
     "image": "assets/benefits/rock_core.png",
     "active": true,
     "amount": 120,
@@ -449,17 +484,32 @@
   {
     "id": "acuatic",
     "name": "Acuático",
-    "description": "{stats}",
+    "description": "Permite nadar con cualquier forma.",
     "image": "assets/benefits/acuatic.png",
     "active": false,
     "amount": 0,
-    "pokemon": ["Goldeen", "Seaking", "Barboach", "Whiscash", "Finneon", "Lumineon", "Horsea", "Seadra"],
-    "stats": {
-      "attack": -10,
-      "range": 20
-    },
-    "spriteanimations": ["Shoot", "Charge"],
-    "basicAttack": "un proyectil de Agua"
+    "pokemon": [
+      "Goldeen",
+      "Seaking",
+      "Barboach",
+      "Whiscash",
+      "Finneon",
+      "Lumineon",
+      "Horsea",
+      "Seadra"
+    ],
+    "stats": {},
+    "spriteanimations": [
+      "Shoot",
+      "Charge"
+    ],
+    "alternate": {
+      "kind": "watergun",
+      "range": 1,
+      "types": [
+        "water"
+      ]
+    }
   },
   {
     "id": "rock_thrower",
@@ -468,18 +518,39 @@
     "image": "assets/benefits/rock_thrower.png",
     "active": false,
     "amount": 0,
-    "pokemon": ["Geodude", "Graveler", "Golem", "Lunatone", "Solrock", "Cranidos", "Rampardos"],
+    "pokemon": [
+      "Geodude",
+      "Graveler",
+      "Golem",
+      "Lunatone",
+      "Solrock",
+      "Cranidos",
+      "Rampardos"
+    ],
     "stats": {
-      "range": 100,
-      "speed": -60,
-      "attackSpeed": -60
+      "speed": -10,
+      "attackSpeed": -10
     },
-    "spriteanimations": ["Shoot", "Charge"],
-    "basicAttack": "una roca con alcance y empuje dobles"
+    "spriteanimations": [
+      "Shoot",
+      "Charge"
+    ],
+    "basicAttack": "una roca con alcance y empuje dobles",
+    "alternate": {
+      "kind": "rock_throw",
+      "range": 2,
+      "element": "rock"
+    }
   },
   {
     "id": "shelders_shell",
-    "alternate": {"kind": "ice_beam", "range": 1, "types": ["ice"]},
+    "alternate": {
+      "kind": "ice_spike",
+      "range": 1,
+      "types": [
+        "ice"
+      ]
+    },
     "name": "Concha de Shellder",
     "description": "{slot} Bloqueo crítico +50% durante 5 s. Bloquear congela al atacante 1 s. {cooldown}",
     "image": "assets/benefits/shelders_shell.png",
@@ -489,7 +560,10 @@
       "freezeMs": 1000
     },
     "active": true,
-    "pokemon": ["Lapras", "Glaceon"],
+    "pokemon": [
+      "Lapras",
+      "Glaceon"
+    ],
     "slot": "q",
     "amount": 60
   },
@@ -689,7 +763,17 @@
       "critical": 15,
       "attack": 5
     },
-    "excludes": ["aviodant"]
+    "excludes": [
+      "aviodant"
+    ],
+    "alternate": {
+      "kind": "triple_punch",
+      "range": 1,
+      "types": [
+        "fighting"
+      ],
+      "contact": true
+    }
   },
   {
     "id": "wooden",
@@ -771,8 +855,16 @@
       "exitRange": 4
     },
     "active": false,
-    "pokemon": ["Shellos", "Gastrodon"],
-    "stats": {}
+    "pokemon": [
+      "Shellos",
+      "Gastrodon"
+    ],
+    "stats": {},
+    "alternate": {
+      "kind": "swift_star",
+      "range": 2,
+      "element": "normal"
+    }
   },
   {
     "id": "fruitbearing",
@@ -1172,8 +1264,13 @@
       "attack": 15,
       "attackSpeed": -10
     },
-    "weapon": "bite",
-    "pokemon": ["Ekans", "Arbok", "Mawile", "Seviper"],
+    "weapon": "double_fang",
+    "pokemon": [
+      "Ekans",
+      "Arbok",
+      "Mawile",
+      "Seviper"
+    ],
     "basicAttack": "un mordisco frontal"
   },
   {

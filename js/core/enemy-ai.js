@@ -138,7 +138,7 @@ export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove,
   const fleeing = enemy.retreatTicks > 0;
   if (fleeing) enemy.retreatTicks--;
   if (pursuing) enemy.plannedAttack ??= chooseBasic(enemy);
-  const strikeReach = reach * (enemy.plannedAttack?.range ?? 1);
+  const strikeReach = enemy.plannedAttack?.radius ?? reach * (enemy.plannedAttack?.range ?? 1);
   const inRange = seesPlayer && !fleeing && !returnToLand && distance <= strikeReach + 5 && (!player.ally || hasSight(enemy,player));
   const simulationTime = gameTime();
   if (!inRange) {
