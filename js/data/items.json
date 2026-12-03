@@ -514,7 +514,7 @@
     "description": "{stats} Ganar la aventura desbloquea Torre Maldita.",
     "image": "assets/items/dark_key.png",
     "stats": {
-      "speed": 5
+      "speed": 15
     },
     "unlockBiome": "doomed-tower"
   },
@@ -525,10 +525,7 @@
     "stats": {
       "defense": 10
     },
-    "typeDefense": [
-      "water",
-      "dark"
-    ]
+    "typeDefense": ["water", "dark"]
   },
   "scope_lens": {
     "name": "Lentes de aumento",
