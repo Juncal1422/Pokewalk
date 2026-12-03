@@ -847,6 +847,7 @@
   },
   {
     "id": "water-maze",
+    "paletteStepMs": 266,
     "name": "Laberinto Acuático",
     "tileset": "tiled/tilesets/Water Maze.png",
     "terrain": "water",

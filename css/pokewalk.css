@@ -160,7 +160,7 @@
 
 :where(
   #guild-screen :is(button, label, .guild-record-list p, .species-profile, .adventure-summary,
-    .guild-confirmation-message, .catalog-tooltip),
+    .guild-confirmation-message, .catalog-tooltip, .emblem-balance),
   #emblem-reward-notice, #dungeon-notice, #nearby-loot-panel, #equipment-tooltip,
   #floor-pokemon-panel li, #mission-upgrade-dialog button
 ) {
@@ -529,7 +529,9 @@
 #guild-screen .locked-silhouette { filter: brightness(0); }
 #guild-screen .badge-host { position: relative; }
 #guild-screen .badge-host img.relic-new { position: absolute; top: 0; right: 0; width: clamp(12px, 2.4vmin, 24px); height: auto; pointer-events: none; }
-#guild-screen .emblem-balance { position: absolute; top: 2%; right: 3%; display: flex; align-items: center; gap: .35em; }
+#guild-screen .emblem-balance { --textbox-frame: var(--textbox-green); background-color: #15202a; padding: 3px 8px; position: absolute; top: 2%; right: 3%; display: flex; align-items: center; gap: .35em; }
 #guild-screen .emblem-balance img { width: 1.4em; }
 #guild-screen .unlock-notice { position: absolute; bottom: 8%; padding: .6em 1em; background: #172539; color: white; pointer-events: none; }
 #guild-screen .species-profile { overflow-y: auto; max-height: 65vh; }
+
+#guild-screen .badge-host img.benefit-selected { position: absolute; top: 0; left: 0; width: clamp(12px, 2.4vmin, 24px); height: auto; pointer-events: none; }

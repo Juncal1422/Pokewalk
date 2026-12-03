@@ -2,7 +2,7 @@ import { gameTime } from './clock.js';
 import { groundFree, hasSight } from './terrain.js';
 import { movementRate, attackReach } from './stats.js';
 import { chooseBasic } from './attack-choice.js';
-import { TILE } from './constants.js';
+import { TILE, DIR_VEC } from './constants.js';
 import { game } from './state.js';
 
 // Convierte una posición del mundo en índice de casilla.
@@ -92,6 +92,39 @@ export function trySidestep(enemy, attacker, canMove, simulationTime) {
   return false;
 }
 
+function tryBossDash(enemy, player, distance, reach, now, setState, canMove) {
+  if (!enemy.boss || !['Walk','Idle'].includes(enemy.state) || enemy.warning?.preparing ||
+      enemy.abilityCast || enemy.sidestep || enemy.boneInFlight || enemy.nextDashAt>now ||
+      enemy.reactAfter>now || game.runRelics?.has('weighted_tail')) return false;
+  const projectileThreat=game.effects.some(fx=>{
+    if (fx.owner!==player || !fx.weapon || fx.finishedImpact || fx.cancelled) return false;
+    const [dx,dy]=DIR_VEC[fx.dir], x=enemy.x-fx.x, y=enemy.y-fx.y;
+    const along=x*dx+y*dy;
+    return along>=0 && along<=Math.min(2*TILE,fx.reach-(fx.travel??0)) && Math.abs(x*dy-y*dx)<TILE/2;
+  });
+  const evade=projectileThreat || player.state==='Attack' && distance<=attackReach(player.stats)*(player.basicMove?.range??1)+TILE;
+  if (!evade && (distance<=reach || distance>reach+2*TILE)) return false;
+  const toward=(Math.round(Math.atan2(player.x-enemy.x,player.y-enemy.y)/(Math.PI/4))+8)%8;
+  const side=Math.random()<.5?2:6;
+  const directions=evade?[(toward+side)%8,(toward+8-side)%8]:[toward];
+  for (const dir of directions) {
+    const [dx,dy]=DIR_VEC[dir];
+    if (!canMove(enemy,enemy.x+dx*8,enemy.y+dy*8)) continue;
+    const floor=game.chronicle.missions.reduce((sum,m)=>sum+m.floor,0);
+    enemy.nextDashAt=now+(floor>=39?3000:floor>=25?5000:10000);
+    enemy.dir=dir;
+    enemy.dash={dir,until:now+150};
+    enemy.path=[];
+    if (!evade) {
+      enemy.reactAfter=enemy.dash.until+200;
+      enemy.aimSince=now-600;
+    }
+    setState(enemy,'Walk');
+    return true;
+  }
+  return false;
+}
+
 // Decide la acción del enemigo según el terreno, la visibilidad, la distancia y los tiempos de reacción.
 export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove, warnBasic) {
   // Se ejecuta solo cuando Hurt y Attack han terminado. Revalida el tramo
@@ -141,6 +174,7 @@ export function updateEnemy(enemy, move, setState, attack, terrainFree, canMove,
   const strikeReach = enemy.plannedAttack?.radius ?? reach * (enemy.plannedAttack?.range ?? 1);
   const inRange = seesPlayer && !fleeing && !returnToLand && distance <= strikeReach + 5 && (!player.ally || hasSight(enemy,player));
   const simulationTime = gameTime();
+  if (seesPlayer && !returnToLand && tryBossDash(enemy,player,distance,strikeReach,simulationTime,setState,canMove)) return;
   if (!inRange) {
     enemy.aimSince = null;
     if (enemy.warning?.preparing) enemy.warning = null;

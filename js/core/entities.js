@@ -18,7 +18,7 @@ import {
   PLAYER_SPEED,
   TILE,
 } from './constants.js';
-import { statsFor, emptyBonuses, movementRate, attackRate, levelFor, enemyProgress, attackReach, damageFor } from './stats.js';
+import {applyLiveStats, updateHealthForMax, statsFor, emptyBonuses, movementRate, attackRate, levelFor, enemyProgress, attackReach, damageFor } from './stats.js';
 import { groundFree, hasSight } from './terrain.js';
 import { generateDungeon } from './dungeon.js';
 import { game } from './state.js';
@@ -144,7 +144,7 @@ export function triggerAttack(attacker, moveOverride=null) {
   const anims = attacker.anims;
   if (move.id === 'ancient') {
     attacker.attackAnimation = (anims.Strike?.sourceAction !== 'Attack' && anims.Strike) || anims.Charge;
-  } else if (move.id === 'fighter') {
+  } else if (move.id === 'fighter' || move.id === 'toxic') {
     attacker.attackAnimation = anims.Strike ?? anims.Attack;
   } else if (move.id || move.kind || move.area) {
     // Algunas formas declaran Shoot como una copia del golpe físico.
@@ -261,7 +261,7 @@ export function dodgeChance(target){
 export function inflictDamage(attacker,target,incomingDamage,critical=false,ability=false,exact=false) {
   if (!target.hp) return;
   const simulationTime = gameTime();
-  if(target.dash?.until > simulationTime)return;
+  if(target.dash?.until > simulationTime || target.fangGuardUntil>simulationTime)return;
   if(!exact && target.invulnerableUntil>simulationTime)return;
   if (!exact && ability && !critical && attacker.isPlayer && game.runRelics?.has('cranium') && criticalHit(attacker,target)) {
     critical=true; incomingDamage*=1.5;
@@ -303,7 +303,7 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
   }
   if(defendingBenefits.has('champion')){
     if(target.isPlayer){game.mission.championAttack=(game.mission.championAttack??0)+10;
-      target.stats=settleStats(game.pokemon.get(target.dex),game.progress,target.bonuses,target.stats);}
+      applyLiveStats(target,settleStats(game.pokemon.get(target.dex),game.progress,target.bonuses,target.stats));}
     else target.stats.attack+=10;
     target.championFlash=simulationTime;
   }
@@ -379,7 +379,8 @@ export async function loadLevel(pokedexNumber, mission, floor, bonuses = game.pl
   if(previousPlayer) for(const timer of ['shellUntil','evasionUntil','invulnerableUntil','paralyzedUntil','nextDashAt']) player[timer]=previousPlayer[timer];
   player.stats = playerStats(game.pokemon.get(pokedexNumber), game.progress, bonuses);
   if (!previousPlayer) game.initialHP = player.stats.hpMax;
-  player.hp = previousPlayer ? Math.min(player.stats.hpMax, previousPlayer.hp) : player.stats.hpMax;
+  player.hp = previousPlayer ? previousPlayer.hp : player.stats.hpMax;
+  if (previousPlayer) updateHealthForMax(player,previousPlayer.stats.hpMax);
   game.player = player;
   if (game.inventory.has('shiny_elixir')) applyShinyAppearance(player);
   game.drops = [];
@@ -433,7 +434,7 @@ function moveEntity(entity, deltaX, deltaY, multiplier=1) {
   if (deltaX === 0 && deltaY === 0) return;
   entity.dir = DIR_MAP[[Math.sign(deltaX),Math.sign(deltaY)]] ?? entity.dir;
   const length = Math.hypot(deltaX, deltaY);
-  const speed = entity.isPlayer ? multiplier * entity.speed * movementRate(entity.stats.speed) : Math.min(length, entity.speed * movementRate(entity.stats.speed));
+  const speed = entity.isPlayer || multiplier!==1 ? multiplier * entity.speed * movementRate(entity.stats.speed) : Math.min(length, entity.speed * movementRate(entity.stats.speed));
   const movementX = (deltaX / length) * speed, movementY = (deltaY / length) * speed;
   // Primero probamos la diagonal real: separar siempre los ejes bloqueaba
   // cuerpos pequeños justo en el punto más estrecho entre dos esquinas.
@@ -533,7 +534,9 @@ export function updateEntity(entity) {
     }
   } else if (!['Attack', 'Hurt'].includes(entity.state) && (!entity.finishingSpecial || entity.abilityCast)) {
     entity.prey=!rule('rescueAggro') && !entity.provoked && game.rescueAlly?.hp && !entity.ally ? game.rescueAlly : game.player;
-    if (entity.ally) fleeRescue(entity,moveEntity,setState,canMove);
+    if (entity.boss && entity.dash?.until>gameTime()) {
+      moveEntity(entity,...DIR_VEC[entity.dash.dir],4);
+    } else if (entity.ally) fleeRescue(entity,moveEntity,setState,canMove);
     else if ((entity.prey!==game.player && !entity.abilityCast) || !updateWildAbility(entity))
       updateEnemy(entity, moveEntity, setState, triggerAttack, terrainFree, canMove, warnBasic);
   }

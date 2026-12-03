@@ -4,7 +4,7 @@ import { ATTACK_RANGE } from './constants.js';
 export const chanceBases = {evasion:5,block:0,critical:10};
 // Las probabilidades se almacenan en puntos y se convierten sólo al tirar.
 export const limitStat = (key,value) => key in chanceBases ? Math.max(0,Math.min(key==='evasion'?50:100,value)) :
-  Math.max(5,['speed','attackSpeed'].includes(key)?Math.min(200,value):value);
+  Math.max(key==='attackSpeed'?10:key==='range'?15:5,['speed','attackSpeed'].includes(key)?Math.min(200,value):value);
 export const statText = (key,value) => String(value)+(key in chanceBases?'%':'');
 export const labels = {
   evasion:'Evasión',block:'Bloqueo crítico',critical:'Ataque crítico',
@@ -33,7 +33,11 @@ export const levelFor = (species, progressionLevel) =>
 // Calcula la progresión de los salvajes a partir de la dificultad de la misión.
 export const enemyProgress = (progressionLevel) => 5 + Math.round((progressionLevel - 5) * 1.6 + Math.max(0,progressionLevel-8)*1.7);
 // Combina alcance y tamaño para obtener la distancia real de ataque.
-export const attackReach = (stats) => (stats.range * stats.size) / 100;
+export const attackReach = (stats) => {
+  const extra=Math.max(0,stats.range-ATTACK_RANGE);
+  const reduction=.2 * (extra + ATTACK_RANGE * Math.expm1(-extra/ATTACK_RANGE));
+  return (stats.range-reduction)*stats.size/100;
+};
 // Convierte velocidad en un multiplicador de movimiento y animación.
 const adventureTempo = () => game.runRelics?.has('weighted_tail') ? 1 : 1.2;
 export const movementRate = (speed) => adventureTempo() * (0.85 + speed / 150);
@@ -111,6 +115,16 @@ export function statsFor(
     result[statKey] = limitStat(statKey,value);
   }
   return result;
+}
+
+export function updateHealthForMax(entity, previousMax) {
+  if (entity.hp>0) entity.hp=Math.min(entity.stats.hpMax,entity.hp+Math.max(0,entity.stats.hpMax-previousMax));
+}
+
+export function applyLiveStats(entity, stats) {
+  const previousMax=entity.stats.hpMax;
+  entity.stats=stats;
+  updateHealthForMax(entity,previousMax);
 }
 
 // La defensa absorbe una fracción del golpe: daño = ataque × 100 / (100 + defensa).

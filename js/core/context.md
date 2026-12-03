@@ -1,4 +1,4 @@
-# Pokewalk 1.0 · guía de continuidad
+# Pokewalk 1.1 · guía de continuidad
 
 ## Arranque y publicación
 
@@ -64,3 +64,15 @@ El básico sigue la dirección de la forma. El jugador puede elegir entre modifi
 Los básicos modificados usan Shoot y recurren a Charge. Ancestral mantiene Strike/Charge y Luchador mantiene Strike/Attack. Con Herencia de Tierra o Fuego, soltar antes de 300 ms hace placaje. Una carga incompleta se cancela. Las completas se liberan al soltar tras 1250 o 700 ms respectivamente.
 
 Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 25 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 25. Un impacto de líder puede quitar al jugador hasta el 60 % de sus PV máximos.
+
+## Ajustes de la 1.1
+
+El alcance conserva su fórmula anterior hasta 25 de Rango. Por encima, el rendimiento de cada punto disminuye gradualmente hasta el 80 %, antes de aplicar tamaño y multiplicador del ataque. El mínimo de Rango es 15 y el de Velocidad de ataque es 10.
+
+Una transformación calcula las estadísticas naturales con un nivel efectivo adicional. La experiencia, el nivel mostrado y los costes de subir de nivel siguen su progresión habitual. Al subir hasta nivel 16 inclusive, el crecimiento ordinario es de dos puntos en tamaño y atributos. Antes del nivel 16, la primera recompensa de mejora general también concede dos puntos. La segunda de Cambiacaras conserva su reparto normal. Ganar HP máximos recupera el mismo incremento de HP.
+
+Las evoluciones de una sola rama pueden combinar saldos de sus tipos válidos. La oferta fija el desglose de pago una sola vez, de menor saldo a mayor con desempate aleatorio. Las especies con varias evoluciones pagan cada rama con un único tipo. Las barras y la confirmación de gasto leen esos mismos criterios.
+
+Floreciente, Ígneo y Estático consumen las esencias de su elemento que hagan falta para sanar. Los sobrantes siguen su recogida normal. Al empezar con Dotado, Buscatesoros o Botín de Linoone, el primer piso garantiza equipo u objeto no baya. El icono selected marca el beneficio inicial en Colección.
+
+El Colmillo de Mamoswine inmoviliza y protege durante el giro y mantiene la invulnerabilidad 100 ms después. Los líderes pueden esquivar o acortar distancia mediante dash desde reposo o marcha. Su recarga pasa de 10 a 5 y 3 s en los pisos acumulados 25 y 39 de la aventura. Tras un dash de aproximación esperan al menos 200 ms antes de atacar.

@@ -128,6 +128,7 @@ async function nextLevel() {
         choiceIndex < (state.held.has('facechanger') ? 2 : 1);
         choiceIndex++
       ) {
+        state.extraChoice = choiceIndex > 0;
         const options = rewardOptions(state.row, state.balances, state.essence);
         if (choiceIndex && !options.length) {
           state = projectReward(state, {
@@ -408,7 +409,7 @@ function frame(timestamp) {
 export async function startGame({
   root = document.querySelector('#game-root') || document.body,
 } = {}) {
-  document.title = 'Pokewalk 1.0';
+  document.title = 'Pokewalk 1.1';
   root.__pokeWalkCleanup?.();
   resetGameState();
   resetClock();

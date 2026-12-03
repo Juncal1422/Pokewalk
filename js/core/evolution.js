@@ -1,12 +1,22 @@
-// Redondea hacia arriba para que el cobro y las barras usen el mismo número entero.
 export const evolutionCost = rule => Math.ceil(rule.amount*13/10);
 
-// Si dos tipos pueden pagar el coste, preferimos el asociado a la forma
-// actual y después el de mayor saldo. Una evolución consume un solo tipo.
-export function evolutionPayment(rule, balances, preferredEssence) {
-  // Todos los tipos pagan el mismo importe, calculado una sola vez por oferta.
-  const cost = evolutionCost(rule);
-  const types = rule.essences.filter(type => (balances[type] || 0) >= cost);
-  types.sort((firstType,secondType) => Number(secondType === preferredEssence) - Number(firstType === preferredEssence) || balances[secondType] - balances[firstType]);
-  return types.length ? { type: types[0], amount: cost } : null;
+// Una evolución ramificada se paga con un único tipo permitido por esa rama.
+export function evolutionPayment(rule, balances, preferredEssence, branched=false) {
+  const amount=evolutionCost(rule);
+  const pools=rule.essences.map(type=>({type, count:balances[type]??0, tie:Math.random()}))
+    .filter(pool=>pool.count>0);
+  if (branched) {
+    const pool=pools.filter(p=>p.count>=amount).sort((a,b)=>
+      Number(b.type===preferredEssence)-Number(a.type===preferredEssence) || b.count-a.count)[0];
+    return pool ? {type:pool.type,amount,parts:[{type:pool.type,amount}]} : null;
+  }
+  let remaining=amount;
+  const parts=[];
+  for (const pool of pools.sort((a,b)=>a.count-b.count || a.tie-b.tie)) {
+    const used=Math.min(remaining,pool.count);
+    parts.push({type:pool.type,amount:used});
+    remaining-=used;
+    if (!remaining) return {type:parts.at(-1).type,amount,parts};
+  }
+  return null;
 }
