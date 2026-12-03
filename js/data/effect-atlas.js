@@ -143,10 +143,11 @@ export const effectSheets = {
   fire_core_orb_impact: {"x": 0, "y": 4056, "width": 120, "height": 104, "columns": 15, "rows": 1, "offsetX": 0, "offsetY": 0},
   ice_spike_impact: {"x": 1800, "y": 4056, "width": 32, "height": 32, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
   musical: {"x": 0, "y": 4160, "width": 88, "height": 72, "columns": 21, "rows": 1, "offsetX": 0, "offsetY": 0},
-  spiked: {"x": 1848, "y": 4160, "width": 56, "height": 56, "columns": 20, "rows": 1, "offsetX": 0, "offsetY": 0},
+  spiked: {"x": 1848, "y": 4160, "width": 56, "height": 56, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
   swift_star: {"x": 2968, "y": 4160, "width": 48, "height": 32, "columns": 1, "rows": 8, "offsetX": 0, "offsetY": 0},
   swift_star_pieces: {"x": 0, "y": 4416, "width": 16, "height": 16, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
   triple_punch: {"x": 64, "y": 4416, "width": 48, "height": 48, "columns": 3, "rows": 8, "offsetX": 0, "offsetY": 0},
   watergun_impact: {"x": 208, "y": 4416, "width": 24, "height": 24, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
   x_scissor: {"x": 304, "y": 4416, "width": 96, "height": 80, "columns": 21, "rows": 1, "offsetX": 0, "offsetY": 0},
+  rock_throw_impact: {"x": 2072, "y": 4160, "width": 48, "height": 48, "columns": 7, "rows": 1, "offsetX": 0, "offsetY": 0},
 };

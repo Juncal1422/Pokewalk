@@ -56,6 +56,8 @@ export function attachInventory(root) {
         const iconImage = new Image();
         iconImage.src = assetUrl('../../' + entry.image, import.meta.url).href;
         iconImage.alt = entry.name;
+        if (selector === '#species-benefit-panel' && game.player && entry.alternate?.types &&
+            !benefitAttack(game.player,entry.id)?.kind) iconImage.classList.add('inactive-affinity');
         if (selector === '#equipment-panel') {
           iconImage.style.gridColumn = String(1 + index%25);
           iconImage.style.gridRow = String(3 - Math.floor(index/25));

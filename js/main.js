@@ -379,7 +379,7 @@ function frame(timestamp) {
       if (kind && game.portal?.kind !== kind) placePortal(x, y, kind);
       const portal = game.portal;
       if (portal) {
-        const inside = portal.x === x && portal.y === y;
+        const inside = !(player.dash?.until > simulationTime) && portal.x === x && portal.y === y;
         if (inside && !portal.entered) {
           if (portal.kind === 'objective') {
             pickupEffect(player, 'boost');

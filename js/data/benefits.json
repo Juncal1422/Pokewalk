@@ -323,7 +323,7 @@
   {
     "id": "seer",
     "name": "Oráculo",
-    "description": "{slot} Consume 1 PV. Tras 0,5 s, ganas +50 de ataque, velocidad de ataque y velocidad durante 10 s. {cooldown}",
+    "description": "{slot} Consume el 25% de tus HP máximos. Tras 0,5 s, ganas +50 de ataque, velocidad de ataque y velocidad durante 10 s. {cooldown}",
     "amount": 90,
     "active": true,
     "slot": "q",
@@ -571,10 +571,40 @@
     "slot": "q"
   },
   {
+    "id": "flaming",
+    "alternate": {
+      "kind": "fire_area",
+      "range": 1,
+      "types": ["fire"],
+      "area": true
+    },
+    "name": "Ardiente",
+    "description": "Permite al pokémon caminar sobre lava y otorga resistencia al tipo Fuego.",
+    "image": "assets/benefits/flaming.png",
+    "rules": {
+      "lavaWalk": 1
+    },
+    "active": false,
+    "pokemon": [
+      "Rapidash",
+      "Vulpix",
+      "Ninetales",
+      "Moltres",
+      "Slugma",
+      "Magcargo"
+    ],
+    "stats": {},
+    "excludes": ["wooden"],
+    "affinity": {
+      "fire": 0.5
+    }
+  },
+  {
     "id": "acuatic",
     "name": "Acuático",
-    "description": "Permite nadar con cualquier forma.",
+    "description": "Permite al pokémon nadar y otorga resistencia al tipo Agua.",
     "image": "assets/benefits/acuatic.png",
+    "affinity": {"water": 0.5},
     "active": false,
     "amount": 0,
     "pokemon": [
@@ -1021,36 +1051,6 @@
     "pokemon": ["Kingdra", "Lugia", "Kyogre"],
     "slot": "e",
     "amount": 45
-  },
-  {
-    "id": "flaming",
-    "alternate": {
-      "kind": "fire_area",
-      "range": 1,
-      "types": ["fire"],
-      "area": true
-    },
-    "name": "Ardiente",
-    "description": "Resistes el daño de Fuego.",
-    "image": "assets/benefits/flaming.png",
-    "rules": {
-      "fireAttack": 1
-    },
-    "active": false,
-    "pokemon": [
-      "Rapidash",
-      "Vulpix",
-      "Ninetales",
-      "Moltres",
-      "Slugma",
-      "Magcargo"
-    ],
-    "stats": {},
-    "excludes": ["wooden"],
-    "affinity": {
-      "fire": 0.5
-    },
-    "attackType": "fire"
   },
   {
     "id": "sibyl",

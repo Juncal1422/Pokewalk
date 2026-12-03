@@ -199,6 +199,18 @@ function speciesPage(row,back){
 function catalogCard(id,record,action){
   if(!record)return element('p',id);
   const card=button(record.name,action??(()=>{}));card.prepend(icon(record.image.replace('assets/','')));
+  if (game.benefits.get(id)===record && (record.alternate || record.basicAttack || record.element || record.attackType)) {
+    const colors={normal:'#bbb8a6',fairy:'#ef9bd3',fire:'#ff793c',water:'#509aff',grass:'#78c950',
+      electric:'#f6d63c',ice:'#83dcdf',ground:'#dfbb6d',rock:'#c4ad59',steel:'#acb9cf',
+      psychic:'#fb6999',fighting:'#ce5450',flying:'#ad9afa'};
+    const types=record.alternate?.types;
+    const star=element('span','★');
+    star.className='attack-star';
+    const palette=types?.map(type=>colors[type]) ?? ['#ff6868','#ffce46','#62d891','#70a9ff','#cd85ff'];
+    star.style.backgroundImage='linear-gradient(110deg,'+(palette.length===1 ? [palette[0],palette[0]] : palette).join(',')+')';
+    star.title=types?.length ? 'Ataque con afinidad de tipo' : 'Ataque disponible con cualquier tipo';
+    card.classList.add('has-attack-star');card.append(star);
+  }
   card.title=record.description;
   return card;
 }

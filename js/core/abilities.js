@@ -75,6 +75,7 @@ export function pickupEffect(player, kind) {
 export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
   const simulationTime = gameTime();
   for (const visualEffect of game.effects) {
+    if (visualEffect.kind==='spineCollision') continue;
     const sheet = effectSheets[visualEffect.kind];
     const progress = Math.max(
       0,
@@ -310,6 +311,7 @@ function machinerySite(owner) {
 }
 
 export function paralyze(target, ms) {
+  if (target.dash?.until > gameTime()) return;
   target.shockUntil = gameTime() + ms;
   target.paralyzedUntil = Math.max(
     target.paralyzedUntil ?? 0,
@@ -329,7 +331,7 @@ function utilityCast(id, owner, destination) {
   }
   if (id === 'royalty') {
     for (const target of game.entities) {
-      if (!target.hp || target.ally || target.isPlayer === owner.isPlayer)
+      if (!target.hp || target.dash?.until > gameTime() || target.ally || target.isPlayer === owner.isPlayer)
         continue;
       if (
         Math.hypot(owner.x - target.x, owner.y - target.y) <=
@@ -548,8 +550,9 @@ export function useActive(slot) {
   if (!payEssences(player, benefitId))
     return showToast('PV completos o esencias insuficientes');
   if (benefitId === 'seer') {
-    if (player.hp <= 1) return showToast('Necesitas más de 1 PV');
-    player.hp--;
+    const cost=Math.ceil(player.stats.hpMax/4);
+    if (player.hp <= cost) return showToast('PV insuficientes para Oráculo');
+    player.hp -= cost;
   }
   // La reducción de cada fuente se multiplica una vez, al iniciar la recarga de esta tecla.
   const duration = cooldownDuration(benefit.amount);
@@ -580,7 +583,7 @@ const projectileSpeeds = {
   fire_spike: 25 / (520 / 1.5),
   rock_throw: 0.10,
   flare: 0.12,
-  spiked: 32 / (1360 / 1.5),
+  spineCollision: 32 / (1360 / 1.5),
 };
 
 function setProjectileTravel(projectile, owner) {
@@ -755,8 +758,10 @@ export function attackTint(element) {
 }
 // Crea ocho proyectiles equidistantes cuyo daño depende de la defensa al recibir el crítico.
 export function releaseSpines(owner) {
+  effect('spiked',owner.x,owner.y,200).follow=owner;
   for (let directionIndex = 0; directionIndex < 8; directionIndex++) {
-    const projectile = effect('spiked', owner.x, owner.y, 680, directionIndex);
+    const projectile = {kind:'spineCollision',start:gameTime(),dir:directionIndex,x:owner.x,y:owner.y};
+    game.effects.push(projectile);
     Object.assign(projectile, {
       owner,
       originX: owner.x,
@@ -817,6 +822,7 @@ function spin(owner, activeCast, elapsed) {
 
 // El retroceso recorre pasos cortos y se detiene ante paredes o cuerpos.
 export function knockback(owner, target, steps) {
+  if (target.dash?.until > gameTime()) return;
   const dx = target.x - owner.x,
     dy = target.y - owner.y,
     length = Math.hypot(dx, dy) || 1;
@@ -857,7 +863,7 @@ export function launchWeapon(owner, kind, move = null) {
     owner.boneInFlight = projectile;
     projectile.hit = new Set();
   }
-  if (kind === 'fire_spike') {
+  if (kind === 'fire_spike' || kind === 'swift_star') {
     projectile.hit = new Set();
     projectile.attackTint = null;
   }
@@ -892,7 +898,7 @@ function advanceBone(fx, fraction, now) {
       target.isPlayer === owner.isPlayer ||
       target.ally ||
       !target.hp ||
-      fx.hit.has(target)
+      fx.hit.has(target) || target.dash?.until > now
     )
       continue;
     const along = length
@@ -965,7 +971,7 @@ export function featherStun(owner) {
   const now = gameTime();
   for (const target of game.entities) {
     if (
-      !target.hp ||
+      !target.hp || target.dash?.until > now ||
       target.ally ||
       target.isPlayer === owner.isPlayer ||
       Math.hypot(target.x - owner.x, target.y - owner.y) >
@@ -1164,7 +1170,7 @@ export function updateWildAbility(wild) {
   let activeCast = wild.abilityCast;
   if (!activeCast) {
     if (
-      (benefitId === 'seer' && wild.hp <= 1) ||
+      (benefitId === 'seer' && wild.hp <= Math.ceil(wild.stats.hpMax/4)) ||
       wild.bossResponse || wild.warning?.preparing || simulationTime < (wild.reactAfter ?? 0) ||
       wild.sidestep ||
       simulationTime < (wild.abilityReadyAt ?? 0) ||
@@ -1235,7 +1241,8 @@ export function updateWildAbility(wild) {
     } else if (benefitId === 'gunpowder_core') {
       blast(wild);
     } else if (benefitId === 'seer') {
-      wild.hp = Math.max(1, wild.hp - 1);
+      if (wild.hp <= Math.ceil(wild.stats.hpMax/4)) { wild.abilityCast=null; finishCastAnimation(wild); return true; }
+      wild.hp -= Math.ceil(wild.stats.hpMax/4);
       wild.unbuffedStats = { ...wild.stats };
       for (const key of ['attack', 'speed', 'attackSpeed'])
         wild.stats[key] += 50;
@@ -1399,7 +1406,7 @@ export function tickAbilities() {
         if (
           !target.hp ||
           target.ally ||
-          target.isPlayer === visualEffect.owner.isPlayer ||
+          target.isPlayer === visualEffect.owner.isPlayer || target.dash?.until > simulationTime ||
           visualEffect.hit.has(target)
         )
           continue;
@@ -1426,7 +1433,7 @@ export function tickAbilities() {
     if (
       visualEffect.weapon ||
       visualEffect.kind === 'flare' ||
-      visualEffect.kind === 'spiked'
+      visualEffect.kind === 'spineCollision'
     ) {
       const [deltaX, deltaY] = DIR_VEC[visualEffect.dir],
         directionLength = Math.hypot(deltaX, deltaY);
@@ -1441,7 +1448,7 @@ export function tickAbilities() {
         nearestDistance = Infinity;
       for (const enemy of game.entities) {
         if (
-          visualEffect.hit?.has(enemy) ||
+          enemy.dash?.until > simulationTime || visualEffect.hit?.has(enemy) ||
           (visualEffect.weapon
             ? visualEffect.owner.isPlayer ? enemy.isPlayer || enemy.ally : enemy !== (visualEffect.owner.prey ?? game.player)
             : enemy.ally || enemy.isPlayer === visualEffect.owner.isPlayer) ||
@@ -1495,7 +1502,7 @@ export function tickAbilities() {
         if (visualEffect.weapon && Math.random() < dodgeChance(closestTarget)) {
           closestTarget.missUntil = simulationTime + 750;
           playSound('miss');
-          if (visualEffect.kind === 'fire_spike') return lifetimeFraction < 1;
+          if (visualEffect.hit) return lifetimeFraction < 1;
           visualEffect.finishedImpact = true;
           return !effectSheets[visualEffect.kind+'_impact'] && visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
         }
@@ -1524,7 +1531,7 @@ export function tickAbilities() {
             visualEffect.kind === 'rock_throw' ? 20 : 10,
           );
         }
-        if (visualEffect.kind === 'fire_spike') return lifetimeFraction < 1;
+        if (visualEffect.hit) return lifetimeFraction < 1;
         visualEffect.finishedImpact = true;
         return !effectSheets[visualEffect.kind+'_impact'] && visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
       }

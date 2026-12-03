@@ -20,7 +20,11 @@ export function benefitAttack(owner, id) {
   }
   const spec = benefit?.alternate;
   if (spec && (!spec.holdMs || owner.isPlayer)) {
-    const element = spec.element ?? types.find(type => spec.types.includes(type));
+    const addedTypes = [...(combatBenefits(owner) ?? [])].map(other=>{
+      const donor=game.benefits.get(other);
+      return donor?.element ?? donor?.attackType;
+    });
+    const element = spec.element ?? [...types,...addedTypes].find(type => spec.types.includes(type));
     if (element) return {...spec, id, element};
   }
   if (benefit?.basicAttack)

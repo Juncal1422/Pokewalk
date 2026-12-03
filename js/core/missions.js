@@ -55,7 +55,7 @@ export function newMission(
   const floors =
     type === 'leader'
       ? 1
-      : between(biome.level, floorCaps[capType][biome.level - 1]);
+      : between(number <= 8 ? Math.min(5, biome.level) : biome.level, Math.min(number <= 8 ? 5 : Infinity, floorCaps[capType][biome.level - 1]));
   const levelBand = encounterBand(number);
   const leaders = type === 'leader' ? biomeLeaderList(biome) : [];
   const specialLeaders = leaders.filter(entry => entry.relicId && entry.available &&

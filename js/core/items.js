@@ -134,7 +134,7 @@ function collectEssence(player,drop,type,units){
 
 // Resuelve las recogidas por contacto o alcance y aplica sus efectos antes de retirar el objeto.
 export function collectItems(player, strike = null) {
-  if (!player.hp) return;
+  if (!player.hp || player.dash?.until > gameTime()) return;
   if (!game.drops.length) return;
   const initialCount = game.drops.length;
   const remaining = game.drops.filter(drop => {

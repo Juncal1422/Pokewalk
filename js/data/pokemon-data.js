@@ -60,6 +60,7 @@ async function fetchAnimation(baseUrl, animations, candidates, images) {
       }));
       const image=await images.get(imageName);
       return {
+        sourceAction: imageName,
         img: image,
         // HitFrame indica en qué fotograma conecta el golpe de esta hoja.
         hitFrame: parseInt(node.getElementsByTagName('HitFrame')[0]?.textContent, 10),

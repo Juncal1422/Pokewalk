@@ -536,3 +536,7 @@
   background: #14233b;
   border: 1px solid #718bb5;
 }
+
+.has-attack-star {position:relative}
+.has-attack-star .attack-star {position:absolute;top:1px;right:2px;font: bold 14px sans-serif;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #111);pointer-events:none}
+#species-benefit-panel .inactive-affinity {filter:saturate(.4)}

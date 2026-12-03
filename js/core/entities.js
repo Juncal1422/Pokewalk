@@ -99,7 +99,7 @@ export function bodyRadius(entity) {
 function terrainFree(entity, x, y) {
   const radius = bodyRadius(entity);
   const species = game.pokemon.get(entity.dex);
-  const canCrossTerrain = !entity.ally && !game.bossArena && ['water','void','lava'].includes(game.currentBiome.terrain) && game.currentBiome.canCross.some(skill => (species[skill] || (skill === "swim" && entity.isPlayer && game.currentBiome.terrain === "water" && game.held.has("acuatic"))));
+  const canCrossTerrain = !entity.ally && !game.bossArena && ['water','void','lava'].includes(game.currentBiome.terrain) && game.currentBiome.canCross.some(skill => (species[skill] || (skill === 'lavawalk' && game.currentBiome.terrain === 'lava' && actorRule(entity,'lavaWalk')) || (skill === "swim" && entity.isPlayer && game.currentBiome.terrain === "water" && game.held.has("acuatic"))));
   return groundFree(x, y, radius, canCrossTerrain || !!combatBenefits(entity)?.has('levitating'));
 }
 
@@ -124,11 +124,11 @@ export function canMove(entity, x, y) {
 }
 
 // Prepara un solo impacto pendiente y selecciona la animación para el arma equipada.
-export function triggerAttack(attacker) {
+export function triggerAttack(attacker, moveOverride=null) {
   if (!['Idle','Walk'].includes(attacker.state)) return;
   if (attacker.dash?.until > gameTime() || attacker.frozenUntil>gameTime() || attacker.rockUntil>gameTime() || attacker.paralyzedUntil>gameTime() || attacker.hp === 0 || (attacker.isPlayer && game.cast)) return;
   if(attacker.boneInFlight || gameTime() < (attacker.nextAttackAt ?? 0))return false;
-  const move = attacker.plannedAttack ?? chooseBasic(attacker);
+  const move = moveOverride ?? attacker.plannedAttack ?? chooseBasic(attacker);
   attacker.plannedAttack = null;
   attacker.basicMove = move;
   if (move.holdMs) {
@@ -145,7 +145,7 @@ export function triggerAttack(attacker) {
   const action = move.kind ? (move.area || move.contact ? 'Strike' : 'Shoot')
     : ['peck','shadow_tag'].includes(attacker.relicWeapon) ? 'Charge'
     : attacker.relicWeapon === 'double_fang' ? 'Attack' : attacker.relicWeapon ? 'Shoot' : null;
-  attacker.attackAnimation = attacker.anims[action] ?? weapon?.spriteanimations.map(name => attacker.anims[name]).find(Boolean) ?? attacker.anims.Attack;
+  attacker.attackAnimation = attacker.anims[action] ?? weapon?.spriteanimations.filter(name => !(move.id === 'ancient' && name === 'Strike' && attacker.anims.Strike?.sourceAction === 'Attack')).map(name => attacker.anims[name]).find(Boolean) ?? attacker.anims.Attack;
   attacker.strikesDone = 0;
   const animation = attacker.attackAnimation;
   const frames = Array.from({length: animation.frames}, (_, frame) => animation.durs[frame] || 8);
@@ -279,7 +279,7 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
     }
   }
   let damage = Math.min(target.hp, Math.max(1, Math.round(incomingDamage)));
-  if (ability && attacker.boss && target.isPlayer) damage = Math.min(damage, Math.floor(target.stats.hpMax / 2));
+  if (attacker.boss && target.isPlayer) damage = Math.min(damage, Math.floor(target.stats.hpMax * .6));
   if (!damage) return;
   const previousHP=target.hp;
   target.hp = Math.max(0, previousHP - damage);
@@ -468,7 +468,10 @@ export function releaseHeldAttack(owner, cancel=false) {
   const valid=owner.hp && !game.changingLevel && !game.cast && ['Idle','Walk','Charge'].includes(owner.state)
     && !(owner.paralyzedUntil>gameTime() || owner.frozenUntil>gameTime() || owner.dash?.until>gameTime());
   if (owner.state==='Charge' && !game.cast) setState(owner,'Idle');
-  if (cancel || !valid || gameTime()-held.start<held.move.holdMs) return;
+  if (cancel || !valid) return;
+  const elapsed=gameTime()-held.start;
+  if (elapsed<300) { triggerAttack(owner,{range:1,tackle:true}); return; }
+  if (elapsed<held.move.holdMs) return;
   owner.basicMove=held.move;
   owner.relicWeapon=null;
   owner.strikesDone=0;
