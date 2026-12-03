@@ -336,7 +336,7 @@
     "image": "assets/items/apricorn_black.png",
     "stats": {
       "size": 5,
-      "attack": 5
+      "attack": 20
     },
     "frameColor": "black"
   },
@@ -346,7 +346,7 @@
     "image": "assets/items/apricorn_blue.png",
     "stats": {
       "size": 5,
-      "defense": 5
+      "defense": 20
     },
     "frameColor": "blue"
   },
@@ -356,7 +356,7 @@
     "image": "assets/items/apricorn_green.png",
     "stats": {
       "size": 5,
-      "hpMax": 10
+      "hpMax": 25
     },
     "frameColor": "green"
   },
@@ -366,7 +366,7 @@
     "image": "assets/items/apricorn_pink.png",
     "stats": {
       "size": 5,
-      "range": 5
+      "range": 20
     },
     "frameColor": "pink"
   },
@@ -376,7 +376,7 @@
     "image": "assets/items/apricorn_red.png",
     "stats": {
       "size": 5,
-      "critical": 5
+      "critical": 20
     },
     "frameColor": "red"
   },
@@ -386,7 +386,7 @@
     "image": "assets/items/apricorn_yellow.png",
     "stats": {
       "size": 5,
-      "speed": 5
+      "speed": 20
     },
     "frameColor": "yellow"
   },
@@ -396,7 +396,7 @@
     "image": "assets/items/apricorn_white.png",
     "stats": {
       "size": 5,
-      "attackSpeed": 5
+      "attackSpeed": 20
     },
     "frameColor": "white"
   },
