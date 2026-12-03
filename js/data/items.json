@@ -551,7 +551,7 @@
     "description": "Los enemigos te persiguen al entrar en cada piso.",
     "image": "assets/items/aromatizer.png",
     "stats": {},
-    "spriteFilter": "sepia(.6) hue-rotate(285deg) saturate(2)",
+    "spriteFilter": "url(#pokewalk-aroma)",
     "rules": {
       "floorAggro": 1
     }

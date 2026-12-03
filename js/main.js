@@ -33,6 +33,11 @@ import { game, resetGameState } from './core/state.js';
 
 const EMBEDDED_APP = `
   <div id="poke-walk-app">
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+      <filter id="pokewalk-aroma" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".9 0 0 0 .1  0 .9 0 0 .052  0 0 .9 0 .074  0 0 0 1 0"/>
+      </filter>
+    </svg>
     <div id="dungeon-viewport"><canvas id="dungeon-canvas" tabindex="0" aria-label="Mazmorra de PokeWalk" width="1750" height="800"></canvas><div id="dungeon-notice" role="status" hidden></div></div>
     <aside id="nearby-loot-panel" hidden aria-live="polite"></aside>
     <aside id="floor-pokemon-panel" aria-label="Pokémon del piso"><ul></ul></aside>
