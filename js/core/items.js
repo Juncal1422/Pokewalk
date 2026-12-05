@@ -4,7 +4,7 @@ import { assetUrl } from './asset-url.js';
 import { showWorldNotice } from './world-notices.js';
 import {discover,checkpoint,unlockRelic,checkRelicThresholds} from './collection.js';
 import {playSound} from './audio.js';
-import { applyLiveStats, updateHealthForMax } from './stats.js';
+import { limitStat, applyLiveStats, updateHealthForMax } from './stats.js';
 import { levelUp } from './experience.js';
 import { effect, pickupEffect } from './abilities.js';
 import { gameTime } from './clock.js';
@@ -20,10 +20,21 @@ export function dropItem(id,site) {
   playSound('itemGift');
 }
 
+export function applyTotem(enemy,key) {
+  if (enemy.ally || enemy.isPlayer) return;
+  for (const stats of [enemy.stats,enemy.unbuffedStats].filter(Boolean))
+    stats[key]=limitStat(key,stats[key]-15);
+  if (key==='hpMax') enemy.hp=Math.min(enemy.hp,enemy.stats.hpMax);
+}
+
+function repeatable(id) {
+  return id.startsWith('totem_') || id.startsWith('boost_');
+}
+
 // Selecciona equipo aún disponible y el suelo libre más cercano al origen.
 export function dropNewItem(origin) {
   const available=Object.keys(game.items).filter(id=>!game.items[id].consumable && !game.items[id].healFraction && !game.items[id].objective &&
-    !game.inventory.has(id) && !game.drops.some(drop=>drop.id===id) && !(id==='revive' && game.reviveSpent) &&
+    (repeatable(id) || !game.inventory.has(id)) && !game.drops.some(drop=>drop.id===id) &&
     !(game.items[id].oncePerMission && game.mission.candyPlaced));
   const id=available[Math.floor(Math.random()*available.length)]??'berry_sitrus';
   const sites=[];
@@ -83,22 +94,22 @@ export function spawnFloorItems() {
   }
   const berryChance=.5+rule('berryChance');
   if (sites.length && Math.random()<berryChance){
-    const revive=!game.reviveSpent && !game.inventory.has('revive') && Math.random()<rule('reviveBerry');
+    const revive=!game.inventory.has('revive') && Math.random()<rule('reviveBerry');
     place(revive ? 'revive' : randomBerry(berryChance));
   }
   const extraRevive = rule('reviveChance');
-  if (extraRevive && sites.length && !game.reviveSpent && !game.inventory.has('revive') &&
+  if (extraRevive && sites.length && !game.inventory.has('revive') &&
       !game.drops.some(drop=>drop.id==='revive') && mission.itemsPlaced < 3 && Math.random()<extraRevive) {
     place('revive');
     mission.itemsPlaced++;
   }
   const available = Object.keys(game.items).filter(itemId => {
     const item=game.items[itemId];
-    return !(itemId==='revive' && (game.reviveSpent || game.drops.some(drop=>drop.id==='revive'))) && (item.consumable || game.inventory.size < 75) && !item.berry && !item.objective && !game.inventory.has(itemId) && !(item.oncePerMission && mission.candyPlaced);
+    return !(itemId==='revive' && (game.drops.some(drop=>drop.id==='revive'))) && (item.consumable || game.inventory.size < 75) && !item.berry && !item.objective && (repeatable(itemId) || !game.inventory.has(itemId)) && !(item.oncePerMission && mission.candyPlaced);
   });
   const guaranteed = game.floor === 1 && mission.number === 1 && !game.chronicle?.missions.length &&
     ['gifted','treasure_finder','linoone_loot'].some(id=>game.held.has(id));
-  if (sites.length && available.length && mission.itemsPlaced < 3 && (guaranteed || Math.random() < .10 + rule('itemChance'))) {
+  if (sites.length && available.length && mission.itemsPlaced < 3 && (guaranteed || Math.random() < .10 + (game.currentBiome.itemChanceBonus??0) + rule('itemChance'))) {
     const itemId=available[Math.floor(Math.random() * available.length)];
     place(itemId);
     if (game.items[itemId].oncePerMission) mission.candyPlaced=true;
@@ -111,6 +122,7 @@ export function spawnFloorItems() {
 
 // La Semilla crece sólo con las nuevas recogidas que disparan Brote acuático.
 function collectEssence(player,drop,type,units){
+  if (type==='electric' && game.runRelics?.has('depleted_battery')) pickupEffect(player,'charge');
   const candy = 'candy_'+(type==='fighting'?'fight':type);
   let quantity=units*(game.inventory.has(candy)?2:1);
   if(['grass','water','fire'].includes(type))quantity*=rule('tropicalEssence')||1;
@@ -159,8 +171,8 @@ export function collectItems(player, strike = null) {
       return false;
     }
     const item = game.items[drop.id];
-    if (!item.consumable && game.inventory.size >= 75 && !game.inventory.has(drop.id)) return true;
-    if (!item.consumable && game.inventory.has(drop.id)) return false;
+    if (!item.consumable && game.inventory.size >= 75) return true;
+    if (!item.consumable && !repeatable(drop.id) && game.inventory.has(drop.id)) return false;
     const bonuses = { ...player.bonuses };
     for (const [key, delta] of Object.entries(item.stats)) bonuses[key] = (bonuses[key]??0) + delta;
     if (item.thresholdStat) {
@@ -195,9 +207,14 @@ export function collectItems(player, strike = null) {
     }
     if (drop.id==='shiny_elixir') applyShinyAppearance(player);
     if (drop.id==='rarecandy') { game.xp=0; levelUp(); }
-    if (item.doubleEssences) {
-      const mostAbundantTypes = Object.keys(game.essences).sort((firstType,secondType)=>game.essences[secondType]-game.essences[firstType]).slice(0,item.doubleEssences);
-      for (const type of mostAbundantTypes) game.essences[type]*=2;
+    if (item.essenceMultiplier) {
+      for (const type of Object.keys(game.essences)) game.essences[type]*=item.essenceMultiplier;
+      player.hp=player.stats.hpMax;
+    }
+    if (item.wildPenalty) for (const enemy of game.entities) applyTotem(enemy,item.wildPenalty);
+    if (drop.id==='pearl') {
+      game.collection.emblems+=10;
+      game.mission.reward+=2;
     }
     if (item.essence) player.hp = Math.min(player.stats.hpMax,player.hp+(game.essences[item.essence]??0));
     refreshEssenceAttack();

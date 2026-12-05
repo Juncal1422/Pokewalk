@@ -1,4 +1,4 @@
-# Pokewalk 1.1 · guía de continuidad
+# Pokewalk 1.2 · guía de continuidad
 
 ## Arranque y publicación
 
@@ -25,7 +25,7 @@ Antes de publicar, parte del último commit remoto, conserva las ediciones manua
 | `forms` | Formas adoptadas en aventuras. Son independientes de los encuentros de la Pokédex. |
 | `items`, `discover` | Una recogida efectiva, incluidos los consumibles, descubre el objeto permanentemente. |
 | `benefits` | Beneficios conocidos por transformación y disponibles para comprar en el gremio. |
-| `starterBenefits`, `starterBenefit` | Cada compra cuesta 20 emblemas, abre la ficha de colección y permite equipar ese beneficio al inicio de una aventura. |
+| `starterBenefits`, `starterBenefit` | Cada compra ordinaria cuesta 20 emblemas, abre la ficha de colección y permite equipar ese beneficio al inicio de una aventura. |
 | `relics`, `unreadRelics`, `enabled` | Reliquias ganadas, novedades pendientes de lectura y selección para la próxima aventura. |
 | `checkRelicThresholds`, `unlockRelic` | Comprueban velocidad, nivel y esencias o registran premios por inicio, curación, cambio de color y objetos perdidos. Cada premio se añade una sola vez. |
 | `settleMission`, `checkpoint` | Registran pagos, resultado, instantánea y permisos permanentes. Los seis objetos perdidos conservan su correspondencia individual al ganar. |
@@ -63,7 +63,7 @@ El básico sigue la dirección de la forma. El jugador puede elegir entre modifi
 
 Los básicos modificados usan Shoot y recurren a Charge. Ancestral mantiene Strike/Charge y Luchador mantiene Strike/Attack. Con Herencia de Tierra o Fuego, soltar antes de 300 ms hace placaje. Una carga incompleta se cancela. Las completas se liberan al soltar tras 1250 o 700 ms respectivamente.
 
-Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 25 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 25. Un impacto de líder puede quitar al jugador hasta el 60 % de sus PV máximos.
+Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 25 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 25. Un básico salvaje puede quitar hasta el 65 % de los HP máximos y uno de líder hasta el 75 %. Las activas tienen un tope del 80 %. El rescate también protege al aliado y respeta el máximo del jugador.
 
 ## Ajustes de la 1.1
 
@@ -76,3 +76,13 @@ Las evoluciones de una sola rama pueden combinar saldos de sus tipos válidos. L
 Floreciente, Ígneo y Estático consumen las esencias de su elemento que hagan falta para sanar. Los sobrantes siguen su recogida normal. Al empezar con Dotado, Buscatesoros o Botín de Linoone, el primer piso garantiza equipo u objeto no baya. El icono selected marca el beneficio inicial en Colección.
 
 El Colmillo de Mamoswine inmoviliza y protege durante el giro y mantiene la invulnerabilidad 100 ms después. Los líderes pueden esquivar o acortar distancia mediante dash desde reposo o marcha. Su recarga pasa de 10 a 5 y 3 s en los pisos acumulados 25 y 39 de la aventura. Tras un dash de aproximación esperan al menos 200 ms antes de atacar.
+
+## Ajustes de la 1.2
+
+El mando se consulta al comienzo del fotograma. El stick izquierdo y la cruceta mueven. Los botones 0, 1, 2 y 3 activan ataque, E, Q y R respectivamente. Se conservan la pulsación y liberación de los ataques cargados.
+
+El inventario conserva copias individuales de boosts y tótems hasta 75 plazas. Los tótems afectan a los salvajes presentes y a los nuevos con los mínimos habituales. Las espadas consultan el resto del equipo para su bono secundario. El guante registra una vez cada enemigo atravesado por dash. Los discos levantan la restricción de tipo y el dorado reduce a la mitad la recarga de las tres teclas.
+
+El Huevo de Manaphy se compra directamente por 200 emblemas. Cada huevo conserva posición, daño y tamaño al colocarse. Tras dos segundos alcanza un radio de 140 al tamaño 100. La recarga inicial de tres segundos se reduce hasta uno con Velocidad de ataque. El atlas conserva sus 27 fotogramas y centra las cinco primeras celdas. La Esfera Aural y Umbrío usan impactos ligados al blanco.
+
+Los filtros del sprite y de los efectos mezclan el 50 % del color filtrado con la imagen original. El atlas editable usa magenta y las siluetas de colección siguen siendo negras.

@@ -240,29 +240,17 @@
   },
   "fitobezoar": {
     "name": "Fitobezoar",
-    "description": "Duplica tus tres esencias más abundantes y suma 2 a ataque, defensa, velocidad, velocidad de ataque y rango.",
+    "description": "Triplica todas tus esencias y regenera todos tus HP.",
     "image": "assets/items/fitobezoar.png",
-    "stats": {
-      "attack": 2,
-      "defense": 2,
-      "speed": 2,
-      "attackSpeed": 2,
-      "range": 2
-    },
-    "doubleEssences": 3
+    "stats": {},
+    "essenceMultiplier": 3
   },
   "hemobezoar": {
     "name": "Hemobezoar",
-    "description": "Duplica todas tus esencias y suma 2 a ataque, defensa, velocidad, velocidad de ataque y rango.",
+    "description": "Duplica todas tus esencias y regenera todos tus HP.",
     "image": "assets/items/hemobezoar.png",
-    "stats": {
-      "attack": 2,
-      "defense": 2,
-      "speed": 2,
-      "attackSpeed": 2,
-      "range": 2
-    },
-    "doubleEssences": 17
+    "stats": {},
+    "essenceMultiplier": 2
   },
   "drill": {
     "name": "Taladro",
@@ -275,8 +263,8 @@
   },
   "golden_disk": {
     "name": "Disco Dorado",
-    "description": "Reduce las recargas un 25 por ciento.",
-    "image": "assets/items/golden_disc.png",
+    "description": "Puedes utilizar todos los ataques alternativos independientemente de las limitaciones por tipo. Reduce a la mitad la recarga de las activas Q, E y R.",
+    "image": "assets/items/disc_golden.png",
     "stats": {}
   },
   "kings_rock": {
@@ -326,7 +314,7 @@
   },
   "revive": {
     "name": "Revivir",
-    "description": "Una vez por aventura, recupera el 20 por ciento de los PV al caer y gana invulnerabilidad.",
+    "description": "Al caer, se consume para recuperar el 20 por ciento de los HP máximos y ganar invulnerabilidad. Puede volver a aparecer.",
     "image": "assets/items/revive.png",
     "stats": {}
   },
@@ -525,7 +513,10 @@
     "stats": {
       "defense": 10
     },
-    "typeDefense": ["water", "dark"]
+    "typeDefense": [
+      "water",
+      "dark"
+    ]
   },
   "scope_lens": {
     "name": "Lentes de aumento",
@@ -571,5 +562,104 @@
       "block": 50
     },
     "spriteFilter": "grayscale(.9) contrast(1.5)"
+  },
+  "disc": {
+    "name": "Disco",
+    "description": "Puedes utilizar todos los ataques alternativos independientemente de las limitaciones por tipo.",
+    "image": "assets/items/disc.png",
+    "stats": {}
+  },
+  "glove": {
+    "name": "Guante",
+    "description": "Al atravesar un enemigo con el dash, infliges la mitad de tu daño de ataque como daño de tipo Normal.",
+    "image": "assets/items/glove.png",
+    "stats": {}
+  },
+  "pearl": {
+    "name": "Perla",
+    "description": "Ganas 10 emblemas. Cada misión exitosa concede 2 emblemas adicionales.",
+    "image": "assets/items/pearl.png",
+    "stats": {}
+  },
+  "sword_black": {
+    "name": "Espada Negra",
+    "description": "{stats} +5 Velocidad por cada otra espada.",
+    "image": "assets/items/sword_black.png",
+    "stats": {
+      "attack": 10
+    },
+    "swordStat": "speed",
+    "swordBonus": 5
+  },
+  "sword_blue": {
+    "name": "Espada Azul",
+    "description": "{stats} +5 Defensa por cada otra espada.",
+    "image": "assets/items/sword_blue.png",
+    "stats": {
+      "attack": 10
+    },
+    "swordStat": "defense",
+    "swordBonus": 5
+  },
+  "sword_green": {
+    "name": "Espada Verde",
+    "description": "{stats} +5 HP máximos por cada otra espada.",
+    "image": "assets/items/sword_green.png",
+    "stats": {
+      "attack": 10
+    },
+    "swordStat": "hpMax",
+    "swordBonus": 5
+  },
+  "sword_pink": {
+    "name": "Espada Rosa",
+    "description": "{stats} +5 Rango por cada otra espada.",
+    "image": "assets/items/sword_pink.png",
+    "stats": {
+      "attack": 10
+    },
+    "swordStat": "range",
+    "swordBonus": 5
+  },
+  "sword_red": {
+    "name": "Espada Roja",
+    "description": "{stats} +5 Ataque por cada otra espada.",
+    "image": "assets/items/sword_red.png",
+    "stats": {
+      "attack": 10
+    },
+    "swordStat": "attack",
+    "swordBonus": 5
+  },
+  "sword_yellow": {
+    "name": "Espada Amarilla",
+    "description": "{stats} -5 Tamaño por cada otra espada.",
+    "image": "assets/items/sword_yellow.png",
+    "stats": {
+      "attack": 10
+    },
+    "swordStat": "size",
+    "swordBonus": -5
+  },
+  "totem_blue": {
+    "name": "Tótem azul",
+    "description": "Reduce en 15 la Velocidad de todos los Pokémon salvajes.",
+    "image": "assets/items/totem_blue.png",
+    "stats": {},
+    "wildPenalty": "speed"
+  },
+  "totem_red": {
+    "name": "Tótem rojo",
+    "description": "Reduce en 15 la Defensa de todos los Pokémon salvajes.",
+    "image": "assets/items/totem_red.png",
+    "stats": {},
+    "wildPenalty": "defense"
+  },
+  "totem_nature": {
+    "name": "Tótem natural",
+    "description": "Reduce en 15 los HP máximos de todos los Pokémon salvajes.",
+    "image": "assets/items/totem_nature.png",
+    "stats": {},
+    "wildPenalty": "hpMax"
   }
 }

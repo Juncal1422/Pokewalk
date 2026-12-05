@@ -350,14 +350,15 @@ function shop(back) {
   const entries=[...game.benefits].map(([id,benefit])=>()=>{
     const owned=data.starterBenefits.includes(id);
     const image=icon(benefit.image.replace('assets/',''));
-    if (!owned && !data.benefits.includes(id)) return lockedCard(image);
+    const price=benefit.price??20;
+    if (!owned && !benefit.price && !data.benefits.includes(id)) return lockedCard(image);
     const card=button(benefit.name,()=>{
-      if (data.starterBenefits.includes(id) || data.emblems<20) return;
-      data.emblems-=20;data.starterBenefits.push(id);saveCollection();shop(back);
+      if (data.starterBenefits.includes(id) || data.emblems<price) return;
+      data.emblems-=price;data.starterBenefits.push(id);saveCollection();shop(back);
     });
     card.prepend(image);
-    card.title=owned?'Comprado':'20 emblemas';
-    card.setAttribute('aria-disabled',String(owned || data.emblems<20));
+    card.title=owned?'Comprado':price+' emblemas';
+    card.setAttribute('aria-disabled',String(owned || data.emblems<price));
     return card;
   });
   listPage('Tienda del Gremio',entries,0,back);

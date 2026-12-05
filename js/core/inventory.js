@@ -4,6 +4,21 @@ import { benefitAttack, currentBasic, selectBasic } from './attack-choice.js';
 import { cooldownTime, gameTime } from './clock.js';
 import { game } from './state.js';
 
+// Mantiene cada copia en el orden de recogida, incluida la eliminación por consumo.
+export class ItemInventory {
+  entries=[];
+  revision=0;
+  get size(){return this.entries.length}
+  has(id){return this.entries.includes(id)}
+  add(id){this.entries.push(id);this.revision++}
+  delete(id){
+    const index=this.entries.lastIndexOf(id);
+    if(index<0)return false;
+    this.entries.splice(index,1);this.revision++;return true;
+  }
+  [Symbol.iterator](){return this.entries.values()}
+}
+
 // Los iconos conservan sus nodos durante el combate para no perder el hover.
 export function attachInventory(root) {
   const tooltip = root.querySelector('#equipment-tooltip');
@@ -37,13 +52,13 @@ export function attachInventory(root) {
   }
   // Actualiza el sombreado en cada fotograma y reconstruye los nodos solo cuando cambie la colección.
   return () => {
-    if (previousDex === game.player?.dex && unchanged(game.inventory, previousItems) && unchanged(game.held, previousBenefits)) return updateCooldown();
+    if (previousDex === game.player?.dex && game.inventory.revision===previousItems && unchanged(game.held, previousBenefits)) return updateCooldown();
     activeIcons.clear();
     choices.clear();
     lastSeconds = undefined;
     previousDex = game.player?.dex;
     const slotIds = new Map([...game.held].map(id=>[game.benefits.get(id)?.slot,id]));
-    previousItems = new Set(game.inventory);
+    previousItems = game.inventory.revision;
     previousBenefits = new Set(game.held);
     tooltip.hidden = true;
     for (const [selector, entries] of [

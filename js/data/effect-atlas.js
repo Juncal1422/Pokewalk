@@ -150,4 +150,8 @@ export const effectSheets = {
   watergun_impact: {"x": 208, "y": 4416, "width": 24, "height": 24, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
   x_scissor: {"x": 304, "y": 4416, "width": 96, "height": 80, "columns": 21, "rows": 1, "offsetX": 0, "offsetY": 0},
   rock_throw_impact: {"x": 2072, "y": 4160, "width": 48, "height": 48, "columns": 7, "rows": 1, "offsetX": 0, "offsetY": 0},
+  aural_sphere_impact: {"x": 0, "y": 4800, "width": 32, "height": 32, "columns": 3, "rows": 1, "offsetX": 0, "offsetY": 0},
+  charge: {"x": 96, "y": 4800, "width": 80, "height": 72, "columns": 8, "rows": 1, "offsetX": 0, "offsetY": 0},
+  manaphyegg: {"x": 0, "y": 4872, "width": 88, "height": 88, "columns": 27, "rows": 1, "offsetX": 0, "offsetY": 0},
+  shadow_tag_impact: {"x": 2376, "y": 4872, "width": 16, "height": 16, "columns": 4, "rows": 1, "offsetX": 0, "offsetY": 0},
 };

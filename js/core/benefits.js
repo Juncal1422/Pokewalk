@@ -40,8 +40,10 @@ export function playerStats(
   // Suma equipo y beneficios antes de limitar: Metalizador también descuenta defensa de las reliquias.
   for (const [key,delta] of Object.entries(bonuses ?? {})) if (key in stats) stats[key] += delta;
   if (heldBenefits.has('champion')) stats.attack += game.mission?.championAttack ?? 0;
+  const swords=[...(game.inventory??[])].filter(id=>game.items[id]?.swordStat).length;
   for (const id of game.inventory ?? []) {
     const item = game.items?.[id];
+    if (item?.swordStat) stats[item.swordStat]+=(swords-1)*item.swordBonus;
     if (item?.attackEssence) stats.attack += balances?.[item.attackEssence] ?? 0;
     if (item?.typeDefense?.some(type => species.types.includes(type))) stats.defense += 5;
     for (const [key, value] of Object.entries(item?.equippedStats ?? {})) stats[key] += value;

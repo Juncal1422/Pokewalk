@@ -1,3 +1,4 @@
+import {drawTintedSprite} from './tinted-sprite.js';
 import {attackReach} from './stats.js';
 import {actorRule} from './modifiers.js';
 import { assetUrl } from './asset-url.js';
@@ -186,7 +187,7 @@ export function draw() {
       Math.floor(animation.img.height / animation.fh) - 1,
     );
     const correction = entity.state === 'Attack' && !usesWeaponEffect ? animation.offsets?.[row]?.[entity.frame] : null;
-    const stationary = !!entity.basicMove?.kind && entity.state==='Attack' || !!entity.relicWeapon && entity.state==='Attack' || usesWeaponEffect || (entity.state === 'Attack' && entity.attackAnimation === entity.anims.Shoot);
+    const stationary = (!!entity.basicMove?.kind || entity.basicMove?.id==='manaphy_egg') && entity.state==='Attack' || !!entity.relicWeapon && entity.state==='Attack' || usesWeaponEffect || (entity.state === 'Attack' && entity.attackAnimation === entity.anims.Shoot);
     const shiftX = (stationary ? 0 : offset.x*ZOOM) + (correction?.x ?? 0)*scale;
     const shiftY = (stationary ? 0 : offset.y*ZOOM) + (correction?.y ?? 0)*scale;
     const now = gameTime();
@@ -221,7 +222,7 @@ export function draw() {
     if(entity.shockUntil>now)drawingContext.filter='sepia(1) saturate(8) brightness(1.25)';
     if (element && !hasWeapon) drawingContext.filter=attackTint(element);
     if ((entity.isPlayer ? game.amuletUntil : entity.buffUntil) > now) drawingContext.filter = theme.amuletFilter;
-    drawingContext.drawImage(
+    drawTintedSprite(drawingContext,
       animation.img,
       entity.frame * animation.fw,
       row * animation.fh,
@@ -237,7 +238,7 @@ export function draw() {
     if (usesWeaponEffect) {
       const horn = entity.basicMove.id === 'rhyhorn_horn';
       const gold = entity.isPlayer && synergyActive(horn?'goldHorn':'goldSpike');
-      drawFang(drawingContext,entity.dir,screenX+offset.x*ZOOM,screenY+offset.y*ZOOM,
+      drawFang(drawingContext,entity.dir,screenX+(offset.x+(!horn && [2,6].includes(entity.dir)?(entity.dir===2?1:-1)*8:0))*ZOOM,screenY+offset.y*ZOOM,
         ZOOM,offset.opacity,actorRule(entity,'fireAttack')?'fire_spike':horn?'fang':'spine',attackTint(element) ?? (gold?theme.goldenWeaponFilter:'none'));
     }
     if (!entity.isPlayer && gameTime() - entity.lastHit < 3000) {

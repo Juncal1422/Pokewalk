@@ -15,6 +15,11 @@ const phrases={
 
 // Se resuelve al cargar el catálogo, antes de construir tarjetas, inventario y tienda.
 export function formatDescription(record){
-  return record.description.replace(/\{(\w+)\}/g,(_,key)=>phrases[key](record))
+  let text=record.description.replace(/\{(\w+)\}/g,(_,key)=>phrases[key](record))
     .replaceAll(' por ciento','%').replace(/\bPV\b/g,'HP');
+  if (record.alternate || record.basicAttack || record.element || record.attackType) {
+    const required=record.alternate?.types;
+    text+=' '+(required?.length?'La forma debe ser tipo '+required.map(t=>types[t]).join(' o ')+' para modificar el ataque básico.':'Modifica el ataque básico.');
+  }
+  return text.trim();
 }

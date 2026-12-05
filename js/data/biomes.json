@@ -1721,6 +1721,7 @@
   },
   {
     "id": "guild's-maze",
+    "itemChanceBonus": 0.1,
     "name": "Laberinto del Gremio",
     "tileset": "tiled/tilesets/Guild's Maze.png",
     "terrain": "water",

@@ -1,3 +1,4 @@
+import {drawTintedSprite} from './tinted-sprite.js';
 import {applyLiveStats} from './stats.js';
 import { checkRelicThresholds, relics } from './collection.js';
 import { assetUrl } from './asset-url.js';
@@ -90,7 +91,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
           Math.min(
             count - 1,
             Math.floor(
-              (visualEffect.reverse ? 1 - progress : progress) * count,
+              (visualEffect.reverse ? 1 - progress : progress) * count * (visualEffect.kind==='aural_sphere' ? 1.5/1.15 : 1),
             ),
           );
     const x = (visualEffect.follow?.x ?? visualEffect.x) * renderZoom - cameraX;
@@ -179,7 +180,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       const originY = [8, 9, 34, 62, 64, 62, 34, 9][dir];
       const sx = reach / (diagonal ? 64 : 60),
         sy = reach / (diagonal ? 57 : 60);
-      drawingContext.drawImage(
+      drawTintedSprite(drawingContext,
         effectAtlas,
         sheet.x + frame * sheet.width,
         sheet.y + row * sheet.height,
@@ -193,7 +194,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       drawingContext.restore();
       continue;
     }
-    drawingContext.drawImage(
+    drawTintedSprite(drawingContext,
       effectAtlas,
       sheet.x + frame * sheet.width,
       sheet.y + row * sheet.height,
@@ -232,7 +233,7 @@ export function drawFang(
       : directionCell % 2;
   const row =
     kind === 'fire_spike' ? directionIndex : Math.floor(directionCell / 2);
-  drawingContext.drawImage(
+  drawTintedSprite(drawingContext,
     effectAtlas,
     sheet.x + col * sheet.width,
     sheet.y + row * sheet.height,
@@ -334,7 +335,7 @@ function utilityCast(id, owner, destination) {
         continue;
       if (
         Math.hypot(owner.x - target.x, owner.y - target.y) <=
-        attackReach(owner.stats) + bodyRadius(target)
+        2 * attackReach(owner.stats) + bodyRadius(target)
       )
         target.paralyzedUntil = gameTime() + 1500;
     }
@@ -374,8 +375,8 @@ function cooldownDuration(seconds) {
     1000 *
     (1 - actorRule(game.player, 'cooldownReduction')) *
     (game.held.has('heritage_water') ? 0.9 : 1) *
-    (game.inventory.has('boost_steroids') ? 0.85 : 1) *
-    (game.inventory.has('golden_disk') ? 0.75 : 1) *
+    (.85 ** [...game.inventory].filter(id=>id==='boost_steroids').length) *
+    (game.inventory.has('golden_disk') ? 0.5 : 1) *
     (synergyActive('royalCrown') ? 0.5 : 1)
   );
 }
@@ -580,6 +581,7 @@ const projectileSpeeds = {
   watergun: 25 / (520 / 1.5),
   fire_spike: 25 / (520 / 1.5),
   rock_throw: 0.10,
+  aural_sphere: 0.115,
   flare: 0.12,
   spineCollision: 32 / (1360 / 1.5),
 };
@@ -1159,7 +1161,7 @@ export function updateWildAbility(wild) {
     (benefitId === 'rock_core' ? 50 : benefitId === 'gunpowder_core'
       ? 72
       : attackReach(wild.stats) *
-        (benefitId === 'hooh_brooch' ? 4 : benefitId === 'rock_core' ? 3 : game.benefits.get(benefitId)?.rules?.burstRange ?? 1)) +
+        (benefitId === 'hooh_brooch' ? 4 : benefitId === 'royalty' ? 2 : game.benefits.get(benefitId)?.rules?.burstRange ?? 1)) +
     bodyRadius(player);
   let activeCast = wild.abilityCast;
   if (!activeCast) {
@@ -1339,11 +1341,21 @@ export function tickAbilities() {
       0,
       Math.min(1, (simulationTime - visualEffect.start) / visualEffect.ms),
     );
+    if (visualEffect.kind==='manaphyegg' && lifetimeFraction>=1 && !visualEffect.exploded) {
+      for (const target of game.entities) {
+        if (target.isPlayer || target.ally || !target.hp) continue;
+        if (Math.hypot(target.x-visualEffect.x,target.y-visualEffect.y)<=visualEffect.radius+bodyRadius(target))
+          inflictDamage(visualEffect.owner,target,visualEffect.damage);
+      }
+      Object.assign(visualEffect,{exploded:true,firstFrame:5,frameCount:effectSheets.manaphyegg.columns-5,
+        diameter:visualEffect.radius*2,start:simulationTime,ms:600});
+      return true;
+    }
     // Tras un impacto o interrupción, termina la secuencia visual sin volver a aplicar daño.
     if (
       visualEffect.finishedImpact ||
       visualEffect.cancelled ||
-      (visualEffect.owner ?? visualEffect.follow)?.interruptedAt >=
+      visualEffect.kind!=='manaphyegg' && (visualEffect.owner ?? visualEffect.follow)?.interruptedAt >=
         visualEffect.start
     ) {
       if (

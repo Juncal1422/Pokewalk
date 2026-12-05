@@ -75,7 +75,7 @@ export function newMission(
         Math.ceil(biome.level * 0.7) +
           { retrieve: 0, hunt: 1, clear: 1, rescue: 2, leader: 3 }[type],
       ),
-    ) * (red ? 3 : 1);
+    ) * (red ? 3 : 1) + (game.inventory?.has('pearl') ? 2 : 0);
   const mission = {
     number,
     red,

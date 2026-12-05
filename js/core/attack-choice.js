@@ -25,7 +25,8 @@ export function benefitAttack(owner, id) {
       return donor?.element ?? donor?.attackType;
     });
     const element = spec.element ?? [...types,...addedTypes].find(type => spec.types.includes(type));
-    if (element) return {...spec, id, element};
+    const granted=owner.isPlayer && (game.inventory.has('disc') || game.inventory.has('golden_disk'));
+    if (element || granted) return {...spec, id, element:element??spec.types[0]};
   }
   if (benefit?.basicAttack)
     return {id, legacy:true, range:['iron_bomb','bone_throw'].includes(benefit.weapon) ? 2 : 1};

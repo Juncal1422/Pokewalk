@@ -7,7 +7,7 @@ import { chooseBasic } from './attack-choice.js';
 import { attackMotion } from './attack-motion.js';
 import { updateEnemy, fleeRescue, trySidestep } from './enemy-ai.js';
 import { encounters, onDefeat } from './missions.js';
-import { collectItems, dropItem, randomBerry, spawnFloorItems } from './items.js';
+import { collectItems, applyTotem, dropItem, randomBerry, spawnFloorItems } from './items.js';
 import {
   ANIM_SPEED,
   BODY_RADIUS,
@@ -161,6 +161,14 @@ export function triggerAttack(attacker, moveOverride=null) {
   const recoveryMs = attacker.isPlayer ? 250 : attacker.boss ? 500 : 750;
   attacker.nextAttackAt = gameTime() + animationMs
     + recoveryMs * attackRate(60) / attackRate(attacker.stats.attackSpeed);
+  if (move.id==='manaphy_egg') {
+    const radius=140*attacker.stats.size/100;
+    const egg=effect('manaphyegg',attacker.x,attacker.y,1000);
+    Object.assign(egg,{owner:attacker,radius,damage:2*attacker.stats.attack,frameCount:5,
+      diameter:88*attacker.stats.size/100,fixedElement:true});
+    const reduction=Math.min(2000,Math.max(0,attacker.stats.attackSpeed-10)*2000/190);
+    attacker.nextAttackAt=gameTime()+3000-reduction;
+  }
   setState(attacker, 'Attack');
   return true;
 }
@@ -181,6 +189,7 @@ export function warnBasic(attacker) {
 function resolveImpact(attacker) {
   attacker.strikesDone++;
   attacker.impactPending = false;
+  if (attacker.basicMove.id==='manaphy_egg') return;
   const [deltaX, deltaY] = DIR_VEC[attacker.dir];
   const directionLength = Math.hypot(deltaX, deltaY), directionX = deltaX / directionLength, directionY = deltaY / directionLength;
   const reach = attacker.basicMove.radius ?? attackReach(attacker.stats) * (attacker.basicMove.area ? attacker.basicMove.range : 1);
@@ -240,6 +249,7 @@ function resolveImpact(attacker) {
     const critical = criticalHit(attacker,target);
     const power=damageFor(attacker,target,critical)*(move.power ?? 1),element=move.element ?? (replacement==='peck'?'flying':replacement==='shadow_tag'?'ghost':null);
     if(!(element ? elementalHit(attacker,target,power,element,false,critical,true) : inflictDamage(attacker,target,power,critical)))continue;
+    if (replacement==='shadow_tag') effect('shadow_tag_impact',target.x,target.y,180,attacker.dir,attacker).follow=target;
     if (target.hp && (target.abilityCast || (target.boss && (target.bossResponse || target.state==='Attack')))) continue;
     if (attacker.impactPending || (attacker.boss && target.isPlayer)) continue;
     if (move.area) { knockback(attacker,target,10); continue; }
@@ -286,7 +296,11 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
     }
   }
   let damage = Math.min(target.hp, Math.max(1, Math.round(incomingDamage)));
-  if (attacker.boss && target.isPlayer) damage = Math.min(damage, Math.floor(target.stats.hpMax * .6));
+  if (!attacker.isPlayer && !attacker.ally && (target.isPlayer || target.ally)) {
+    const fraction=ability ? .8 : attacker.boss ? .75 : .65;
+    const maxHP=Math.min(target.stats.hpMax,game.player.stats.hpMax);
+    damage=Math.min(damage,Math.floor(maxHP*fraction));
+  }
   if (!damage) return;
   const previousHP=target.hp;
   target.hp = Math.max(0, previousHP - damage);
@@ -297,8 +311,8 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
       dropItem(randomBerry(),target);
       effect('leaf_aura',target.x,target.y,350).follow=target;
     }
-    if(actorRule(target,'reflectCritical'))for(const enemy of game.entities){
-      if(enemy.hp && !enemy.ally && enemy!==target)inflictDamage(target,enemy,damage,false,false,true);
+    if(defendingBenefits.has('dabbler'))for(const enemy of game.entities){
+      if(enemy.hp && !enemy.ally && !enemy.isPlayer && enemy!==target)inflictDamage(target,enemy,damage,false,false,true);
     }
   }
   if(defendingBenefits.has('champion')){
@@ -312,7 +326,7 @@ export function inflictDamage(attacker,target,incomingDamage,critical=false,abil
   }
   if(critical && defendingBenefits.has('feathered'))featherStun(target);
   if(target.isPlayer && !target.hp && game.inventory.delete('revive')){
-    game.reviveSpent=true;
+
     target.hp=Math.max(1,Math.ceil(target.stats.hpMax*.2));
     const revival=effect('revive',target.x,target.y,650);revival.follow=target;
     target.reviveUntil=simulationTime+revival.ms;
@@ -420,6 +434,10 @@ export async function loadLevel(pokedexNumber, mission, floor, bonuses = game.pl
       enemy.tracking = bossFloor || enemy.provoked || !!rule('exitRange');
       if(enemy.provoked || rule('exitRange'))enemy.lastSeen={x:player.x,y:player.y};
     }
+    for (const id of game.inventory) {
+      const key=game.items[id]?.wildPenalty;
+      if (key) applyTotem(enemy,key);
+    }
     enemy.hp = enemy.stats.hpMax;
     bindHealthAttack(enemy.stats,enemy.benefits,()=>enemy.hp);
     game.entities.push(enemy);
@@ -450,8 +468,8 @@ function moveEntity(entity, deltaX, deltaY, multiplier=1) {
 
 function inputDirection() {
   const keys = game.keys;
-  return [Number(!!(keys.d || keys.arrowright))-Number(!!(keys.a || keys.arrowleft)),
-    Number(!!(keys.s || keys.arrowdown))-Number(!!(keys.w || keys.arrowup))];
+  return [Number(!!(keys.d || keys.arrowright))-Number(!!(keys.a || keys.arrowleft)) || game.padX || 0,
+    Number(!!(keys.s || keys.arrowdown))-Number(!!(keys.w || keys.arrowup)) || game.padY || 0];
 }
 
 export function startDash(player) {
@@ -462,7 +480,7 @@ export function startDash(player) {
   const [dx,dy] = inputDirection();
   const dir = DIR_MAP[[dx,dy]] ?? player.dir;
   player.dir = dir;
-  player.dash = {dir, until:now+150};
+  player.dash = {dir, until:now+150, hit:new Set()};
   player.nextDashAt = now+1500/(1+rule('dashRecovery'));
   setState(player,'Walk');
   console.debug('[Dash]',{x:player.x,y:player.y,dir,speed:4*player.speed*movementRate(player.stats.speed),durationMs:150,nextDashAt:player.nextDashAt});
@@ -524,7 +542,18 @@ export function updateEntity(entity) {
     if (entity.hp > 0 && entity.state === 'Hurt' && entity.animationCompleted && !(entity.reviveUntil>gameTime()) && gameTime() - entity.lastHit >= PLAYER_STAGGER_MS) setState(entity, 'Idle');
     const [deltaX,deltaY] = inputDirection();
     if (entity.dash?.until > gameTime()) {
+      const x=entity.x, y=entity.y;
       moveEntity(entity,...DIR_VEC[entity.dash.dir],4);
+      if (game.inventory.has('glove')) {
+        const dx=entity.x-x, dy=entity.y-y, length2=dx*dx+dy*dy;
+        for (const enemy of game.entities) {
+          if (!length2 || enemy.isPlayer || enemy.ally || !enemy.hp || entity.dash.hit.has(enemy)) continue;
+          const t=Math.max(0,Math.min(1,((enemy.x-x)*dx+(enemy.y-y)*dy)/length2));
+          if (Math.hypot(enemy.x-x-t*dx,enemy.y-y-t*dy)>bodyRadius(entity)+bodyRadius(enemy)) continue;
+          entity.dash.hit.add(enemy);
+          elementalHit(entity,enemy,.5*damageFor(entity,enemy,false),'normal',false,false,true);
+        }
+      }
     } else if (!game.cast && ['Idle','Walk'].includes(entity.state)) {
       entity.dash=null;
       if (deltaX || deltaY) {

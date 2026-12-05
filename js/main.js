@@ -15,7 +15,7 @@ import { gameTime, resetClock, advanceClock } from './core/clock.js';
 import {rule} from './core/modifiers.js';
 import { attackReach, levelFor } from './core/stats.js';
 import { loadTerrain } from './core/terrain.js';
-import { attachInventory } from './core/inventory.js';
+import { attachInventory, ItemInventory } from './core/inventory.js';
 import { missionOffers, exitKind, rewardOptions } from './core/missions.js';
 import { collectItems, loadItemImages, refreshEssenceAttack } from './core/items.js';
 import { element, portrait } from './core/pokemon-panel.js';
@@ -27,7 +27,7 @@ import { loadHud } from './core/hud.js';
 import { loadBiomes } from './data/biomes.js';
 import { DEFAULT_DEX, FADE_MS, TILE } from './core/constants.js';
 import { updateEntity, loadLevel, showToast } from './core/entities.js';
-import { attachInput } from './core/input.js';
+import { attachInput,pollGamepad } from './core/input.js';
 import { changeBiome, draw, preparePortal } from './core/renderer.js';
 import { game, resetGameState } from './core/state.js';
 
@@ -345,6 +345,7 @@ function frame(timestamp) {
     void startGame({root:game.canvas.closest('#poke-walk-app').parentElement});
     return;
   }
+  pollGamepad();
   advanceClock(timestamp, game.changingLevel, () => {
     if (game.changingLevel) return;
     tickAbilities();
@@ -409,7 +410,7 @@ function frame(timestamp) {
 export async function startGame({
   root = document.querySelector('#game-root') || document.body,
 } = {}) {
-  document.title = 'Pokewalk 1.1';
+  document.title = 'Pokewalk 1.2';
   root.__pokeWalkCleanup?.();
   resetGameState();
   resetClock();
@@ -485,8 +486,8 @@ export async function startGame({
   game.cooldownDurations = {};
   game.amuletUntil = 0;
   game.adventure = 0;
-  game.inventory = new Set();
-  game.reviveSpent = false;
+  game.inventory = new ItemInventory();
+
   game.essences = {};
   game.pickups = [];
   game.selectedBasic = null;

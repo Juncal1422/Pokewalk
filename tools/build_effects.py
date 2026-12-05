@@ -8,10 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 EFFECTS = ROOT / 'assets/effects'
 INDEX = ROOT / 'js/data/effect-atlas.js'
 aliases = {'electricball': 'electric_ball', 'rock_explosion/pieces': 'rock_explosion_pieces', 'battery_burst': 'battery', 'purple_smite': 'purple',
-           'bone_throw/impact': 'bone_impact', 'heal_aura/pieces': 'heal_pieces'}
+           'bone_throw/impact': 'bone_impact', 'heal_aura/pieces': 'heal_pieces', 'shadow_tag/impacto': 'shadow_tag_impact'}
 
 
 def frame_files(folder):
+    if folder.name == 'manaphyegg':
+        return sorted(folder.glob('egg (*).png'),key=lambda p:int(re.search(r'\d+',p.stem).group()))
     return sorted((p for p in folder.glob('*.png') if p.stem.split('_')[0].isdigit()),
                   key=lambda p: int(p.stem.split('_')[0]))
 
