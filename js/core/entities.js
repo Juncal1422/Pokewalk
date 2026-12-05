@@ -270,7 +270,7 @@ export function triggerAttack(attacker, moveOverride = null) {
     animationMs +
     (recoveryMs * attackRate(60)) / attackRate(attacker.stats.attackSpeed);
   if (move.id === 'manaphy_egg') {
-    const radius = (100 * attacker.stats.size) / 100;
+    const radius = (95 * attacker.stats.size) / 100;
     const egg = effect('manaphyegg', attacker.x, attacker.y, 1000);
     Object.assign(egg, {
       owner: attacker,
