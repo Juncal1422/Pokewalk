@@ -2,9 +2,9 @@
 
 ## Arranque y publicación
 
-El juego usa módulos ES, Canvas 2D y JSON sin compilación. Sirve la raíz del repositorio con `python -m http.server 8000` y abre `LOCAL_Pokewalk.html`. La entrada distribuida `PokeWalk.html` resuelve el último commit de `develop` e importa el mismo motor desde jsDelivr. `asset-url.js` resuelve los recursos respecto al módulo.
+El juego usa módulos ES, Canvas 2D y JSON sin compilación. Sirve la raíz del repositorio con `python -m http.server 8000` y abre `LOCAL_Pokewalk.html`. La entrada distribuida `PokeWalk.html` resuelve el último commit de `develop` e importa el mismo motor desde jsDelivr, con GitHack como alternativa para el mismo commit. `asset-url.js` resuelve los recursos respecto al módulo.
 
-Antes de publicar, parte del último commit remoto, conserva las ediciones manuales del autor, verifica datos y módulos y actualiza este documento. Sube a `develop` sin forzar y comprueba su referencia. Los WAV incluidos en la distribución se seleccionan en `.gitattributes`.
+Antes de publicar, parte del último commit remoto, conserva las ediciones manuales del autor, verifica datos y módulos y actualiza este documento. Sube a `develop` sin forzar y comprueba su referencia. Los WAV incluidos en la distribución se seleccionan en `.gitattributes`. El paquete del CDN excluye `sounds/music` para mantenerse por debajo de 50 MB. El reproductor remoto obtiene los OGG desde GitHub Raw en el mismo SHA. Para jugar en local con música, usa un clon completo.
 
 ## Ciclo de una aventura
 

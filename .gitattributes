@@ -31,3 +31,5 @@ sounds/*.wav export-ignore
 "sounds/Whirlpool.wav" -export-ignore
 "sounds/Bubble.wav" -export-ignore
 "sounds/Flame Wheel Hit.wav" -export-ignore
+
+sounds/music export-ignore
