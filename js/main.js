@@ -31,6 +31,7 @@ import { attachInput,pollGamepad } from './core/input.js';
 import { changeBiome, draw, preparePortal } from './core/renderer.js';
 import { game, resetGameState } from './core/state.js';
 
+const GAME_VERSION = '1.3';
 const EMBEDDED_APP = `
   <div id="poke-walk-app">
     <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -418,7 +419,7 @@ function frame(timestamp) {
 export async function startGame({
   root = document.querySelector('#game-root') || document.body,
 } = {}) {
-  document.title = 'Pokewalk 1.3';
+  document.title = 'Pokewalk ' + GAME_VERSION;
   root.__pokeWalkCleanup?.();
   resetGameState();
   resetClock();
