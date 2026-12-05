@@ -535,3 +535,12 @@
 #guild-screen .species-profile { overflow-y: auto; max-height: 65vh; }
 
 #guild-screen .badge-host img.benefit-selected { position: absolute; top: 0; left: 0; width: clamp(12px, 2.4vmin, 24px); height: auto; pointer-events: none; }
+
+#mission-pause {
+  margin: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+#mission-pause::backdrop { background: rgb(0 0 0 / 50%); }
+#mission-pause button { padding: .6em 1.5em; font: inherit; cursor: pointer; }

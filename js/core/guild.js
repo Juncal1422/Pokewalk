@@ -2,7 +2,7 @@ import { positionTooltip } from './message-frame.js';
 import { assetUrl } from './asset-url.js';
 import {game} from './state.js';
 import {element,portrait,gem} from './pokemon-panel.js';
-import {playSound} from './audio.js';
+import {playSound, playMusic, updateMusicVolume, menuTrack} from './audio.js';
 import {biomeRequirement,biomeAvailable,seenSpecies,isUnlocked,relics,saveCollection,emptyCollection,parseCollection} from './collection.js';
 import {benefitSynergies} from './benefits.js';
 import {labels,statText} from './stats.js';
@@ -114,8 +114,8 @@ function screen(title) {
 }
 
 // Un clic completa la frase; el siguiente avanza. El énfasis conserva el ritmo letra por letra.
-async function introduction() {
-  for(const message of story) await new Promise(resolve=>{
+export async function storyScreen(messages) {
+  for(const message of messages) await new Promise(resolve=>{
     const dialog=screen('');
     dialog.className='guild-introduction';
     const box=element('button');box.className='guild-introduction-message';box.setAttribute('aria-label',message.replaceAll('*',''));
@@ -130,6 +130,10 @@ async function introduction() {
     box.onclick=()=>{playSound('select');clearInterval(timer);if(position<letters.length){while(position<letters.length)write()}else resolve()};
     dialog.append(box);box.focus();
   });
+}
+
+async function introduction() {
+  await storyScreen(story);
   game.collection.intro=true;saveCollection();
 }
 
@@ -373,13 +377,17 @@ function confirmChange(message,accept,cancel) {
 
 // Exportar e importar operan sobre el mismo formato versionado. Borrar exige confirmación.
 function settings(back) {
-  const dialog=screen('Ajustes'),volume=element('input'),label=element('label','Volumen ');
+  const dialog=screen('Ajustes'),volume=element('input'),label=element('label','Volumen de efectos ');
   volume.type='range';volume.min=0;volume.max=100;volume.value=Math.round(game.collection.volume*100);
   volume.oninput=()=>{game.collection.volume=Number(volume.value)/100;saveCollection()};volume.onchange=()=>playSound('accept');label.append(volume);
   const file=element('input');file.type='file';file.accept='.json';file.hidden=true;
   file.onchange=async()=>{try{if(!file.files.length)return;const data=parseCollection(await file.files[0].text());
     confirmChange('¿Reemplazar tu colección por la del archivo?',()=>{saveCollection(data);back()},()=>settings(back))}catch(error){dialog.append(element('p',error.message))}};
-  dialog.append(label,button('Exportar partida guardada',()=>{
+  const musicLabel=element('label','Volumen de música '), music=element('input');
+  music.type='range'; music.min=0; music.max=100; music.value=Math.round(game.collection.musicVolume*100);
+  music.oninput=()=>{game.collection.musicVolume=Number(music.value)/100;updateMusicVolume();saveCollection()};
+  musicLabel.append(music);
+  dialog.append(label,musicLabel,button('Exportar partida guardada',()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(game.collection,null,2)],{type:'application/json'}));
     const link=element('a');link.href=url;link.download='Pommedew.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }),file,button('Importar partida guardada',()=>file.click()),button('Eliminar partida guardada',()=>{
@@ -389,10 +397,11 @@ function settings(back) {
 
 // Espera una nueva aventura; las pantallas secundarias siempre vuelven al mismo menú.
 export async function visitGuild() {
+  playMusic(menuTrack);
   if(!game.collection.intro)await introduction();
   await new Promise(resolve=>{
     // Importar o eliminar puede cambiar si ya se ha leído la bienvenida.
-    async function home(){if(!game.collection.intro)await introduction();const dialog=screen('Pommedew');const collection=button('Colección',()=>collectionMenu(home));
+    async function home(){updateMusicVolume();if(!game.collection.intro)await introduction();const dialog=screen('Pommedew');const collection=button('Colección',()=>collectionMenu(home));
       if(game.collection.unreadRelics.length)newBadge(collection);
       dialog.append(button('Nueva Aventura',resolve),button('Tienda del Gremio',()=>shop(home)),
       collection,button('Ajustes',()=>settings(home)))}

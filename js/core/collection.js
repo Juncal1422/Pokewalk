@@ -61,6 +61,7 @@ export function emptyCollection() {
     version: 2,
     intro: false,
     volume: 0.6,
+    musicVolume: 0.6,
     emblems: 0,
     forms: [],
     items: [],
@@ -96,6 +97,7 @@ export function parseCollection(text) {
     !Number.isFinite(data.volume) ||
     data.volume < 0 ||
     data.volume > 1 ||
+    (data.musicVolume !== undefined && (!Number.isFinite(data.musicVolume) || data.musicVolume < 0 || data.musicVolume > 1)) ||
     !list(data.forms, count) ||
     !['items', 'benefits', 'synergies', 'relics', 'enabled'].every((key) =>
       list(data[key], id),
@@ -177,6 +179,7 @@ export function parseCollection(text) {
       !data.encounters || typeof data.encounters !== 'object' || Array.isArray(data.encounters) ||
       !Object.values(data.encounters).every(row=>row && list(row.wild,count) && list(row.leaders,count)))
     throw Error('Registro de descubrimientos inválido.');
+  data.musicVolume ??= data.volume;
   return data;
 }
 

@@ -73,12 +73,12 @@ export function statsFor(
   isBoss = false,
   isWild = isBoss,
   effectiveLevel,
+  missionNumber = progressionLevel - 4,
 ) {
   const level = effectiveLevel ?? levelFor(species, isWild ? enemyProgress(progressionLevel) : progressionLevel);
   const result = {};
   for (const statKey of Object.keys(labels)) {
     if(statKey in chanceBases){result[statKey]=limitStat(statKey,chanceBases[statKey]+(bonuses[statKey]??0));continue;}
-    // Los PV del líder parten exactamente de la curva anterior antes del ×10.
     const statLevel =
       effectiveLevel==null && isBoss && statKey === 'hpMax' ? levelFor(species, progressionLevel) : level;
     let value = naturalStat(species, statKey, statLevel);
@@ -108,7 +108,7 @@ export function statsFor(
         range: 1.15,
       };
       value = Math.min(limits[statKey], Math.ceil(value * factors[statKey]));
-      if (statKey === 'hpMax') value *= 4;
+      if (statKey === 'hpMax') value *= missionNumber < 25 ? 6 : missionNumber < 50 ? 11 : 20;
     }
     if (!isWild && statKey==='size' && species.dex===132) value=100;
     value += bonuses[statKey] || 0;

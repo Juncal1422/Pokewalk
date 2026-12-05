@@ -817,12 +817,8 @@
   {
     "id": "cool",
     "name": "Molón",
-    "description": "{stats} Acerca tu tamaño a 100.",
+    "description": "{stats} Al obtenerlo, establece tu tamaño en 100.",
     "image": "assets/benefits/cool.png",
-    "rules": {
-      "normalizeSmall": 10,
-      "normalizeLarge": 15
-    },
     "active": false,
     "pokemon": [
       "Teddiursa",

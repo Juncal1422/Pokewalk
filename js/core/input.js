@@ -48,6 +48,21 @@ export function attachInput() {
     // Soltar movimiento detiene la marcha sin interrumpir un impacto o un ataque en curso.
     if (!player?.dash && player?.state === 'Walk') setState(player, 'Idle');
   }
+  const pause = document.getElementById('mission-pause');
+  listen(pause, 'cancel', event => event.preventDefault());
+  listen(pause.querySelector('button'), 'click', () => {
+    pause.close();
+    game.paused = false;
+    gameCanvas.focus();
+  });
+  listen(document, 'keydown', event => {
+    if (event.key !== 'Escape' || event.repeat || game.changingLevel || !game.player?.hp ||
+        document.querySelector('dialog[open]')) return;
+    event.preventDefault();
+    cancelInput();
+    game.paused = true;
+    pause.showModal();
+  });
   // Reconoce los paneles que permiten transmitir el clic como ataque.
   const isPanel = target => !!target?.closest?.('#species-benefit-panel, #equipment-panel, #nearby-loot-panel, #floor-pokemon-panel');
   // Las acciones puntuales ignoran la repetición de tecla. El movimiento conserva su estado hasta keyup.

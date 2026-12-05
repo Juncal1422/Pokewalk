@@ -229,6 +229,10 @@ export function triggerAttack(attacker, moveOverride = null) {
     attacker.heldAttack = { move, start: gameTime() };
     return true;
   }
+  if (attacker.isPlayer && move.area) {
+    attacker.warning = { x:attacker.x, y:attacker.y, area:true,
+      reach:move.radius ?? move.range*attackReach(attacker.stats), until:gameTime()+700 };
+  }
   attacker.basicImpactAt = move.windupMs ? gameTime() + move.windupMs : 0;
   const held = new Set(move.legacy ? [move.id] : []);
   attacker.impactPending = true;
@@ -275,6 +279,7 @@ export function triggerAttack(attacker, moveOverride = null) {
     Object.assign(egg, {
       owner: attacker,
       radius,
+      warningRadius: radius,
       damage: 2 * attacker.stats.attack,
       frameCount: 5,
       diameter: (88 * attacker.stats.size) / 100,
@@ -364,6 +369,7 @@ function resolveImpact(attacker) {
       attacker,
     );
     fx.diameter = reach * 2;
+    if (move.area && attacker.isPlayer) fx.warningRadius = reach;
     fx.row = move.row;
     fx.fixedElement = true;
     fx.attackTint = move.tint ? move.element : null;
@@ -566,7 +572,7 @@ export function inflictDamage(
   if (
     !attacker.isPlayer &&
     !attacker.ally &&
-    (target.isPlayer || target.ally)
+    (target.isPlayer || target.ally) && !game.mission.red
   ) {
     const fraction = ability ? 0.8 : attacker.boss ? 0.75 : 0.65;
     const maxHP = Math.min(target.stats.hpMax, game.player.stats.hpMax);
@@ -716,6 +722,11 @@ export async function loadLevel(
       'nextDashAt',
     ])
       player[timer] = previousPlayer[timer];
+  if (!previousPlayer && game.held.has('cool')) {
+    const raw = {};
+    playerStats(game.pokemon.get(pokedexNumber), game.progress, bonuses, game.held, game.essences, raw);
+    bonuses.size += 100 - raw.size;
+  }
   player.stats = playerStats(
     game.pokemon.get(pokedexNumber),
     game.progress,
@@ -774,6 +785,7 @@ export async function loadLevel(
         enemy.boss,
         true,
         enemy.level,
+        mission.number,
       );
     }
     if (enemy.ally) game.rescueAlly = enemy;

@@ -49,6 +49,7 @@ export function newMission(
   type = sample(Object.keys(layouts)),
   red = false,
 ) {
+  if (number === 25 || number === 50) type = 'leader';
   const capType = type === 'rescue' ? 'retrieve' : type;
 
   const [name, pasillos, habitaciones, cruces] = layouts[type];

@@ -31,6 +31,7 @@ export function resetGameState() {
   game.toastEl = null;
   game.portal = null;
   game.changingLevel = false;
+  game.paused = false;
   game.currentBiome = null;
   game.tileSheet = null;
   game.grid = [];

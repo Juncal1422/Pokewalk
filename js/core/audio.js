@@ -35,3 +35,27 @@ export function playSound(event) {
   voice.volume = volume;
   voice.play().catch(() => {});
 }
+
+export const menuTrack = 'Welcome To the World of Pokemon.ogg';
+let music, currentTrack;
+
+export function updateMusicVolume() {
+  if (music) music.volume = game.collection.musicVolume;
+}
+
+export function playMusic(track) {
+  if (typeof Audio === 'undefined' || !track || currentTrack === track) return;
+  if (!music) {
+    music = new Audio();
+    music.loop = true;
+    const resume = () => {
+      if (music.paused) music.play().catch(() => {});
+    };
+    document.addEventListener('pointerdown', resume);
+    document.addEventListener('keydown', resume);
+  }
+  currentTrack = track;
+  music.src = assetUrl('../../sounds/music/' + track, import.meta.url).href;
+  updateMusicVolume();
+  music.play().catch(() => {});
+}

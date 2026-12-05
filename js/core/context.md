@@ -1,4 +1,4 @@
-# Pokewalk 1.2 · guía de continuidad
+# Pokewalk 1.3 · guía de continuidad
 
 ## Arranque y publicación
 
@@ -63,7 +63,7 @@ El básico sigue la dirección de la forma. El jugador puede elegir entre modifi
 
 Los básicos modificados usan Shoot y recurren a Charge. Ancestral mantiene Strike/Charge y Luchador mantiene Strike/Attack. Con Herencia de Tierra o Fuego, soltar antes de 300 ms hace placaje. Una carga incompleta se cancela. Las completas se liberan al soltar tras 1250 o 700 ms respectivamente.
 
-Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 25 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 25. Un básico salvaje puede quitar hasta el 65 % de los HP máximos y uno de líder hasta el 75 %. Las activas tienen un tope del 80 %. El rescate también protege al aliado y respeta el máximo del jugador.
+Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 25 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 25. Fuera de los encargos de papel rojo, un básico salvaje puede quitar hasta el 65 % de los HP máximos y uno de líder hasta el 75 %. Las activas tienen un tope del 80 %. El rescate también protege al aliado y respeta el máximo del jugador.
 
 ## Ajustes de la 1.1
 
@@ -86,3 +86,11 @@ El inventario conserva copias individuales de boosts y tótems hasta 75 plazas. 
 El Huevo de Manaphy se compra directamente por 200 emblemas. Cada huevo conserva posición, daño y tamaño al colocarse. Tras dos segundos alcanza un radio de 140 al tamaño 100. La recarga inicial de tres segundos se reduce hasta uno con Velocidad de ataque. El atlas conserva sus 27 fotogramas y centra las cinco primeras celdas. La Esfera Aural y Umbrío usan impactos ligados al blanco.
 
 Los filtros del sprite y de los efectos mezclan el 50 % del color filtrado con la imagen original. El atlas editable usa magenta y las siluetas de colección siguen siendo negras.
+
+## Ajustes de la 1.3
+
+Las misiones 25 y 50 ofrecen únicamente combates de líder. Las franjas 1–24, 25–49 y 50 sustituyen el antiguo multiplicador de HP del líder por ×6, ×11 y ×20. El ajuste rojo de nivel no adelanta el tramo. Desde la misión 37 todos los líderes son legendarios. Molón fija el tamaño en 100 al adquirirse y permite cambios posteriores.
+
+Los 72 biomas definen su pista en el campo music. El menú y los tres tramos de combate de líder tienen pistas propias. El volumen musical es independiente y se conserva en la colección. Esc suspende la simulación hasta pulsar Continuar y la música sigue sonando. La derrota vuelve al gremio tras el mensaje de rescate.
+
+Cada piso ordinario garantiza dos habitaciones como mínimo. Los avisos de área del jugador son azul claro. Los salvajes anuncian ataques ofensivos y parálisis. La cobertura por especie se resume en js/data/sin-encuentro.md.

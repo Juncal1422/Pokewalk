@@ -476,6 +476,7 @@ function activateRelic(id, owner) {
     Object.assign(wave, {
       owner,
       radius: 3 * reach,
+      warningRadius: 3 * reach,
       hit: new Set(),
       diameter: 1,
     });
@@ -513,6 +514,7 @@ export function useActive(slot) {
     game.batteryEnergy -= 4;
     const radius = attackReach(player.stats) * 3;
     Object.assign(effect('battery', player.x, player.y, 650), {
+      warningRadius: radius,
       visualOwner: player,
       diameter: radius * 2,
     });
@@ -570,6 +572,7 @@ export function useActive(slot) {
     ['dealer', 'mamoswine_fang'].includes(benefitId) ? 'Spin' : 'Charge',
   );
 
+  warnCast(player, benefitId, game.cast);
   if (benefitId === 'dealer') effect('crupier_gamble',player.x,player.y,benefit.rules.shuffleMs/2).follow=player;
   if (benefitId === 'mamoswine_fang') beginFangSpin(player);
 }
@@ -773,7 +776,7 @@ export function releaseSpines(owner) {
 
 // Resuelve la explosión circular, incluido el daño que recibe su propietario.
 function blast(owner) {
-  effect('mine', owner.x, owner.y, 1000).owner = owner;
+  Object.assign(effect('mine', owner.x, owner.y, 1000), { owner, warningRadius:72 });
   for (const target of game.entities) {
     if (
       target.ally ||
@@ -954,7 +957,7 @@ function advanceBone(fx, fraction, now) {
 
 // Impacto terminal de un proyectil. La bomba reserva los fotogramas 10–12 para la explosión.
 function projectileImpact(projectile, x, y, target=null) {
-  const kind=projectile.kind==='bone_throw' ? 'bone_impact' : projectile.kind+'_impact';
+  const kind=['bone_throw','rock_throw'].includes(projectile.kind) ? 'bone_impact' : projectile.kind+'_impact';
   if (effectSheets[kind]) effect(kind,x,y,180,projectile.dir,projectile.owner).follow=target;
   if (projectile.kind === 'fireball') {
     const impact = effect('fireball', x, y, 175, projectile.dir, projectile.owner);
@@ -1052,6 +1055,7 @@ function releaseSpecial(owner, id) {
   } else if (config.burstRange) {
     const radius = config.burstRange * attackReach(owner.stats);
     Object.assign(effect('water_burst', owner.x, owner.y, 350), {
+      warningRadius: radius,
       visualOwner: owner,
       diameter: radius * 2,
     });
@@ -1080,6 +1084,7 @@ function releaseSpecial(owner, id) {
   } else if (id === 'rock_core') {
     const radius = 50;
     const aura = effect('rock_aura', owner.x, owner.y, 1000);
+    aura.warningRadius = radius;
     Object.assign(aura, {
       owner,
       follow: owner,
@@ -1112,6 +1117,8 @@ function releaseSpecial(owner, id) {
 // Cada segmento atraviesa cuerpos. El segundo cuadro inicia el siguiente segmento.
 function erupt(x, y, chain) {
   const fx = effect('erupt', x, y, 180, chain.dir);
+  fx.visualOwner = chain.owner;
+  fx.warningRadius = chain.step/2;
   fx.chain = chain;
   for (const target of game.entities) {
     if (
@@ -1148,6 +1155,32 @@ function finishCastAnimation(owner) {
   else owner.finishingSpecial = true;
 }
 
+const hostileCasts = new Set(['machinery','royalty','rock_core','gunpowder_core','mamoswine_fang',
+  'kingdra_scale','hooh_brooch','groudons_scale']);
+
+function castReach(owner, id) {
+  if (id === 'rock_core') return 50;
+  if (id === 'gunpowder_core') return 72;
+  const multiplier = id === 'hooh_brooch' ? 4 : id === 'royalty' ? 2 : game.benefits.get(id)?.rules?.burstRange ?? 1;
+  return attackReach(owner.stats) * multiplier;
+}
+
+function warnCast(owner, id, cast) {
+  if (!hostileCasts.has(id)) return;
+  const aimed = ['hooh_brooch','groudons_scale'].includes(id);
+  const origin = cast.destination ?? owner;
+  let reach = castReach(owner, id);
+  if (id === 'groudons_scale') {
+    const [dx,dy] = DIR_VEC[cast.dir], length = Math.hypot(dx,dy);
+    const step = game.benefits.get(id).rules.eruptionStep;
+    reach = 0;
+    while (hasSight({x:owner.x+dx*reach/length,y:owner.y+dy*reach/length},
+                    {x:owner.x+dx*(reach+step)/length,y:owner.y+dy*(reach+step)/length})) reach += step;
+  }
+  owner.warning = {x:origin.x, y:origin.y, dir:cast.dir, area:!aimed,
+    reach, width:id === 'groudons_scale' ? 8 : 10, cast, until:gameTime()+700};
+}
+
 // Cada salvaje anuncia su activa durante 500 ms y comprueba la presa,
 // la distancia y la visibilidad antes de empezar. La recarga es la mitad de la del jugador.
 export function updateWildAbility(wild) {
@@ -1157,12 +1190,7 @@ export function updateWildAbility(wild) {
   if (benefitId === 'dealer' || wild.frozenUntil > simulationTime || !benefitId || !wild.hp || !player.hp)
     return false;
   const distance = Math.hypot(player.x - wild.x, player.y - wild.y);
-  const range =
-    (benefitId === 'rock_core' ? 50 : benefitId === 'gunpowder_core'
-      ? 72
-      : attackReach(wild.stats) *
-        (benefitId === 'hooh_brooch' ? 4 : benefitId === 'royalty' ? 2 : game.benefits.get(benefitId)?.rules?.burstRange ?? 1)) +
-    bodyRadius(player);
+  const range = castReach(wild, benefitId) + bodyRadius(player);
   let activeCast = wild.abilityCast;
   if (!activeCast) {
     if (
@@ -1199,19 +1227,7 @@ export function updateWildAbility(wild) {
       dir: wild.dir,
       hit: new Set(),
     };
-    const aimed = ['hooh_brooch','groudons_scale'].includes(benefitId);
-    const origin = destination ?? wild;
-    let reach = range - bodyRadius(player);
-    if (benefitId === 'groudons_scale') {
-      // La cadena llega hasta el último centro de erupción anterior al muro.
-      const [dx,dy] = DIR_VEC[wild.dir], length = Math.hypot(dx,dy);
-      const step = game.benefits.get(benefitId).rules.eruptionStep;
-      reach = 0;
-      while (hasSight({x:wild.x+dx*reach/length,y:wild.y+dy*reach/length},
-                      {x:wild.x+dx*(reach+step)/length,y:wild.y+dy*(reach+step)/length})) reach += step;
-    }
-    wild.warning = {x:origin.x, y:origin.y, dir:wild.dir, area:!aimed,
-      reach, width:benefitId === 'groudons_scale' ? 8 : 10, cast:wild.abilityCast, until:simulationTime+700};
+    warnCast(wild, benefitId, wild.abilityCast);
     wild.path = [];
     setState(wild, 'Charge');
     return true;

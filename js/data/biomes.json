@@ -8,21 +8,14 @@
     "level": 1,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
       "1-8": ["Taillow", "Cherubi", "Budew", "Slakoth", "Hoothoot", "Paras", "Shroomish"],
       "9-16": ["Snover", "Lombre", "Nuzleaf", "Lileep", "Farfetch_d", "Skiploom"],
-      "17-25": [
-        "Munchlax",
-        "Gloom",
-        "Porygon",
-        "Roselia",
-        "Togetic",
-        "Tangela"
-      ],
+      "17-25": ["Munchlax", "Gloom", "Porygon", "Roselia", "Togetic", "Tangela"],
       "26-36": ["Vigoroth", "Chansey", "Jumpluff", "Ludicolo", "Shiftry"],
       "37-50": ["Ambipom", "Clefable", "Bellossom", "Victreebel", "Vileplume", "Blissey"]
     },
@@ -31,19 +24,19 @@
       "9-16": ["Abomasnow", "Cradily", "Leafeon", "Ursaring"],
       "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
       "26-36": ["Celebi", "Shaymin", "Regigigas"],
-      "37-50": ["Celebi", "Slaking"]
+      "37-50": ["Regigigas", "Mewtwo"]
     },
     "paletteStepMs": 200,
     "sparkleStepMs": 100,
     "_probabilidadPorOferta": {
-      "1-8": "11.117%",
-      "9-16": "3.504%",
-      "17-25": "0.789%",
-      "26-36": "0.251%",
-      "37-50": "0.113%"
+      "1-8": "8.644%",
+      "9-16": "2.816%",
+      "17-25": "0.673%",
+      "26-36": "0.220%",
+      "37-50": "0.087%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["normal", "grass"]
+    "encounterTypes": ["normal", "grass"],
+    "music": "Purity Forest.ogg"
   },
   {
     "id": "tiny-meadow",
@@ -54,29 +47,14 @@
     "level": 1,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Skitty",
-        "Hoothoot",
-        "Spearow",
-        "Taillow",
-        "Paras",
-        "Meowth",
-        "Snubbull"
-      ],
+      "1-8": ["Skitty", "Hoothoot", "Spearow", "Taillow", "Paras", "Meowth", "Snubbull"],
       "9-16": ["Skiploom", "Staravia", "Buneary", "Loudred", "Lickitung", "Pidgeotto"],
-      "17-25": [
-        "Munchlax",
-        "Weepinbell",
-        "Grovyle",
-        "Ivysaur",
-        "Togetic",
-        "Tangela"
-      ],
+      "17-25": ["Munchlax", "Weepinbell", "Grovyle", "Ivysaur", "Togetic", "Tangela"],
       "26-36": ["Wigglytuff", "Kecleon", "Persian", "Vigoroth", "Lopunny"],
       "37-50": ["Lopunny", "Staraptor", "Exploud", "Victreebel", "Vileplume"]
     },
@@ -85,17 +63,54 @@
       "9-16": ["Exploud", "Lickilicky", "Leafeon", "Ursaring"],
       "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
       "26-36": ["Celebi", "Regigigas", "Slaking"],
-      "37-50": ["Celebi", "Shaymin"]
+      "37-50": ["Regigigas", "Raikou"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "11.117%",
-      "9-16": "3.504%",
-      "17-25": "0.789%",
-      "26-36": "0.251%",
-      "37-50": "0.113%"
+      "1-8": "8.644%",
+      "9-16": "2.816%",
+      "17-25": "0.673%",
+      "26-36": "0.220%",
+      "37-50": "0.087%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["normal", "grass"]
+    "encounterTypes": ["normal", "grass"],
+    "music": "Tiny Meadow.ogg"
+  },
+  {
+    "id": "purity-cliffs",
+    "name": "Acantilados Pureza",
+    "tileset": "tiled/tilesets/Purity Cliffs.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 1,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Hoppip", "Starly", "Pidgey", "Budew", "Aerodactyl"],
+      "9-16": ["Skiploom", "Staravia", "Spearow", "Taillow", "Honchkrow"],
+      "17-25": ["Grovyle", "Pidgeotto", "Roselia"],
+      "26-36": ["Swellow", "Jumpluff", "Tropius"],
+      "37-50": ["Staraptor", "Pidgeot", "Roserade"]
+    },
+    "leaders": {
+      "1-8": ["Swellow"],
+      "9-16": ["Jumpluff"],
+      "17-25": ["Tropius"],
+      "26-36": ["Shaymin"],
+      "37-50": ["Lugia"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "8.644%",
+      "9-16": "2.816%",
+      "17-25": "0.673%",
+      "26-36": "0.220%",
+      "37-50": "0.087%"
+    },
+    "encounterTypes": ["grass", "flying"],
+    "music": "Purity Forest.ogg"
   },
   {
     "id": "flowers",
@@ -106,8 +121,8 @@
     "level": 2,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": 0,
+      "pasillos": 0,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -122,17 +137,17 @@
       "9-16": ["Abomasnow", "Cradily", "Leafeon", "Exeggutor"],
       "17-25": ["Meganium", "Sceptile", "Exeggutor"],
       "26-36": ["Celebi", "Shaymin"],
-      "37-50": ["Celebi", "Shaymin"]
+      "37-50": ["Entei", "Suicune"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.708%",
-      "9-16": "6.825%",
-      "17-25": "1.537%",
-      "26-36": "0.488%",
-      "37-50": "0.221%"
+      "1-8": "4.438%",
+      "9-16": "5.484%",
+      "17-25": "1.310%",
+      "26-36": "0.428%",
+      "37-50": "0.170%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["grass"]
+    "encounterTypes": ["grass"],
+    "music": "Purity Forest.ogg"
   },
   {
     "id": "autumn-forest",
@@ -143,21 +158,14 @@
     "level": 2,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
       "1-8": ["Ledyba", "Nincada", "Surskit", "Pineco", "Venonat", "Glameow", "Spinarak"],
       "9-16": ["Clefairy", "Staravia", "Pidgeotto", "Anorith", "Kricketune", "Skorupi"],
-      "17-25": [
-        "Ledian",
-        "Yanma",
-        "Beautifly",
-        "Beedrill",
-        "Butterfree",
-        "Delcatty"
-      ],
+      "17-25": ["Ledian", "Yanma", "Beautifly", "Beedrill", "Butterfree", "Delcatty"],
       "26-36": ["Linoone", "Chansey", "Granbull", "Venomoth", "Fearow"],
       "37-50": ["Pidgeot", "Clefable", "Tauros", "Scyther", "Armaldo"]
     },
@@ -166,17 +174,17 @@
       "9-16": ["Staraptor", "Armaldo", "Pinsir", "Shuckle"],
       "17-25": ["Lickilicky", "Yanmega"],
       "26-36": ["Arceus", "Regigigas"],
-      "37-50": ["Regigigas", "Slaking"]
+      "37-50": ["Regigigas", "Lugia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.708%",
-      "9-16": "6.825%",
-      "17-25": "1.537%",
-      "26-36": "0.488%",
-      "37-50": "0.221%"
+      "1-8": "4.438%",
+      "9-16": "5.484%",
+      "17-25": "1.310%",
+      "26-36": "0.428%",
+      "37-50": "0.170%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["normal", "bug"]
+    "encounterTypes": ["normal", "bug"],
+    "music": "Foggy Forest.ogg"
   },
   {
     "id": "purity-beach",
@@ -187,20 +195,13 @@
     "level": 2,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Wingull", "Barboach", "Spheal", "Carvanha", "Goldeen", "Finneon", "Horsea"],
-      "9-16": [
-        "Clamperl",
-        "Mantyke",
-        "Drifloon",
-        "Kabuto",
-        "Omanyte",
-        "Poliwhirl"
-      ],
+      "9-16": ["Clamperl", "Mantyke", "Drifloon", "Kabuto", "Omanyte", "Poliwhirl"],
       "17-25": ["Wailmer", "Marshtomp", "Murkrow", "Prinplup", "Sealeo", "Togetic"],
       "26-36": ["Azumarill", "Pelipper", "Seadra", "Seaking", "Golbat"],
       "37-50": ["Gorebyss", "Huntail", "Mantine", "Politoed", "Wailord"]
@@ -210,17 +211,17 @@
       "9-16": ["Kabutops", "Omastar", "Drifblim", "Politoed"],
       "17-25": ["Walrein", "Milotic", "Togekiss"],
       "26-36": ["Dragonite", "Salamence", "Rayquaza"],
-      "37-50": ["Dragonite", "Salamence"]
+      "37-50": ["Rayquaza", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.708%",
-      "9-16": "6.825%",
-      "17-25": "1.537%",
-      "26-36": "0.488%",
-      "37-50": "0.221%"
+      "1-8": "4.438%",
+      "9-16": "5.484%",
+      "17-25": "1.310%",
+      "26-36": "0.428%",
+      "37-50": "0.170%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "flying"]
+    "encounterTypes": ["water", "flying"],
+    "music": "Purity Beach.ogg"
   },
   {
     "id": "lush-prairie",
@@ -231,8 +232,8 @@
     "level": 2,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
@@ -247,17 +248,54 @@
       "9-16": ["Kangaskhan", "Miltank", "Ursaring", "Exploud"],
       "17-25": ["Tangrowth", "Snorlax", "Togekiss"],
       "26-36": ["Celebi", "Shaymin", "Regigigas"],
-      "37-50": ["Celebi", "Regigigas"]
+      "37-50": ["Regigigas", "Latias"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "5.708%",
-      "9-16": "6.825%",
-      "17-25": "1.537%",
-      "26-36": "0.488%",
-      "37-50": "0.221%"
+      "1-8": "4.438%",
+      "9-16": "5.484%",
+      "17-25": "1.310%",
+      "26-36": "0.428%",
+      "37-50": "0.170%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["normal", "grass"]
+    "encounterTypes": ["normal", "grass"],
+    "music": "Lush Prairie.ogg"
+  },
+  {
+    "id": "uproar-forest",
+    "name": "Bosque Alboroto",
+    "tileset": "tiled/tilesets/Uproar Forest.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 2,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Whismur", "Kricketot", "Chingling", "Hoothoot", "Kangaskhan", "Stantler"],
+      "9-16": ["Loudred", "Volbeat", "Illumise", "Chatot", "Snorlax", "Lickilicky", "Yanmega"],
+      "17-25": ["Kricketune", "Chimecho", "Chatot", "Loudred"],
+      "26-36": ["Exploud", "Kricketune", "Chatot", "Chimecho"],
+      "37-50": ["Exploud", "Chatot", "Volbeat", "Illumise"]
+    },
+    "leaders": {
+      "1-8": ["Loudred"],
+      "9-16": ["Kricketune"],
+      "17-25": ["Exploud"],
+      "26-36": ["Chatot"],
+      "37-50": ["Raikou"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "4.438%",
+      "9-16": "5.484%",
+      "17-25": "1.310%",
+      "26-36": "0.428%",
+      "37-50": "0.170%"
+    },
+    "encounterTypes": ["normal", "flying", "grass", "bug"],
+    "music": "Foggy Forest.ogg"
   },
   {
     "id": "foggy-forest",
@@ -268,28 +306,14 @@
     "level": 3,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
       "1-8": ["Spinarak", "Pineco", "Treecko", "Bulbasaur", "Chikorita", "Venonat", "Skorupi"],
-      "9-16": [
-        "Cascoon",
-        "Kakuna",
-        "Metapod",
-        "Silcoon",
-        "Anorith",
-        "Kricketune"
-      ],
-      "17-25": [
-        "Dustox",
-        "Beautifly",
-        "Butterfree",
-        "Ariados",
-        "Grovyle",
-        "Mothim"
-      ],
+      "9-16": ["Cascoon", "Kakuna", "Metapod", "Silcoon", "Anorith", "Kricketune"],
+      "17-25": ["Dustox", "Beautifly", "Butterfree", "Ariados", "Grovyle", "Mothim"],
       "26-36": ["Carnivine", "Masquerain", "Ninjask", "Breloom", "Forretress"],
       "37-50": ["Vileplume", "Armaldo", "Scyther", "Victreebel", "Heracross"]
     },
@@ -298,17 +322,17 @@
       "9-16": ["Armaldo", "Heracross", "Pinsir", "Shuckle"],
       "17-25": ["Exeggutor", "Sceptile"],
       "26-36": ["Celebi", "Shaymin"],
-      "37-50": ["Celebi", "Shaymin"]
+      "37-50": ["Latios", "Kyogre"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.930%",
-      "9-16": "3.504%",
-      "17-25": "2.993%",
-      "26-36": "0.951%",
-      "37-50": "0.430%"
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["bug", "grass"]
+    "encounterTypes": ["bug", "grass"],
+    "music": "Foggy Forest.ogg"
   },
   {
     "id": "treeshroud",
@@ -319,21 +343,14 @@
     "level": 3,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Burmy", "Turtwig", "Oddish", "Exeggcute", "Budew", "Bellsprout", "Venonat"],
       "9-16": ["Shedinja", "Skorupi", "Snover", "Lombre", "Cacnea", "Kricketune"],
-      "17-25": [
-        "Weepinbell",
-        "Yanma",
-        "Beedrill",
-        "Gloom",
-        "Grotle",
-        "Grovyle"
-      ],
+      "17-25": ["Weepinbell", "Yanma", "Beedrill", "Gloom", "Grotle", "Grovyle"],
       "26-36": ["Mothim", "Wormadam", "Tropius", "Ludicolo", "Cacturne"],
       "37-50": ["Bellossom", "Victreebel", "Vileplume", "Abomasnow", "Scyther", "Scizor"]
     },
@@ -342,17 +359,17 @@
       "9-16": ["Shuckle", "Exeggutor", "Pinsir", "Heracross"],
       "17-25": ["Torterra", "Sceptile", "Yanmega"],
       "26-36": ["Celebi", "Shaymin"],
-      "37-50": ["Shaymin", "Celebi"]
+      "37-50": ["Groudon", "Uxie"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.930%",
-      "9-16": "3.504%",
-      "17-25": "2.993%",
-      "26-36": "0.951%",
-      "37-50": "0.430%"
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["bug", "grass"]
+    "encounterTypes": ["bug", "grass"],
+    "music": "Treeshroud Forest.ogg"
   },
   {
     "id": "lake",
@@ -363,20 +380,12 @@
     "level": 3,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Wingull",
-        "Barboach",
-        "Horsea",
-        "Poliwag",
-        "Remoraid",
-        "Shellder",
-        "Corphish"
-      ],
+      "1-8": ["Wingull", "Barboach", "Horsea", "Poliwag", "Remoraid", "Shellder", "Corphish", "Lotad"],
       "9-16": ["Finneon", "Cacnea", "Lombre", "Nuzleaf", "Poliwhirl", "Kabuto"],
       "17-25": ["Marill", "Gloom", "Croconaw", "Marshtomp", "Wartortle", "Bibarel"],
       "26-36": ["Seadra", "Lumineon", "Cacturne", "Ludicolo", "Shiftry"],
@@ -387,17 +396,17 @@
       "9-16": ["Poliwrath", "Vaporeon", "Lapras", "Tentacruel"],
       "17-25": ["Feraligatr", "Milotic", "Blastoise"],
       "26-36": ["Suicune", "Manaphy", "Kyogre"],
-      "37-50": ["Manaphy", "Shaymin"]
+      "37-50": ["Suicune", "Kyogre"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.930%",
-      "9-16": "3.504%",
-      "17-25": "2.993%",
-      "26-36": "0.951%",
-      "37-50": "0.430%"
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "grass"]
+    "encounterTypes": ["water", "grass"],
+    "music": "Purity Beach.ogg"
   },
   {
     "id": "amp-plains",
@@ -408,13 +417,13 @@
     "level": 3,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Shinx", "Mareep", "Electrike", "Chinchou", "Slakoth", "Eevee", "Teddiursa"],
-      "9-16": ["Pichu", "Magnemite", "Voltorb", "Elekid", "Luxio", "Flaaffy"],
+      "9-16": ["Pichu", "Magnemite", "Voltorb", "Elekid", "Luxio", "Flaaffy", "Electrode", "Jolteon"],
       "17-25": ["Pikachu", "Munchlax", "Pachirisu", "Plusle", "Togetic", "Minun"],
       "26-36": ["Purugly", "Girafarig", "Lanturn", "Magneton", "Manectric"],
       "37-50": ["Manectric", "Pidgeot", "Lopunny", "Dodrio", "Rotom", "Electivire"]
@@ -424,19 +433,19 @@
       "9-16": ["Electrode", "Ampharos", "Luxray", "Jolteon"],
       "17-25": ["Snorlax", "Togekiss", "Lickilicky"],
       "26-36": ["Raikou", "Regigigas", "Arceus"],
-      "37-50": ["Raikou", "Slaking"]
+      "37-50": ["Raikou", "Regigigas"]
     },
     "paletteStepMs": 200,
     "sparkleStepMs": 100,
     "_probabilidadPorOferta": {
-      "1-8": "2.930%",
-      "9-16": "3.504%",
-      "17-25": "2.993%",
-      "26-36": "0.951%",
-      "37-50": "0.430%"
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["electric", "normal"]
+    "encounterTypes": ["electric", "normal"],
+    "music": "Amp Plains.ogg"
   },
   {
     "id": "lead-beach",
@@ -447,20 +456,13 @@
     "level": 3,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Beldum", "Mudkip", "Piplup", "Krabby", "Seel", "Shellos", "Corphish"],
-      "9-16": [
-        "Magnemite",
-        "Aron",
-        "Chinchou",
-        "Luvdisc",
-        "Omanyte",
-        "Poliwhirl"
-      ],
+      "9-16": ["Magnemite", "Aron", "Chinchou", "Luvdisc", "Omanyte", "Poliwhirl"],
       "17-25": ["Wailmer", "Marshtomp", "Prinplup", "Metang", "Lairon", "Bibarel"],
       "26-36": ["Lanturn", "Magneton", "Dewgong", "Kingler", "Lumineon"],
       "37-50": ["Slowbro", "Slowking", "Omastar", "Politoed", "Wailord"]
@@ -470,17 +472,17 @@
       "9-16": ["Omastar", "Golduck", "Politoed", "Milotic"],
       "17-25": ["Empoleon", "Lapras", "Metagross"],
       "26-36": ["Suicune", "Manaphy", "Palkia"],
-      "37-50": ["Metagross", "Kyogre"]
+      "37-50": ["Kyogre", "Palkia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.930%",
-      "9-16": "3.504%",
-      "17-25": "2.993%",
-      "26-36": "0.951%",
-      "37-50": "0.430%"
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "steel"]
+    "encounterTypes": ["water", "steel"],
+    "music": "Lead Beach.ogg"
   },
   {
     "id": "cloud-meadow",
@@ -491,33 +493,144 @@
     "level": 3,
     "canCross": ["fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
       "1-8": ["Whismur", "Combee", "Starly", "Zubat", "Swablu", "Natu", "Doduo"],
-      "9-16": ["Azurill", "Smeargle", "Staravia", "Mantyke", "Loudred", "Farfetch_d"],
+      "9-16": ["Azurill", "Smeargle", "Staravia", "Loudred", "Farfetch_d", "Noctowl"],
       "17-25": ["Togetic", "Chatot", "Dunsparce", "Furret", "Gligar", "Murkrow"],
       "26-36": ["Masquerain", "Girafarig", "Golbat", "Ninjask", "Porygon2"],
-      "37-50": ["Mantine", "Staraptor", "Exploud", "Miltank", "Scyther"]
+      "37-50": ["Staraptor", "Exploud", "Miltank", "Scyther"]
     },
     "leaders": {
       "1-8": ["Skarmory", "Xatu", "Vespiquen", "Dodrio"],
-      "9-16": ["Mantine", "Altaria", "Gyarados", "Aerodactyl"],
-      "17-25": ["Gyarados", "Togekiss"],
+      "9-16": ["Altaria", "Aerodactyl"],
+      "17-25": ["Togekiss"],
       "26-36": ["Ho_Oh", "Lugia", "Rayquaza"],
-      "37-50": ["Dragonite", "Salamence"]
+      "37-50": ["Lugia", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "2.930%",
-      "9-16": "3.504%",
-      "17-25": "2.993%",
-      "26-36": "0.951%",
-      "37-50": "0.430%"
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["flying", "normal"]
+    "encounterTypes": ["flying", "normal"],
+    "music": "Cloud Meadow.ogg"
+  },
+  {
+    "id": "shallow-sea",
+    "name": "Mar Somero",
+    "tileset": "tiled/tilesets/Shallow Sea.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 3,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Wingull", "Staryu", "Krabby", "Shellder", "Corsola"],
+      "9-16": ["Finneon", "Horsea", "Clamperl", "Buizel", "Milotic"],
+      "17-25": ["Seadra", "Starmie", "Kingler", "Floatzel"],
+      "26-36": ["Cloyster", "Pelipper", "Lumineon", "Corsola"],
+      "37-50": ["Slowking", "Vaporeon", "Kingdra"]
+    },
+    "leaders": {
+      "1-8": ["Kingler"],
+      "9-16": ["Starmie"],
+      "17-25": ["Kingdra"],
+      "26-36": ["Manaphy"],
+      "37-50": ["Suicune"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
+    },
+    "encounterTypes": ["water"],
+    "music": "Deep Sea.ogg"
+  },
+  {
+    "id": "lower-brine-cave",
+    "name": "Cueva Salina Inferior",
+    "tileset": "tiled/tilesets/Lower Brine Cave.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 3,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Barboach", "Anorith", "Kabuto", "Wooper", "Slowpoke"],
+      "9-16": ["Omanyte", "Corphish", "Mudkip", "Onix", "Steelix"],
+      "17-25": ["Kabutops", "Whiscash", "Anorith", "Marshtomp"],
+      "26-36": ["Armaldo", "Omastar", "Relicanth", "Quagsire"],
+      "37-50": ["Swampert", "Kabutops", "Gastrodon"]
+    },
+    "leaders": {
+      "1-8": ["Whiscash"],
+      "9-16": ["Kabutops"],
+      "17-25": ["Armaldo"],
+      "26-36": ["Omastar"],
+      "37-50": ["Kyogre"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
+    },
+    "encounterTypes": ["ground", "rock", "water"],
+    "music": "Lower Brine Cave.ogg"
+  },
+  {
+    "id": "drenched-bluff",
+    "name": "Risco Empapado",
+    "tileset": "tiled/tilesets/Drenched Bluff.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 3,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Spheal", "Seel", "Geodude", "Shellos", "Squirtle", "Totodile"],
+      "9-16": ["Snorunt", "Sealeo", "Buizel", "Onix", "Tentacruel", "Weavile", "Glaceon"],
+      "17-25": ["Dewgong", "Graveler", "Pelipper", "Corsola"],
+      "26-36": ["Walrein", "Glalie", "Cloyster", "Golem"],
+      "37-50": ["Lapras", "Froslass", "Omastar", "Walrein"]
+    },
+    "leaders": {
+      "1-8": ["Sealeo"],
+      "9-16": ["Dewgong"],
+      "17-25": ["Cloyster"],
+      "26-36": ["Lapras"],
+      "37-50": ["Suicune"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "2.278%",
+      "9-16": "2.816%",
+      "17-25": "2.552%",
+      "26-36": "0.833%",
+      "37-50": "0.331%"
+    },
+    "encounterTypes": ["water", "ice", "rock"],
+    "music": "Drenched Bluff.ogg"
   },
   {
     "id": "dusk-forest",
@@ -528,8 +641,8 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
@@ -544,17 +657,17 @@
       "9-16": ["Drapion", "Houndoom", "Spiritomb", "Umbreon"],
       "17-25": ["Umbreon"],
       "26-36": ["Darkrai", "Tyranitar"],
-      "37-50": ["Darkrai", "Tyranitar"]
+      "37-50": ["Mesprit", "Azelf"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["dark", "bug"]
+    "encounterTypes": ["dark", "bug"],
+    "music": "Dusk Forest.ogg"
   },
   {
     "id": "ruby-road",
@@ -565,13 +678,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Slugma", "Vulpix", "Charmander", "Chimchar", "Cyndaquil", "Torchic", "Numel"],
-      "9-16": ["Torchic", "Houndour", "Growlithe", "Shieldon", "Magby", "Anorith"],
+      "9-16": ["Torchic", "Houndour", "Growlithe", "Shieldon", "Magby", "Anorith", "Flareon"],
       "17-25": ["Charmeleon", "Combusken", "Quilava", "Ponyta", "Corsola", "Monferno"],
       "26-36": ["Magcargo", "Lunatone", "Solrock", "Camerupt", "Torkoal"],
       "37-50": ["Bastiodon", "Golem", "Magmar", "Houndoom", "Rapidash"]
@@ -584,14 +697,14 @@
       "37-50": ["Heatran", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fire", "rock"]
+    "encounterTypes": ["fire", "rock"],
+    "music": "Deep Cave.ogg"
   },
   {
     "id": "boulder-quarry",
@@ -602,20 +715,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Bonsly", "Baltoy", "Cubone", "Aron", "Phanpy", "Geodude", "Hippopotas"],
-      "9-16": [
-        "Hippopotas",
-        "Vibrava",
-        "Rhyhorn",
-        "Cranidos",
-        "Shieldon",
-        "Nosepass"
-      ],
+      "9-16": ["Hippopotas", "Vibrava", "Rhyhorn", "Cranidos", "Shieldon", "Nosepass"],
       "17-25": ["Marshtomp", "Pupitar", "Sudowoodo", "Marowak", "Graveler", "Corsola"],
       "26-36": ["Lairon", "Piloswine", "Camerupt", "Whiscash", "Gastrodon"],
       "37-50": ["Rhydon", "Bastiodon", "Golem", "Rampardos", "Donphan"]
@@ -625,17 +731,17 @@
       "9-16": ["Bastiodon", "Rampardos", "Donphan", "Probopass"],
       "17-25": ["Swampert", "Tyranitar"],
       "26-36": ["Tyranitar", "Garchomp", "Groudon"],
-      "37-50": ["Groudon", "Garchomp"]
+      "37-50": ["Groudon", "Dialga"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ground"]
+    "encounterTypes": ["rock", "ground"],
+    "music": "Boulder Quarry.ogg"
   },
   {
     "id": "cobalt-cave",
@@ -646,13 +752,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
-      "1-8": ["Bonsly", "Beldum", "Bronzor", "Geodude", "Larvitar"],
-      "9-16": ["Magnemite", "Aron", "Cranidos", "Shieldon", "Mawile", "Rhyhorn"],
+      "1-8": ["Bonsly", "Beldum", "Bronzor", "Geodude", "Larvitar", "Shuckle"],
+      "9-16": ["Magnemite", "Aron", "Cranidos", "Shieldon", "Mawile", "Rhyhorn", "Probopass"],
       "17-25": ["Graveler", "Pupitar", "Metang", "Lairon", "Onix", "Sudowoodo"],
       "26-36": ["Lunatone", "Forretress", "Magneton", "Skarmory", "Lairon"],
       "37-50": ["Bastiodon", "Golem", "Bronzong", "Armaldo", "Rhydon"]
@@ -662,17 +768,17 @@
       "9-16": ["Bastiodon", "Rampardos", "Bronzong", "Lucario"],
       "17-25": ["Metagross", "Tyranitar", "Aggron"],
       "26-36": ["Heatran", "Jirachi", "Metagross"],
-      "37-50": ["Jirachi", "Metagross"]
+      "37-50": ["Heatran", "Dialga"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "steel"]
+    "encounterTypes": ["rock", "steel"],
+    "music": "Deep Cave.ogg"
   },
   {
     "id": "deep-cave",
@@ -683,8 +789,8 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -699,17 +805,17 @@
       "9-16": ["Cradily", "Kabutops", "Omastar", "Donphan"],
       "17-25": ["Swampert", "Garchomp"],
       "26-36": ["Garchomp", "Tyranitar", "Groudon"],
-      "37-50": ["Groudon", "Garchomp"]
+      "37-50": ["Groudon", "Giratina"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ground"]
+    "encounterTypes": ["rock", "ground"],
+    "music": "Deep Cave.ogg"
   },
   {
     "id": "steam-cave",
@@ -720,21 +826,14 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Slugma", "Nincada", "Vulpix", "Sandshrew", "Numel", "Torchic", "Chimchar"],
       "9-16": ["Houndour", "Phanpy", "Growlithe", "Torchic", "Hippopotas", "Magby"],
-      "17-25": [
-        "Charmeleon",
-        "Combusken",
-        "Monferno",
-        "Quilava",
-        "Gabite",
-        "Ponyta"
-      ],
+      "17-25": ["Charmeleon", "Combusken", "Monferno", "Quilava", "Gabite", "Ponyta"],
       "26-36": ["Piloswine", "Sandslash", "Camerupt", "Torkoal", "Magcargo"],
       "37-50": ["Magmar", "Donphan", "Houndoom", "Rapidash", "Rhydon"]
     },
@@ -743,17 +842,17 @@
       "9-16": ["Claydol", "Houndoom", "Ninetales", "Flareon"],
       "17-25": ["Arcanine", "Garchomp", "Infernape"],
       "26-36": ["Entei", "Heatran", "Ho_Oh"],
-      "37-50": ["Heatran", "Garchomp"]
+      "37-50": ["Heatran", "Entei"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fire", "ground"]
+    "encounterTypes": ["fire", "ground"],
+    "music": "Steam Cave.ogg"
   },
   {
     "id": "chasm-cave",
@@ -764,34 +863,34 @@
     "level": 4,
     "canCross": ["fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Bonsly", "Duskull", "Shuppet", "Gastly", "Geodude", "Larvitar", "Aron"],
-      "9-16": ["Aron", "Drifloon", "Cranidos", "Shieldon", "Kabuto", "Sableye"],
-      "17-25": ["Haunter", "Pupitar", "Sudowoodo", "Lairon", "Graveler", "Corsola"],
+      "9-16": ["Aron", "Drifloon", "Cranidos", "Shieldon", "Sableye"],
+      "17-25": ["Haunter", "Pupitar", "Sudowoodo", "Lairon", "Graveler"],
       "26-36": ["Misdreavus", "Banette", "Dusclops", "Solrock", "Froslass"],
       "37-50": ["Mismagius", "Rampardos", "Drifblim", "Gengar", "Spiritomb"]
     },
     "leaders": {
       "1-8": ["Rotom", "Banette", "Shuckle", "Spiritomb"],
-      "9-16": ["Bastiodon", "Kabutops", "Drifblim", "Spiritomb"],
+      "9-16": ["Bastiodon", "Drifblim", "Spiritomb"],
       "17-25": ["Aggron", "Tyranitar"],
       "26-36": ["Tyranitar", "Giratina"],
-      "37-50": ["Tyranitar", "Giratina"]
+      "37-50": ["Giratina", "Cresselia"]
     },
     "wallMaterial": "void",
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ghost"]
+    "encounterTypes": ["rock", "ghost"],
+    "music": "Chasm Cave.ogg"
   },
   {
     "id": "mystery-jungle",
@@ -802,29 +901,14 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Kricketot",
-        "Weedle",
-        "Seedot",
-        "Surskit",
-        "Cherubi",
-        "Venonat",
-        "Exeggcute"
-      ],
+      "1-8": ["Kricketot", "Weedle", "Seedot", "Surskit", "Cherubi", "Venonat", "Exeggcute"],
       "9-16": ["Oddish", "Skorupi", "Cacnea", "Nuzleaf", "Snover", "Kricketune"],
-      "17-25": [
-        "Kricketune",
-        "Dustox",
-        "Beedrill",
-        "Gloom",
-        "Bayleef",
-        "Grovyle"
-      ],
+      "17-25": ["Kricketune", "Dustox", "Beedrill", "Gloom", "Bayleef", "Grovyle"],
       "26-36": ["Cherrim", "Masquerain", "Cacturne", "Shiftry", "Ludicolo"],
       "37-50": ["Bellossom", "Vileplume", "Scyther", "Vespiquen", "Heracross"]
     },
@@ -833,17 +917,17 @@
       "9-16": ["Heracross", "Pinsir", "Shuckle", "Abomasnow"],
       "17-25": ["Exeggutor", "Sceptile", "Meganium"],
       "26-36": ["Celebi", "Shaymin"],
-      "37-50": ["Celebi", "Shaymin"]
+      "37-50": ["Mewtwo", "Latias"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["bug", "grass"]
+    "encounterTypes": ["bug", "grass"],
+    "music": "Mystery Jungle.ogg"
   },
   {
     "id": "water-maze",
@@ -855,20 +939,12 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Feebas",
-        "Magikarp",
-        "Shellder",
-        "Buizel",
-        "Luvdisc",
-        "Tentacool",
-        "Staryu"
-      ],
+      "1-8": ["Feebas", "Magikarp", "Shellder", "Buizel", "Luvdisc", "Tentacool", "Staryu"],
       "9-16": ["Goldeen", "Krabby", "Seel", "Chinchou", "Clamperl", "Mantyke"],
       "17-25": ["Wailmer", "Croconaw", "Prinplup", "Wartortle", "Bibarel", "Onix"],
       "26-36": ["Seaking", "Lanturn", "Crawdaunt", "Dewgong", "Kingler"],
@@ -879,17 +955,17 @@
       "9-16": ["Huntail", "Mantine", "Relicanth", "Floatzel"],
       "17-25": ["Blastoise", "Gyarados", "Milotic"],
       "26-36": ["Suicune", "Manaphy", "Garchomp"],
-      "37-50": ["Kyogre", "Palkia"]
+      "37-50": ["Palkia", "Kyogre"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "ground"]
+    "encounterTypes": ["water", "ground"],
+    "music": "Water Maze.ogg"
   },
   {
     "id": "deep-manglar",
@@ -900,48 +976,33 @@
     "level": 4,
     "canCross": ["fly"],
     "layoutModifier": {
-      "pasillos": -1,
-      "habitaciones": -1,
+      "pasillos": 0,
+      "habitaciones": 0,
       "cruces": -1
     },
     "wild": {
-      "1-8": [
-        "Lotad",
-        "Remoraid",
-        "Squirtle",
-        "Totodile",
-        "Slowpoke",
-        "Psyduck",
-        "Cacnea"
-      ],
-      "9-16": ["Krabby", "Seel", "Tentacool", "Lombre", "Nuzleaf", "Staryu"],
-      "17-25": [
-        "Weepinbell",
-        "Roselia",
-        "Croconaw",
-        "Ivysaur",
-        "Parasect",
-        "Wartortle"
-      ],
-      "26-36": ["Cherrim", "Dewgong", "Kingler", "Shiftry", "Lanturn"],
-      "37-50": ["Ludicolo", "Slowbro", "Slowking", "Victreebel", "Golduck"]
+      "1-8": ["Cacnea"],
+      "9-16": ["Nuzleaf", "Exeggutor", "Sunflora", "Tangrowth", "Leafeon"],
+      "17-25": ["Weepinbell", "Roselia", "Ivysaur", "Parasect"],
+      "26-36": ["Cherrim", "Shiftry"],
+      "37-50": ["Victreebel"]
     },
     "leaders": {
-      "1-8": ["Cacturne", "Octillery", "Slowbro", "Slowking"],
-      "9-16": ["Slowbro", "Slowking", "Floatzel", "Golduck"],
-      "17-25": ["Roserade", "Venusaur", "Milotic"],
-      "26-36": ["Suicune", "Celebi", "Manaphy"],
-      "37-50": ["Manaphy", "Kyogre"]
+      "1-8": ["Cacturne"],
+      "9-16": ["Ivysaur", "Gloom", "Parasect", "Weepinbell"],
+      "17-25": ["Roserade", "Venusaur"],
+      "26-36": ["Celebi"],
+      "37-50": ["Latios"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "grass"]
+    "encounterTypes": ["water", "grass"],
+    "music": "Mystery Jungle.ogg"
   },
   {
     "id": "miracle-sea",
@@ -952,20 +1013,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Spearow", "Swablu", "Psyduck", "Buizel", "Tentacool", "Staryu", "Natu"],
-      "9-16": [
-        "Natu",
-        "Shellos",
-        "Delibird",
-        "Finneon",
-        "Skiploom",
-        "Clamperl"
-      ],
+      "9-16": ["Natu", "Shellos", "Delibird", "Finneon", "Skiploom", "Clamperl", "Gyarados"],
       "17-25": ["Ledian", "Yanma", "Murkrow", "Togetic", "Mothim", "Gligar"],
       "26-36": ["Golbat", "Swellow", "Jumpluff", "Lumineon", "Xatu"],
       "37-50": ["Gorebyss", "Altaria", "Floatzel", "Golduck", "Wailord", "Phione"]
@@ -975,17 +1029,17 @@
       "9-16": ["Gorebyss", "Huntail", "Floatzel", "Tentacruel"],
       "17-25": ["Lapras", "Milotic", "Togekiss"],
       "26-36": ["Dragonite", "Salamence", "Lugia"],
-      "37-50": ["Dragonite", "Manaphy"]
+      "37-50": ["Lugia", "Rayquaza"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "flying"]
+    "encounterTypes": ["water", "flying"],
+    "music": "Miracle Sea.ogg"
   },
   {
     "id": "mt.-travail",
@@ -996,8 +1050,8 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1012,17 +1066,17 @@
       "9-16": ["Toxicroak", "Drifblim", "Lucario", "Heracross"],
       "17-25": ["Machamp", "Blaziken", "Togekiss"],
       "26-36": ["Dragonite", "Salamence", "Rayquaza"],
-      "37-50": ["Dragonite", "Salamence"]
+      "37-50": ["Rayquaza", "Lugia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fighting", "flying"]
+    "encounterTypes": ["fighting", "flying"],
+    "music": "Mt. Travail.ogg"
   },
   {
     "id": "mt.-freeze",
@@ -1033,8 +1087,8 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
@@ -1049,17 +1103,17 @@
       "9-16": ["Abomasnow", "Armaldo", "Glaceon", "Lapras"],
       "17-25": ["Lapras", "Walrein", "Aggron"],
       "26-36": ["Tyranitar"],
-      "37-50": ["Tyranitar"]
+      "37-50": ["Uxie"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ice", "rock"]
+    "encounterTypes": ["ice", "rock"],
+    "music": "Mt. Freeze.ogg"
   },
   {
     "id": "concealed-ruins",
@@ -1070,13 +1124,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Ralts", "Wynaut", "Chingling", "Smoochum", "Mime_Jr_", "Spoink", "Meditite"],
-      "9-16": ["Abra", "Drowzee", "Drifloon", "Natu", "Exeggcute", "Unown"],
+      "9-16": ["Abra", "Drowzee", "Drifloon", "Natu", "Exeggcute", "Unown", "Espeon"],
       "17-25": ["Kirlia", "Kadabra", "Wobbuffet", "Metang", "Medicham", "Sableye"],
       "26-36": ["Chimecho", "Dusclops", "Jynx", "Mr_Mime", "Grumpig"],
       "37-50": ["Hypno", "Alakazam", "Slowbro", "Slowking", "Bronzong"]
@@ -1086,17 +1140,17 @@
       "9-16": ["Drifblim", "Espeon", "Slowbro", "Slowking"],
       "17-25": ["Espeon", "Exeggutor", "Metagross"],
       "26-36": ["Deoxys", "Latios", "Mew"],
-      "37-50": ["Latias", "Metagross"]
+      "37-50": ["Latias", "Latios"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["psychic", "ghost"]
+    "encounterTypes": ["psychic", "ghost"],
+    "music": "Concealed Ruins.ogg"
   },
   {
     "id": "badlands",
@@ -1107,13 +1161,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Wooper", "Diglett", "Trapinch", "Sandshrew", "Numel", "Carvanha", "Barboach"],
-      "9-16": ["Vibrava", "Rhyhorn", "Sableye", "Onix", "Nuzleaf", "Phanpy"],
+      "9-16": ["Vibrava", "Rhyhorn", "Sableye", "Onix", "Nuzleaf", "Phanpy", "Umbreon"],
       "17-25": ["Graveler", "Gabite", "Pupitar", "Dugtrio", "Sneasel", "Mightyena"],
       "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
       "37-50": ["Rhydon", "Golem", "Drapion", "Spiritomb", "Shiftry"]
@@ -1123,17 +1177,17 @@
       "9-16": ["Steelix", "Flygon", "Spiritomb", "Umbreon"],
       "17-25": ["Garchomp", "Tyranitar"],
       "26-36": ["Darkrai", "Groudon", "Garchomp"],
-      "37-50": ["Darkrai", "Garchomp"]
+      "37-50": ["Groudon", "Mesprit"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ground", "dark"]
+    "encounterTypes": ["ground", "dark"],
+    "music": "Spacial Cliffs.ogg"
   },
   {
     "id": "joyous-tower",
@@ -1144,29 +1198,14 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 1,
+      "pasillos": 1,
+      "habitaciones": 2,
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Igglybuff",
-        "Sentret",
-        "Cleffa",
-        "Happiny",
-        "Zigzagoon",
-        "Eevee",
-        "Teddiursa"
-      ],
+      "1-8": ["Igglybuff", "Sentret", "Cleffa", "Happiny", "Zigzagoon", "Eevee", "Teddiursa"],
       "9-16": ["Clefairy", "Staravia", "Buneary", "Loudred", "Pidgeotto", "Farfetch_d"],
-      "17-25": [
-        "Lickitung",
-        "Munchlax",
-        "Porygon",
-        "Delcatty",
-        "Togetic",
-        "Furret"
-      ],
+      "17-25": ["Lickitung", "Munchlax", "Porygon", "Delcatty", "Togetic", "Furret"],
       "26-36": ["Linoone", "Kecleon", "Persian", "Vigoroth", "Fearow"],
       "37-50": ["Castform", "Linoone", "Wigglytuff", "Gallade"]
     },
@@ -1175,17 +1214,17 @@
       "9-16": ["Staraptor", "Exploud", "Ursaring", "Kangaskhan"],
       "17-25": ["Lickilicky", "Snorlax", "Togekiss"],
       "26-36": ["Togekiss", "Regigigas", "Slaking"],
-      "37-50": ["Togekiss", "Slaking"]
+      "37-50": ["Regigigas", "Azelf"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["normal"]
+    "encounterTypes": ["normal"],
+    "music": "Joyous Tower.ogg"
   },
   {
     "id": "barren-valley",
@@ -1196,21 +1235,14 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Swinub", "Baltoy", "Geodude", "Gible", "Larvitar", "Stunky", "Numel"],
       "9-16": ["Cubone", "Hippopotas", "Houndour", "Vibrava", "Stunky", "Nuzleaf"],
-      "17-25": [
-        "Graveler",
-        "Marshtomp",
-        "Gabite",
-        "Pupitar",
-        "Mightyena",
-        "Marowak"
-      ],
+      "17-25": ["Graveler", "Marshtomp", "Gabite", "Pupitar", "Mightyena", "Marowak"],
       "26-36": ["Dugtrio", "Marowak", "Gligar", "Quagsire", "Sneasel"],
       "37-50": ["Rhydon", "Golem", "Houndoom", "Spiritomb", "Drapion"]
     },
@@ -1219,17 +1251,17 @@
       "9-16": ["Claydol", "Drapion", "Houndoom", "Umbreon"],
       "17-25": ["Swampert", "Garchomp", "Tyranitar"],
       "26-36": ["Swampert", "Darkrai", "Garchomp"],
-      "37-50": ["Groudon", "Darkrai"]
+      "37-50": ["Groudon", "Cresselia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ground", "dark"]
+    "encounterTypes": ["ground", "dark"],
+    "music": "Barren Valley.ogg"
   },
   {
     "id": "steel",
@@ -1240,13 +1272,13 @@
     "level": 4,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 1,
+      "pasillos": 2,
+      "habitaciones": 2,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Makuhita", "Meditite", "Riolu", "Bronzor", "Croagunk", "Beldum", "Machop"],
-      "9-16": ["Machop", "Magnemite", "Aron", "Shieldon", "Mawile"],
+      "9-16": ["Machop", "Magnemite", "Aron", "Shieldon", "Mawile", "Lucario"],
       "17-25": ["Combusken", "Machoke", "Monferno", "Medicham", "Lairon", "Metang"],
       "26-36": ["Hitmonchan", "Hitmonlee", "Primeape", "Magneton", "Lairon"],
       "37-50": ["Toxicroak", "Bronzong", "Heracross", "Hariyama", "Bastiodon", "Magnezone"]
@@ -1256,17 +1288,91 @@
       "9-16": ["Toxicroak", "Bronzong", "Bastiodon", "Heracross"],
       "17-25": ["Aggron", "Blaziken", "Infernape"],
       "26-36": ["Heatran", "Jirachi", "Dialga"],
-      "37-50": ["Jirachi", "Metagross"]
+      "37-50": ["Dialga", "Heatran"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "1.504%",
-      "9-16": "1.799%",
-      "17-25": "2.993%",
-      "26-36": "1.852%",
-      "37-50": "0.837%"
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["steel", "fighting"]
+    "encounterTypes": ["steel", "fighting"],
+    "music": "Steel Aegis.ogg"
+  },
+  {
+    "id": "murky-forest",
+    "name": "Bosque Turbio",
+    "tileset": "tiled/tilesets/Murky Forest.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 4,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Gastly", "Ekans", "Weedle", "Stunky", "Qwilfish"],
+      "9-16": ["Shuppet", "Duskull", "Gulpin", "Haunter"],
+      "17-25": ["Misdreavus", "Arbok", "Golbat", "Skorupi"],
+      "26-36": ["Dusclops", "Weezing", "Banette", "Seviper"],
+      "37-50": ["Gengar", "Dusknoir", "Drapion", "Mismagius"]
+    },
+    "leaders": {
+      "1-8": ["Arbok"],
+      "9-16": ["Haunter"],
+      "17-25": ["Banette"],
+      "26-36": ["Dusknoir"],
+      "37-50": ["Giratina"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
+    },
+    "encounterTypes": ["ghost", "poison"],
+    "music": "Murky Forest.ogg"
+  },
+  {
+    "id": "shimmer-desert",
+    "name": "Desierto Centelleante",
+    "tileset": "tiled/tilesets/Shimmer Desert.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 4,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": ["Trapinch", "Sandshrew", "Nincada", "Cacnea", "Pinsir"],
+      "9-16": ["Baltoy", "Vibrava", "Anorith", "Diglett"],
+      "17-25": ["Hippopotas", "Gligar", "Sandslash", "Pupitar"],
+      "26-36": ["Claydol", "Armaldo", "Ninjask", "Flygon"],
+      "37-50": ["Hippowdon", "Gliscor", "Drapion", "Garchomp"]
+    },
+    "leaders": {
+      "1-8": ["Sandslash"],
+      "9-16": ["Armaldo"],
+      "17-25": ["Flygon"],
+      "26-36": ["Garchomp"],
+      "37-50": ["Groudon"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "1.169%",
+      "9-16": "1.446%",
+      "17-25": "2.552%",
+      "26-36": "1.623%",
+      "37-50": "0.644%"
+    },
+    "encounterTypes": ["ground", "bug"],
+    "music": "Shimmer Desert.ogg"
   },
   {
     "id": "deep-limestone-cavern",
@@ -1277,28 +1383,13 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Wooper",
-        "Diglett",
-        "Nincada",
-        "Barboach",
-        "Trapinch",
-        "Gible",
-        "Sandshrew"
-      ],
-      "9-16": [
-        "Cubone",
-        "Vibrava",
-        "Cranidos",
-        "Shieldon",
-        "Kabuto",
-        "Omanyte"
-      ],
+      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Trapinch", "Gible", "Sandshrew"],
+      "9-16": ["Cubone", "Vibrava", "Cranidos", "Shieldon", "Kabuto", "Omanyte"],
       "17-25": ["Nosepass", "Marshtomp", "Gabite", "Dugtrio", "Marowak", "Sudowoodo"],
       "26-36": ["Gligar", "Piloswine", "Sandslash", "Whiscash", "Gastrodon"],
       "37-50": ["Relicanth", "Bastiodon", "Kabutops", "Rampardos", "Claydol"]
@@ -1308,17 +1399,17 @@
       "9-16": ["Bastiodon", "Kabutops", "Omastar", "Rampardos"],
       "17-25": ["Swampert", "Garchomp"],
       "26-36": ["Garchomp", "Tyranitar", "Groudon"],
-      "37-50": ["Garchomp", "Groudon"]
+      "37-50": ["Groudon", "Mewtwo"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ground"]
+    "encounterTypes": ["rock", "ground"],
+    "music": "Deep Limestone Cavern.ogg"
   },
   {
     "id": "magma_cavern",
@@ -1329,20 +1420,13 @@
     "level": 5,
     "canCross": ["lavawalk", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Slugma", "Vulpix", "Numel", "Charmander", "Sandshrew", "Chimchar"],
-      "9-16": [
-        "Charmander",
-        "Cyndaquil",
-        "Cubone",
-        "Houndour",
-        "Growlithe",
-        "Rhyhorn"
-      ],
+      "9-16": ["Charmander", "Cyndaquil", "Cubone", "Houndour", "Growlithe", "Rhyhorn", "Arcanine"],
       "17-25": ["Charmeleon", "Quilava", "Ponyta", "Marowak", "Combusken", "Gabite"],
       "26-36": ["Marowak", "Magcargo", "Camerupt", "Torkoal", "Rhydon", "Magmar"],
       "37-50": ["Houndoom", "Rapidash", "Rhyperior", "Magmortar", "Magmar"]
@@ -1355,14 +1439,14 @@
       "37-50": ["Groudon", "Ho_Oh"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fire", "ground"]
+    "encounterTypes": ["fire", "ground"],
+    "music": "Magma Cavern.ogg"
   },
   {
     "id": "jade-caverns",
@@ -1373,8 +1457,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1389,17 +1473,17 @@
       "9-16": ["Abomasnow", "Shuckle", "Cradily", "Leafeon"],
       "17-25": ["Tangrowth", "Tyranitar"],
       "26-36": ["Celebi", "Shaymin", "Tyranitar"],
-      "37-50": ["Celebi", "Shaymin"]
+      "37-50": ["Raikou", "Entei"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "grass"]
+    "encounterTypes": ["rock", "grass"],
+    "music": "Steam Cave.ogg"
   },
   {
     "id": "dark-hill",
@@ -1410,8 +1494,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1426,17 +1510,17 @@
       "9-16": ["Drifblim", "Spiritomb", "Drapion", "Houndoom"],
       "17-25": ["Umbreon"],
       "26-36": ["Umbreon", "Darkrai", "Tyranitar"],
-      "37-50": ["Darkrai", "Tyranitar"]
+      "37-50": ["Giratina", "Suicune"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ghost", "dark"]
+    "encounterTypes": ["ghost", "dark"],
+    "music": "Dark Hill.ogg"
   },
   {
     "id": "diamond-cave",
@@ -1447,8 +1531,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1463,17 +1547,17 @@
       "9-16": ["Cradily", "Bronzong", "Steelix", "Aerodactyl"],
       "17-25": ["Metagross", "Tyranitar"],
       "26-36": ["Jirachi", "Metagross", "Heatran"],
-      "37-50": ["Heatran", "Metagross"]
+      "37-50": ["Heatran", "Dialga"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "steel"]
+    "encounterTypes": ["rock", "steel"],
+    "music": "Diamond Cave.ogg"
   },
   {
     "id": "western-cave",
@@ -1484,8 +1568,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1500,17 +1584,17 @@
       "9-16": ["Relicanth", "Spiritomb", "Armaldo", "Cradily"],
       "17-25": ["Aggron", "Tyranitar"],
       "26-36": ["Tyranitar", "Giratina"],
-      "37-50": ["Tyranitar", "Giratina"]
+      "37-50": ["Giratina", "Uxie"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ghost"]
+    "encounterTypes": ["rock", "ghost"],
+    "music": "Western Cave.ogg"
   },
   {
     "id": "murky-cave",
@@ -1521,8 +1605,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1537,17 +1621,17 @@
       "9-16": ["Drapion", "Spiritomb", "Houndoom", "Drifblim"],
       "17-25": ["Umbreon"],
       "26-36": ["Umbreon", "Darkrai", "Tyranitar"],
-      "37-50": ["Darkrai", "Tyranitar"]
+      "37-50": ["Giratina", "Mesprit"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ghost", "dark"]
+    "encounterTypes": ["ghost", "dark"],
+    "music": "Meteor Cave.ogg"
   },
   {
     "id": "rock-aegis-cave",
@@ -1558,20 +1642,13 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 1,
+      "pasillos": 2,
+      "habitaciones": 2,
       "cruces": 0
     },
     "wild": {
       "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Baltoy", "Bonsly", "Numel"],
-      "9-16": [
-        "Cubone",
-        "Hippopotas",
-        "Phanpy",
-        "Shieldon",
-        "Kabuto",
-        "Omanyte"
-      ],
+      "9-16": ["Cubone", "Hippopotas", "Phanpy", "Shieldon", "Kabuto", "Omanyte"],
       "17-25": ["Marshtomp", "Corsola", "Gabite", "Pupitar", "Marowak", "Graveler"],
       "26-36": ["Dugtrio", "Marowak", "Piloswine", "Whiscash", "Gastrodon"],
       "37-50": ["Bastiodon", "Kabutops", "Omastar", "Donphan", "Rhydon"]
@@ -1581,17 +1658,17 @@
       "9-16": ["Bastiodon", "Kabutops", "Omastar", "Claydol"],
       "17-25": ["Swampert", "Garchomp", "Tyranitar"],
       "26-36": ["Garchomp", "Tyranitar", "Groudon"],
-      "37-50": ["Groudon", "Garchomp"]
+      "37-50": ["Groudon", "Azelf"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ground"]
+    "encounterTypes": ["rock", "ground"],
+    "music": "Rock Aegis Cave.ogg"
   },
   {
     "id": "magma-caves",
@@ -1602,15 +1679,15 @@
     "level": 5,
     "canCross": ["lavawalk", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
       "1-8": ["Slugma", "Diglett", "Sandshrew", "Numel", "Vulpix", "Trapinch", "Baltoy"],
-      "9-16": ["Houndour", "Growlithe", "Torchic", "Phanpy", "Rhyhorn", "Magby"],
+      "9-16": ["Houndour", "Growlithe", "Torchic", "Phanpy", "Rhyhorn", "Magby", "Ninetales"],
       "17-25": ["Charmeleon", "Quilava", "Gabite", "Ponyta", "Dugtrio", "Monferno"],
-      "26-36": ["Magcargo", "Piloswine", "Camerupt", "Torkoal", "Gastrodon"],
+      "26-36": ["Magcargo", "Piloswine", "Camerupt", "Torkoal"],
       "37-50": ["Magmar", "Houndoom", "Rapidash", "Torkoal", "Rhydon"]
     },
     "leaders": {
@@ -1618,17 +1695,17 @@
       "9-16": ["Claydol", "Donphan", "Houndoom", "Ninetales"],
       "17-25": ["Arcanine", "Garchomp", "Typhlosion"],
       "26-36": ["Entei", "Heatran", "Ho_Oh"],
-      "37-50": ["Ho_Oh", "Garchomp"]
+      "37-50": ["Ho_Oh", "Entei"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fire", "ground"]
+    "encounterTypes": ["fire", "ground"],
+    "music": "Magma Caves.ogg"
   },
   {
     "id": "northern-desert",
@@ -1639,8 +1716,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
@@ -1655,17 +1732,17 @@
       "9-16": ["Houndoom", "Steelix", "Claydol", "Flygon"],
       "17-25": ["Swampert", "Tyranitar", "Garchomp"],
       "26-36": ["Swampert", "Darkrai", "Garchomp"],
-      "37-50": ["Darkrai", "Garchomp"]
+      "37-50": ["Groudon", "Palkia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ground", "dark"]
+    "encounterTypes": ["ground", "dark"],
+    "music": "Northern Desert.ogg"
   },
   {
     "id": "great-canyon",
@@ -1676,28 +1753,13 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
-      "1-8": [
-        "Wooper",
-        "Diglett",
-        "Nincada",
-        "Barboach",
-        "Trapinch",
-        "Sandshrew",
-        "Numel"
-      ],
-      "9-16": [
-        "Cubone",
-        "Hippopotas",
-        "Phanpy",
-        "Vibrava",
-        "Cranidos",
-        "Anorith"
-      ],
+      "1-8": ["Wooper", "Diglett", "Nincada", "Barboach", "Trapinch", "Sandshrew", "Numel"],
+      "9-16": ["Cubone", "Hippopotas", "Phanpy", "Vibrava", "Cranidos", "Anorith"],
       "17-25": ["Onix", "Marshtomp", "Gabite", "Dugtrio", "Marowak", "Sudowoodo"],
       "26-36": ["Marowak", "Piloswine", "Sandslash", "Camerupt", "Whiscash"],
       "37-50": ["Armaldo", "Golem", "Rampardos", "Donphan", "Rhydon"]
@@ -1707,17 +1769,17 @@
       "9-16": ["Relicanth", "Armaldo", "Rampardos", "Claydol"],
       "17-25": ["Swampert", "Garchomp"],
       "26-36": ["Garchomp", "Tyranitar", "Groudon"],
-      "37-50": ["Garchomp", "Groudon"]
+      "37-50": ["Groudon", "Cresselia"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "ground"]
+    "encounterTypes": ["rock", "ground"],
+    "music": "Great Canyon.ogg"
   },
   {
     "id": "guild's-maze",
@@ -1729,8 +1791,8 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1745,19 +1807,19 @@
       "9-16": ["Weezing", "Muk", "Nidoking", "Nidoqueen"],
       "17-25": ["Dragonite", "Salamence", "Garchomp"],
       "26-36": ["Raikou", "Deoxys", "Salamence"],
-      "37-50": ["Latios", "Mew"]
+      "37-50": ["Latios", "Raikou"]
     },
     "paletteStepMs": 200,
     "sparkleStepMs": 100,
     "_probabilidadPorOferta": {
-      "1-8": "1.004%",
-      "9-16": "1.201%",
-      "17-25": "1.998%",
-      "26-36": "4.690%",
-      "37-50": "2.121%"
+      "1-8": "0.781%",
+      "9-16": "0.965%",
+      "17-25": "1.703%",
+      "26-36": "4.110%",
+      "37-50": "1.632%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": []
+    "encounterTypes": [],
+    "music": "Guild's Maze.ogg"
   },
   {
     "id": "mt.-faraway",
@@ -1768,20 +1830,12 @@
     "level": 5,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
-      "1-8": [
-        "Tyrogue",
-        "Hoothoot",
-        "Ledyba",
-        "Taillow",
-        "Wingull",
-        "Mankey",
-        "Delibird"
-      ],
+      "1-8": ["Tyrogue", "Hoothoot", "Ledyba", "Taillow", "Wingull", "Mankey", "Delibird"],
       "9-16": ["Natu", "Skiploom", "Drifloon", "Pidgeotto", "Delibird", "Mantyke"],
       "17-25": ["Ledian", "Beautifly", "Butterfree", "Togetic", "Murkrow", "Mothim"],
       "26-36": ["Pelipper", "Hitmonchan", "Hitmonlee", "Jumpluff", "Xatu"],
@@ -1792,17 +1846,17 @@
       "9-16": ["Altaria", "Drifblim", "Mantine", "Aerodactyl"],
       "17-25": ["Gyarados", "Togekiss"],
       "26-36": ["Dragonite", "Salamence", "Lugia"],
-      "37-50": ["Salamence", "Lugia"]
+      "37-50": ["Lugia", "Rayquaza"]
     },
     "_probabilidadPorOferta": {
-      "1-8": "0.772%",
-      "9-16": "0.924%",
-      "17-25": "1.537%",
-      "26-36": "3.608%",
-      "37-50": "1.631%"
+      "1-8": "0.600%",
+      "9-16": "0.743%",
+      "17-25": "1.310%",
+      "26-36": "3.161%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fighting", "flying"]
+    "encounterTypes": ["fighting", "flying"],
+    "music": "Mt. Faraway.ogg"
   },
   {
     "id": "burning-mountain",
@@ -1813,8 +1867,8 @@
     "level": 6,
     "canCross": ["lavawalk", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
@@ -1829,17 +1883,91 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Entei", "Heatran", "Ho_Oh"],
-      "37-50": ["Heatran", "Ho_Oh"]
+      "37-50": ["Ho_Oh", "Heatran"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "1.852%",
-      "37-50": "3.177%"
+      "26-36": "1.623%",
+      "37-50": "2.444%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fire", "rock"]
+    "encounterTypes": ["fire", "rock"],
+    "music": "Burning Mountain.ogg"
+  },
+  {
+    "id": "sealed-ruin",
+    "name": "Ruina Sellada",
+    "tileset": "tiled/tilesets/Sealed Ruin.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 6,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Onix", "Sableye", "Dusclops", "Graveler"],
+      "37-50": ["Spiritomb", "Golem", "Dusknoir", "Banette"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Golem"],
+      "37-50": ["Giratina"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "1.623%",
+      "37-50": "2.444%"
+    },
+    "encounterTypes": ["rock", "ghost"],
+    "music": "Sealed Ruin.ogg"
+  },
+  {
+    "id": "deep-dark-crater",
+    "name": "Cráter Oscuro Profundo",
+    "tileset": "tiled/tilesets/Deep Dark Crater.png",
+    "terrain": "lava",
+    "mediumFrequency": 0.3,
+    "level": 6,
+    "canCross": ["lavawalk", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Magcargo", "Camerupt", "Houndoom", "Pupitar"],
+      "37-50": ["Tyranitar", "Magmortar", "Rhyperior", "Absol"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Entei"],
+      "37-50": ["Heatran", "Groudon"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "1.623%",
+      "37-50": "2.444%"
+    },
+    "encounterTypes": ["fire", "rock", "dark"],
+    "music": "Deep Dark Crater.ogg"
   },
   {
     "id": "empty-chasm",
@@ -1850,8 +1978,8 @@
     "level": 7,
     "canCross": ["fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1866,18 +1994,18 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Umbreon", "Darkrai", "Giratina"],
-      "37-50": ["Darkrai", "Giratina"]
+      "37-50": ["Giratina", "Mewtwo"]
     },
     "wallMaterial": "void",
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.951%",
-      "37-50": "6.188%"
+      "26-36": "0.833%",
+      "37-50": "4.760%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ghost", "dark"]
+    "encounterTypes": ["ghost", "dark"],
+    "music": "Chasm Cave.ogg"
   },
   {
     "id": "wish-cave",
@@ -1888,8 +2016,8 @@
     "level": 7,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1904,17 +2032,17 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Azelf", "Cresselia", "Mesprit", "Raikou", "Uxie", "Mew"],
-      "37-50": ["Deoxys", "Jirachi", "Latias", "Latios", "Manaphy", "Mew"]
+      "37-50": ["Latias", "Latios"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.951%",
-      "37-50": "6.188%"
+      "26-36": "0.833%",
+      "37-50": "4.760%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": []
+    "encounterTypes": [],
+    "music": "Wish Cave.ogg"
   },
   {
     "id": "ice-aegis-cave",
@@ -1925,8 +2053,8 @@
     "level": 7,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
@@ -1941,17 +2069,17 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Tyranitar", "Dialga"],
-      "37-50": ["Tyranitar", "Dialga"]
+      "37-50": ["Dialga", "Heatran"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.951%",
-      "37-50": "6.188%"
+      "26-36": "0.833%",
+      "37-50": "4.760%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ice", "rock", "steel"]
+    "encounterTypes": ["ice", "rock", "steel"],
+    "music": "Ice Aegis Cave.ogg"
   },
   {
     "id": "sky-island",
@@ -1962,8 +2090,8 @@
     "level": 7,
     "canCross": ["fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -1971,7 +2099,7 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Noctowl", "Golbat", "Swellow", "Ninjask", "Tropius"],
-      "37-50": ["Mantine", "Altaria", "Scyther", "Staraptor", "Drifblim"]
+      "37-50": ["Altaria", "Scyther", "Staraptor", "Drifblim"]
     },
     "leaders": {
       "1-8": [],
@@ -1984,11 +2112,11 @@
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.951%",
-      "37-50": "6.188%"
+      "26-36": "0.833%",
+      "37-50": "4.760%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["flying", "dragon"]
+    "encounterTypes": ["flying", "dragon"],
+    "music": "Sky Island.ogg"
   },
   {
     "id": "deep-sea",
@@ -1999,33 +2127,33 @@
     "level": 7,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Qwilfish", "Jynx", "Sharpedo", "Lumineon", "Crawdaunt"],
-      "37-50": ["Octillery", "Slowking", "Golduck", "Politoed", "Wailord"]
+      "26-36": ["Chinchou", "Clamperl", "Qwilfish", "Lanturn", "Sharpedo"],
+      "37-50": ["Huntail", "Gorebyss", "Relicanth", "Wailord", "Octillery"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
       "26-36": ["Suicune", "Manaphy", "Palkia"],
-      "37-50": ["Manaphy", "Kyogre"]
+      "37-50": ["Kyogre", "Suicune"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.951%",
-      "37-50": "6.188%"
+      "26-36": "0.833%",
+      "37-50": "4.760%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["water", "ice"]
+    "encounterTypes": ["water", "ice"],
+    "music": "Deep Sea.ogg"
   },
   {
     "id": "relic",
@@ -2036,8 +2164,8 @@
     "level": 7,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -2052,17 +2180,91 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Cresselia", "Uxie", "Latias"],
-      "37-50": ["Deoxys", "Mew"]
+      "37-50": ["Uxie", "Cresselia"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.951%",
-      "37-50": "6.188%"
+      "26-36": "0.833%",
+      "37-50": "4.760%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["psychic", "ghost"]
+    "encounterTypes": ["psychic", "ghost"],
+    "music": "Buried Relic.ogg"
+  },
+  {
+    "id": "pitfall-valley",
+    "name": "Valle Trampa",
+    "tileset": "tiled/tilesets/Pitfall Valley.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 7,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Absol", "Xatu", "Girafarig", "Honchkrow"],
+      "37-50": ["Spiritomb", "Houndoom", "Alakazam", "Weavile"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Darkrai"],
+      "37-50": ["Cresselia"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "0.833%",
+      "37-50": "4.760%"
+    },
+    "encounterTypes": ["psychic", "dark"],
+    "music": "Barren Valley.ogg"
+  },
+  {
+    "id": "deep-sealed-ruin",
+    "name": "Ruina Sellada Profunda",
+    "tileset": "tiled/tilesets/Deep Sealed Ruin.png",
+    "terrain": "water",
+    "mediumFrequency": 0.3,
+    "level": 7,
+    "canCross": ["swim", "fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Unown", "Lileep", "Anorith", "Cranidos", "Shieldon"],
+      "37-50": ["Unown", "Cradily", "Armaldo", "Rampardos", "Bastiodon"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Unown", "Metagross"],
+      "37-50": ["Regigigas"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "0.833%",
+      "37-50": "4.760%"
+    },
+    "encounterTypes": ["rock", "psychic"],
+    "music": "Deep Sealed Ruin.ogg"
   },
   {
     "id": "spacial-cliffs",
@@ -2073,8 +2275,8 @@
     "level": 8,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 1,
+      "pasillos": 1,
+      "habitaciones": 2,
       "cruces": 1
     },
     "wild": {
@@ -2095,11 +2297,11 @@
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.488%",
-      "37-50": "3.177%"
+      "26-36": "0.428%",
+      "37-50": "2.444%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["psychic", "flying"]
+    "encounterTypes": ["psychic", "flying"],
+    "music": "Spacial Cliffs.ogg"
   },
   {
     "id": "faraway-crater",
@@ -2110,8 +2312,8 @@
     "level": 8,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
@@ -2126,17 +2328,17 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Jirachi", "Metagross", "Heatran"],
-      "37-50": ["Heatran", "Jirachi"]
+      "37-50": ["Heatran", "Dialga"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.488%",
-      "37-50": "3.177%"
+      "26-36": "0.428%",
+      "37-50": "2.444%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["rock", "steel"]
+    "encounterTypes": ["rock", "steel"],
+    "music": "Mt. Faraway.ogg"
   },
   {
     "id": "dark-ice-mountain-peak",
@@ -2147,8 +2349,8 @@
     "level": 8,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": -1,
+      "pasillos": 2,
+      "habitaciones": 0,
       "cruces": 1
     },
     "wild": {
@@ -2163,17 +2365,17 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Tyranitar", "Darkrai"],
-      "37-50": ["Tyranitar", "Darkrai"]
+      "37-50": ["Mesprit", "Azelf"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.488%",
-      "37-50": "3.177%"
+      "26-36": "0.428%",
+      "37-50": "2.444%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ice", "rock", "dark"]
+    "encounterTypes": ["ice", "rock", "dark"],
+    "music": "Dark Ice Mountain Peak.ogg"
   },
   {
     "id": "hidden-land",
@@ -2184,8 +2386,8 @@
     "level": 8,
     "canCross": ["fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 0,
+      "pasillos": 1,
+      "habitaciones": 1,
       "cruces": 0
     },
     "wild": {
@@ -2193,24 +2395,98 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Carnivine", "Chimecho", "Girafarig", "Tropius", "Jumpluff"],
-      "37-50": ["Alakazam", "Hypno", "Slowbro", "Slowking", "Bronzong"]
+      "37-50": ["Alakazam", "Hypno", "Bronzong"]
     },
     "leaders": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
       "26-36": ["Azelf", "Mesprit", "Mewtwo"],
-      "37-50": ["Deoxys", "Mew"]
+      "37-50": ["Mewtwo", "Mesprit"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.488%",
-      "37-50": "3.177%"
+      "26-36": "0.428%",
+      "37-50": "2.444%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["psychic", "grass"]
+    "encounterTypes": ["psychic", "grass"],
+    "music": "Hidden Land.ogg"
+  },
+  {
+    "id": "spacial-rift",
+    "name": "Grieta Espacial",
+    "tileset": "tiled/tilesets/Spacial Rift.png",
+    "terrain": "void",
+    "mediumFrequency": 0.3,
+    "level": 8,
+    "canCross": ["fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Solrock", "Lunatone", "Beldum", "Clefairy", "Bronzong"],
+      "37-50": ["Deoxys", "Metagross", "Clefable", "Solrock", "Lunatone"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Deoxys"],
+      "37-50": ["Dialga"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "0.428%",
+      "37-50": "2.444%"
+    },
+    "encounterTypes": ["psychic", "rock", "steel"],
+    "music": "Spacial Cliffs.ogg"
+  },
+  {
+    "id": "the-nightmare",
+    "name": "La Pesadilla",
+    "tileset": "tiled/tilesets/The Nightmare.png",
+    "terrain": "void",
+    "mediumFrequency": 0.3,
+    "level": 8,
+    "canCross": ["fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Haunter", "Banette", "Misdreavus", "Sableye"],
+      "37-50": ["Darkrai", "Gengar", "Spiritomb", "Dusknoir"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Darkrai"],
+      "37-50": ["Giratina", "Cresselia"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "0.428%",
+      "37-50": "2.444%"
+    },
+    "encounterTypes": ["dark", "ghost"],
+    "music": "The Nightmare.ogg"
   },
   {
     "id": "dark-crater",
@@ -2221,15 +2497,15 @@
     "level": 9,
     "canCross": ["lavawalk", "fly"],
     "layoutModifier": {
-      "pasillos": 1,
-      "habitaciones": 0,
+      "pasillos": 2,
+      "habitaciones": 1,
       "cruces": 1
     },
     "wild": {
       "1-8": [],
       "9-16": [],
       "17-25": [],
-      "26-36": ["Sharpedo", "Absol", "Crawdaunt", "Skuntank", "Sneasel"],
+      "26-36": ["Absol", "Skuntank", "Sneasel"],
       "37-50": ["Magmar", "Rapidash", "Honchkrow", "Weavile", "Torkoal"]
     },
     "leaders": {
@@ -2243,11 +2519,11 @@
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.251%",
-      "37-50": "1.631%"
+      "26-36": "0.220%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["fire", "dark"]
+    "encounterTypes": ["fire", "dark"],
+    "music": "Dark Crater.ogg"
   },
   {
     "id": "meteor-cave",
@@ -2258,8 +2534,8 @@
     "level": 9,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 1,
+      "pasillos": 1,
+      "habitaciones": 2,
       "cruces": 1
     },
     "wild": {
@@ -2274,17 +2550,17 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Azelf", "Mesprit", "Uxie"],
-      "37-50": ["Deoxys", "Mew"]
+      "37-50": ["Uxie", "Azelf"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.251%",
-      "37-50": "1.631%"
+      "26-36": "0.220%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["psychic", "rock"]
+    "encounterTypes": ["psychic", "rock"],
+    "music": "Meteor Cave.ogg"
   },
   {
     "id": "doomed-tower",
@@ -2295,8 +2571,8 @@
     "level": 9,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 1,
+      "pasillos": 1,
+      "habitaciones": 2,
       "cruces": 1
     },
     "wild": {
@@ -2311,17 +2587,17 @@
       "9-16": [],
       "17-25": [],
       "26-36": ["Umbreon", "Darkrai", "Giratina"],
-      "37-50": ["Darkrai", "Giratina"]
+      "37-50": ["Giratina", "Palkia"]
     },
     "_probabilidadPorOferta": {
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.251%",
-      "37-50": "1.631%"
+      "26-36": "0.220%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["ghost", "dark"]
+    "encounterTypes": ["ghost", "dark"],
+    "music": "Doomed Tower.ogg"
   },
   {
     "id": "temporal-tower",
@@ -2332,8 +2608,8 @@
     "level": 9,
     "canCross": ["swim", "fly"],
     "layoutModifier": {
-      "pasillos": 0,
-      "habitaciones": 1,
+      "pasillos": 1,
+      "habitaciones": 2,
       "cruces": 1
     },
     "wild": {
@@ -2354,10 +2630,47 @@
       "1-8": "0.000%",
       "9-16": "0.000%",
       "17-25": "0.000%",
-      "26-36": "0.251%",
-      "37-50": "1.631%"
+      "26-36": "0.220%",
+      "37-50": "1.255%"
     },
-    "_comentarioProbabilidad": "Probabilidad del primer encargo del tablón con todos los biomas disponibles. Los siguientes se sortean sin repetir bioma.",
-    "encounterTypes": ["steel", "dragon"]
+    "encounterTypes": ["steel", "dragon"],
+    "music": "Temporal Tower.ogg"
+  },
+  {
+    "id": "hidden-highland",
+    "name": "Altiplano Oculto",
+    "tileset": "tiled/tilesets/Hidden Highland.png",
+    "terrain": "void",
+    "mediumFrequency": 0.3,
+    "level": 9,
+    "canCross": ["fly"],
+    "layoutModifier": {
+      "pasillos": 1,
+      "habitaciones": 1,
+      "cruces": 0
+    },
+    "wild": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Tropius", "Altaria", "Jumpluff", "Togekiss", "Celebi"],
+      "37-50": ["Staraptor", "Dragonite", "Skarmory", "Shaymin", "Celebi"]
+    },
+    "leaders": {
+      "1-8": [],
+      "9-16": [],
+      "17-25": [],
+      "26-36": ["Shaymin", "Celebi"],
+      "37-50": ["Rayquaza", "Ho_Oh"]
+    },
+    "_probabilidadPorOferta": {
+      "1-8": "0.000%",
+      "9-16": "0.000%",
+      "17-25": "0.000%",
+      "26-36": "0.220%",
+      "37-50": "1.255%"
+    },
+    "encounterTypes": [],
+    "music": "Hidden Highland.ogg"
   }
 ]

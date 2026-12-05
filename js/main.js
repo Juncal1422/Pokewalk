@@ -1,7 +1,7 @@
 import {formatDescription} from './core/descriptions.js';
 import { loadInterfaceStylesheet, readCanvasTheme } from './core/interface-theme.js';
 import { assetUrl } from './core/asset-url.js';
-import { warmGuildBackgrounds, visitGuild, selectMission, guildMessage } from './core/guild.js';
+import { warmGuildBackgrounds, visitGuild, selectMission, guildMessage, storyScreen } from './core/guild.js';
 import {
   loadCollection,
   beginChronicle, unlockRelic,
@@ -10,7 +10,7 @@ import {
   checkpoint,
   discover,
 } from './core/collection.js';
-import { playSound } from './core/audio.js';
+import { playSound, playMusic, menuTrack } from './core/audio.js';
 import { gameTime, resetClock, advanceClock } from './core/clock.js';
 import {rule} from './core/modifiers.js';
 import { attackReach, levelFor } from './core/stats.js';
@@ -45,6 +45,7 @@ const EMBEDDED_APP = `
     <aside id="species-benefit-panel" aria-label="Beneficios de especie"></aside>
     <section id="equipment-panel" aria-label="Objetos obtenidos"></section>
     <div id="equipment-tooltip" role="tooltip" hidden></div>
+    <dialog id="mission-pause" aria-label="Misión en pausa"><button type="button">Continuar</button></dialog>
     <dialog id="guild-screen"></dialog><aside id="emblem-reward-notice" popover="manual"></aside>
     <dialog id="mission-upgrade-dialog" aria-labelledby="mission-upgrade-title"><h1 id="mission-upgrade-title">Mejoras</h1><div class="upgrade-options"></div></dialog>
   </div>`;
@@ -104,6 +105,7 @@ async function nextLevel() {
         row: game.pokemon.get(game.player.dex),
         essence: game.formEssence,
       };
+      playMusic(menuTrack);
       const earned = settleMission();
       if (earned && mission.type === 'leader' && game.inventory.has('ambrosia')) {
         game.player.hp=Math.min(game.player.stats.hpMax,game.player.hp+Math.ceil(game.player.stats.hpMax*game.items.ambrosia.leaderHeal));
@@ -345,13 +347,17 @@ function frame(timestamp) {
     void startGame({root:game.canvas.closest('#poke-walk-app').parentElement});
     return;
   }
+  if (!game.changingLevel) {
+    const boss = game.entities.some(entity => entity.boss && entity.hp > 0);
+    playMusic(boss ? 'Bossfight'+(game.mission.number<=24?1:game.mission.number<=40?2:3)+'.ogg' : game.currentBiome.music);
+  }
   pollGamepad();
-  advanceClock(timestamp, game.changingLevel, () => {
+  advanceClock(timestamp, game.changingLevel || game.paused, () => {
     if (game.changingLevel) return;
     tickAbilities();
     game.entities.forEach(updateEntity);
   });
-  if (!game.changingLevel) {
+  if (!game.changingLevel && !game.paused) {
     collectItems(game.player);
     const simulationTime = gameTime();
     game.entities = game.entities.filter(
@@ -369,9 +375,11 @@ function frame(timestamp) {
         game.chronicle.missions.at(-1).status = 'Fallida';
       checkpoint();
       playSound('defeat');
-      void startGame({
+      game.changingLevel = true;
+      playMusic(menuTrack);
+      void storyScreen(['¡Vaya! Menos mal que te hemos encontrado a tiempo. No te preocupes, te llevaremos de vuelta a *Pommedew*...']).then(() => startGame({
         root: game.canvas.closest('#poke-walk-app').parentElement,
-      });
+      }));
       return;
     }
     // Esperamos a que termine el último fundido antes de habilitar la salida.
@@ -410,7 +418,7 @@ function frame(timestamp) {
 export async function startGame({
   root = document.querySelector('#game-root') || document.body,
 } = {}) {
-  document.title = 'Pokewalk 1.2';
+  document.title = 'Pokewalk 1.3';
   root.__pokeWalkCleanup?.();
   resetGameState();
   resetClock();

@@ -84,8 +84,7 @@ export function applyBenefitStats(stats,held,naturalSize,equipment=false,raw){
     if(held.has('seer') && game.amuletUntil>gameTime())for(const key of ['attack','speed','attackSpeed'])equipStat(key,50);
     if(synergyActive('royalCrown',held))for(const key of ['attack','defense','speed','attackSpeed','range','size','hpMax'])stats[key]+=key==='size'?50:15;
   }
-  const small=rule('normalizeSmall',held,equipment),large=rule('normalizeLarge',held,equipment);
-  stats.size=stats.size<100?Math.min(100,stats.size+small):Math.max(100,stats.size-large);
+  if (!equipment && held.has('cool')) stats.size = 100;
   stats.defense+=(naturalSize-stats.size)*rule('sizeDefense',held,equipment);
   if(rule('noDodge',held,equipment))stats.evasion=0;
   if(equipment && game.runRelics?.has('cranium'))stats.block=stats.critical=0;
@@ -144,6 +143,11 @@ export function projectReward(state, option) {
   for (const part of option.payment?.parts ?? []) balances[part.type]-=part.amount;
   const baseline=playerStats(option.row,game.progress,state.bonuses,state.held,state.balances);
   settleStats(option.row,game.progress,bonuses,baseline,heldBenefits,balances);
+  if (!allStats && benefit.id === 'cool') {
+    const raw = {};
+    playerStats(option.row, game.progress, bonuses, heldBenefits, balances, raw);
+    bonuses.size += 100 - raw.size;
+  }
   return {
     held: heldBenefits,
     bonuses,

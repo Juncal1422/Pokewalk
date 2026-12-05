@@ -139,10 +139,10 @@ function connect(grid, from, to, pasillosLevel) {
 }
 
 // Construye una habitación o nodo de cruce según el nivel de 'habitaciones' (1 a 5).
-function createRoomInCell(grid, cellColumn, cellRow, cellWidth, cellHeight, habitacionesLevel) {
+function createRoomInCell(grid, cellColumn, cellRow, cellWidth, cellHeight, habitacionesLevel, forceRoom) {
   const roomSpawnChance = [0, 0.15, 0.85, 1, 1, 1][habitacionesLevel];
 
-  if (Math.random() > roomSpawnChance) {
+  if (!forceRoom && Math.random() > roomSpawnChance) {
     const centerX = cellColumn * cellWidth + Math.floor(cellWidth / 2) + randomInt(-1, 1);
     const centerY = cellRow * cellHeight + Math.floor(cellHeight / 2) + randomInt(-1, 1);
     const safeX = Math.max(2, Math.min(MAP_W - 3, centerX));
@@ -243,9 +243,12 @@ function carveRooms(grid, corridorComplexity, roomComplexity, junctionComplexity
 
   const extraLinkChance = [0, 0.15, 0.4, 0.65, 0.85, 1.0][junctionComplexity];
 
+  let realRooms = 0;
   for (let cellRow = 0; cellRow < rowCount; cellRow++) {
     for (let cellColumn = 0; cellColumn < columnCount; cellColumn++) {
-      const room = createRoomInCell(grid, cellColumn, cellRow, cellWidth, cellHeight, roomComplexity);
+      const remaining = columnCount * rowCount - rooms.length;
+      const room = createRoomInCell(grid, cellColumn, cellRow, cellWidth, cellHeight, roomComplexity, remaining <= 2 - realRooms);
+      if (!room.isNode) realRooms++;
       const roomIndex = rooms.length;
 
       const left = cellColumn > 0 ? rooms[roomIndex - 1] : null;
