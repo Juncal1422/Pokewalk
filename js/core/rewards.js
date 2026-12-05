@@ -15,14 +15,16 @@ function evolutionBars(species,state) {
   for (const rule of [...incoming, ...species.evolutions]) {
     const name = game.pokemon.get(rule.to).name;
     footer.append(element('strong', (rule.to === species.dex ? 'Desbloqueada: ' : 'Evolución: ') + name));
-    for (const type of rule.essences) {
-      const count = state.balances[type] || 0;
+    const source=incoming.includes(rule)?current:species;
+    const groups=source.evolutions.length>1 ? rule.essences.map(type=>[type]) : [rule.essences];
+    for (const types of groups) {
+      const count = types.reduce((sum,type)=>sum+(state.balances[type]??0),0);
       const line = element('div');
       const progressBar = element('progress');
       progressBar.max = evolutionCost(rule);
       progressBar.value = Math.min(count, evolutionCost(rule));
-      progressBar.setAttribute('aria-label', name + ' · ' + type);
-      line.append(gem(type), progressBar, element('small', count + '/' + evolutionCost(rule)));
+      progressBar.setAttribute('aria-label', name + ' · ' + types.join(' + '));
+      line.append(...types.map(gem), progressBar, element('small', count + '/' + evolutionCost(rule)));
       footer.append(line);
     }
   }
@@ -41,7 +43,7 @@ function rewardCard(option, state) {
   const heading = element('strong', species.name);
   heading.prepend(gem(essence));
   card.append(portrait(species), heading, element('small', 'Nv. ' + levelFor(species, progress)));
-  if (projected.allStats) card.append(element('span', '+3 Tamaño y +1 HP, Ataque, Defensa, Velocidad, Velocidad de ataque y Rango'));
+  if (projected.allStats) card.append(element('span', projected.earlyBonus ? '+2 Tamaño, HP, Ataque, Defensa, Velocidad, Velocidad de ataque y Rango' : '+3 Tamaño y +1 HP, Ataque, Defensa, Velocidad, Velocidad de ataque y Rango'));
   else {
     const benefit = projected.benefit, icon = new Image();
     icon.src = assetUrl('../../'+benefit.image,import.meta.url).href;
@@ -66,8 +68,8 @@ function rewardCard(option, state) {
   }
   card.append(table, evolutionBars(species,state));
   if (option.payment) {
-    const cost = element('small', 'Consumir ' + option.payment.amount + ' × ');
-    cost.append(gem(option.payment.type));
+    const cost = element('small', 'Consumir ');
+    for (const part of option.payment.parts) cost.append(' '+part.amount+' × ',gem(part.type));
     card.append(cost);
   }
   return card;

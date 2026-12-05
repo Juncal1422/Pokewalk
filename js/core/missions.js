@@ -217,7 +217,7 @@ export function rewardOptions(
   const evolutions = current.evolutions
     .map((rule) => ({
       row: game.pokemon.get(rule.to),
-      payment: evolutionPayment(rule, balancesByType, formEssence),
+      payment: evolutionPayment(rule, balancesByType, formEssence,current.evolutions.length>1),
     }))
     .filter((option) => option.payment);
   const balances = Object.entries(balancesByType)

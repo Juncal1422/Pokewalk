@@ -1,3 +1,4 @@
+import {applyLiveStats} from './stats.js';
 import { checkRelicThresholds, relics } from './collection.js';
 import { assetUrl } from './asset-url.js';
 import { playSound } from './audio.js';
@@ -83,9 +84,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     );
     const count = visualEffect.frameCount ?? sheet.columns;
     const frame =
-      visualEffect.kind === 'fireball' && visualEffect.weapon
-        ? Math.floor((simulationTime - visualEffect.start) / 55) % 2
-        : visualEffect.kind === 'bone_throw'
+      visualEffect.kind === 'bone_throw'
         ? Math.floor((simulationTime - visualEffect.spinStart) / 45) % count
         : (visualEffect.firstFrame ?? 0) +
           Math.min(
@@ -311,7 +310,7 @@ function machinerySite(owner) {
 }
 
 export function paralyze(target, ms) {
-  if (target.dash?.until > gameTime()) return;
+  if (target.dash?.until > gameTime() || target.fangGuardUntil>gameTime()) return;
   target.shockUntil = gameTime() + ms;
   target.paralyzedUntil = Math.max(
     target.paralyzedUntil ?? 0,
@@ -331,7 +330,7 @@ function utilityCast(id, owner, destination) {
   }
   if (id === 'royalty') {
     for (const target of game.entities) {
-      if (!target.hp || target.dash?.until > gameTime() || target.ally || target === owner)
+      if (!target.hp || target.dash?.until > gameTime() || target.fangGuardUntil>gameTime() || target.ally || target === owner)
         continue;
       if (
         Math.hypot(owner.x - target.x, owner.y - target.y) <=
@@ -439,7 +438,7 @@ function activateRelic(id, owner) {
     const available = config.essence
       ? (balances[config.essence] ?? 0)
       : Object.values(balances).reduce((a, b) => a + b, 0);
-    if (available < config.cost) return showToast('Esencias insuficientes');
+    if (available < config.cost) return showToast('Faltan '+(config.cost-available)+' esencias'+(config.essence==='flying'?' de Volador':''));
     for (let i = 0; i < config.cost; i++) {
       const types = Object.keys(balances).filter((k) => balances[k] > 0);
       balances[
@@ -462,6 +461,7 @@ function activateRelic(id, owner) {
   } else if (id === 'pressure_pill') {
     effect('tornado', owner.x, owner.y, 300).follow = owner;
     for (const target of wildEnemies()) {
+      if (target.fangGuardUntil>gameTime()) continue;
       target.windPush = {
         x: owner.x,
         y: owner.y,
@@ -507,7 +507,7 @@ export function useActive(slot) {
       return;
     if (game.batteryEnergy < 4)
       return showToast(
-        'Batería · ' + game.batteryEnergy + '/4 esencias eléctricas',
+        'Faltan ' + (4-game.batteryEnergy) + ' esencias eléctricas',
       );
     game.batteryEnergy -= 4;
     const radius = attackReach(player.stats) * 3;
@@ -547,11 +547,10 @@ export function useActive(slot) {
   const destination = benefitId === 'machinery' ? machinerySite(player) : null;
   if (benefitId === 'machinery' && !destination)
     return showToast('No hay un destino disponible.');
-  if (!payEssences(player, benefitId))
-    return showToast('PV completos o esencias insuficientes');
+  if (!payEssences(player, benefitId)) return;
   if (benefitId === 'seer') {
     const cost=Math.ceil(player.stats.hpMax/4);
-    if (player.hp <= cost) return showToast('PV insuficientes para Oráculo');
+    if (player.hp <= cost) return showToast('Faltan '+(cost+1-player.hp)+' HP para activar Oráculo');
     player.hp -= cost;
   }
   // La reducción de cada fuente se multiplica una vez, al iniciar la recarga de esta tecla.
@@ -571,8 +570,7 @@ export function useActive(slot) {
   );
 
   if (benefitId === 'dealer') effect('crupier_gamble',player.x,player.y,benefit.rules.shuffleMs/2).follow=player;
-  if (benefitId === 'mamoswine_fang')
-    effect('fangaround', player.x, player.y, 560).follow = player;
+  if (benefitId === 'mamoswine_fang') beginFangSpin(player);
 }
 
 // Distancias en píxeles del mapa por milisegundo de simulación.
@@ -721,11 +719,11 @@ export function elementalHit(
     [...game.inventory].find((id) => game.items[id]?.burnsOn === element);
   if (scorched) {
     game.inventory.delete(scorched);
-    target.stats = playerStats(
+    applyLiveStats(target,playerStats(
       game.pokemon.get(target.dex),
       game.progress,
       target.bonuses,
-    );
+    ));
     showToast('El fuego ha quemado ' + game.items[scorched].name + '.');
     playSound('inflame');
   }
@@ -795,6 +793,12 @@ function blast(owner) {
   }
 }
 
+function beginFangSpin(owner) {
+  owner.fangGuardUntil=gameTime()+660;
+  owner.windPush=null;
+  effect('fangaround',owner.x,owner.y,280).follow=owner;
+}
+
 // Gira al atacante y registra a quién ha alcanzado para evitar impactos repetidos durante las dos vueltas.
 function spin(owner, activeCast, elapsed) {
   owner.dir =
@@ -819,7 +823,7 @@ function spin(owner, activeCast, elapsed) {
 
 // El retroceso recorre pasos cortos y se detiene ante paredes o cuerpos.
 export function knockback(owner, target, steps) {
-  if (target.dash?.until > gameTime()) return;
+  if (target.dash?.until > gameTime() || target.fangGuardUntil>gameTime()) return;
   const dx = target.x - owner.x,
     dy = target.y - owner.y,
     length = Math.hypot(dx, dy) || 1;
@@ -968,7 +972,7 @@ export function featherStun(owner) {
   const now = gameTime();
   for (const target of game.entities) {
     if (
-      !target.hp || target.dash?.until > now ||
+      !target.hp || target.dash?.until > now || target.fangGuardUntil>now ||
       target.ally ||
       target === owner ||
       Math.hypot(target.x - owner.x, target.y - owner.y) >
@@ -995,27 +999,20 @@ function payEssences(owner, id) {
     ? game.essences
     : (owner.essences ??= { bug: 20 });
   const rules = game.benefits.get(id)?.rules;
-  const cost = rules?.essenceCost ?? rules?.lootCost;
-  if (cost) {
-    if (Object.values(balances).reduce((sum, n) => sum + n, 0) < cost)
-      return false;
-    for (let i = 0; i < cost; i++) {
-      const types = Object.keys(balances).filter((type) => balances[type] > 0);
-      balances[types[Math.floor(Math.random() * types.length)]]--;
-    }
-  } else if (id === 'silken') {
-    if ((balances.bug ?? 0) < 10) return false;
-    balances.bug -= 10;
-  } else if (id === 'regenerative') {
-    if (
-      owner.hp >= owner.stats.hpMax ||
-      Object.values(balances).reduce((a, b) => a + b, 0) < 20
-    )
-      return false;
-    for (let i = 0; i < 20; i++) {
-      const types = Object.keys(balances).filter((key) => balances[key] > 0);
-      balances[types[Math.floor(Math.random() * types.length)]]--;
-    }
+  const cost = rules?.essenceCost ?? rules?.lootCost ?? (id==='silken'?10:id==='regenerative'?20:0);
+  if (id==='regenerative' && owner.hp>=owner.stats.hpMax) {
+    if (owner.isPlayer) showToast('HP completos');
+    return false;
+  }
+  const available=id==='silken' ? balances.bug??0 : Object.values(balances).reduce((sum,n)=>sum+n,0);
+  if (available<cost) {
+    if (owner.isPlayer) showToast('Faltan '+(cost-available)+' esencias'+(id==='silken'?' de Bicho':''));
+    return false;
+  }
+  for (let i=0;i<cost;i++) {
+    const types=Object.keys(balances).filter(type=>balances[type]>0);
+    const type=id==='silken'?'bug':types[Math.floor(Math.random()*types.length)];
+    balances[type]--;
   }
   if (owner.isPlayer) refreshEssenceAttack();
   return true;
@@ -1232,7 +1229,7 @@ export function updateWildAbility(wild) {
     if (benefitId === 'mamoswine_fang') {
       setState(wild, 'Spin');
       activeCast.spinStart = simulationTime;
-      effect('fangaround', wild.x, wild.y, 560).follow = wild;
+      beginFangSpin(wild);
     } else if (benefitId === 'hooh_brooch') {
       launchFlare(wild, activeCast.dir);
     } else if (benefitId === 'gunpowder_core') {
@@ -1274,11 +1271,11 @@ export function tickAbilities() {
   // El reloj de simulación pausa también la duración de los atributos temporales.
   if (game.amuletUntil && simulationTime >= game.amuletUntil) {
     game.amuletUntil = 0;
-    player.stats = playerStats(
+    applyLiveStats(player,playerStats(
       game.pokemon.get(player.dex),
       game.progress,
       player.bonuses,
-    );
+    ));
   }
   for (const enemy of game.entities)
     if (enemy.buffUntil && simulationTime >= enemy.buffUntil) {
@@ -1315,11 +1312,11 @@ export function tickAbilities() {
       else if (activeCast.id === 'seer') {
         effect('curse', player.x, player.y, 350).follow = player;
         game.amuletUntil = simulationTime + 10000;
-        player.stats = playerStats(
+        applyLiveStats(player,playerStats(
           game.pokemon.get(player.dex),
           game.progress,
           player.bonuses,
-        );
+        ));
         checkRelicThresholds();
       } else if (activeCast.id === 'gunpowder_core') blast(player);
       else if (activeCast.id === 'hooh_brooch')

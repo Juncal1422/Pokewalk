@@ -22,7 +22,7 @@ export const effectSheets = {
   // Hueso olvidado: impacto.
   bone_impact: {"x": 128, "y": 512, "width": 56, "height": 48, "columns": 6, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Recogida de equipo.
-  boost: {"x": 464, "y": 512, "width": 40, "height": 48, "columns": 15, "rows": 1, "offsetX": 0, "offsetY": 6},
+  boost: {"x": 464, "y": 512, "width": 40, "height": 48, "columns": 15, "rows": 1, "offsetX": 0, "offsetY": -19},
   // Hoja de bounty
   bounty: {"offsetX": 0, "offsetY": 0, "x": 1064, "y": 512, "width": 16, "height": 16, "columns": 3, "rows": 1},
   // Hoja de circle_cut
@@ -62,7 +62,7 @@ export const effectSheets = {
   // Ardiente con Espiga o Cuerno; una fila por dirección.
   fire_spike: {"x": 1584, "y": 1264, "width": 16, "height": 16, "columns": 4, "rows": 8, "offsetX": 0, "offsetY": 0},
   // Hoja de fireball
-  fireball: {"offsetX": 0, "offsetY": 0, "x": 1648, "y": 1264, "width": 32, "height": 64, "columns": 12, "rows": 1},
+  fireball: {"offsetX": 0, "offsetY": -22, "x": 1648, "y": 1264, "width": 32, "height": 64, "columns": 12, "rows": 1},
   // Llamarada del broche.
   flare: {"x": 2032, "y": 1264, "width": 32, "height": 32, "columns": 12, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Atacante congelado por un bloqueo de Concha de Shellder.
@@ -70,9 +70,9 @@ export const effectSheets = {
   // Hoja de gem_aura
   gem_aura: {"x": 0, "y": 1392, "width": 48, "height": 40, "columns": 38, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Crecimiento por esencia.
-  grow: {"x": 1824, "y": 1392, "width": 40, "height": 8, "columns": 8, "rows": 1, "offsetX": 0, "offsetY": 0},
+  grow: {"x": 1824, "y": 1392, "width": 40, "height": 8, "columns": 8, "rows": 1, "offsetX": 0, "offsetY": -5},
   // Baya, curación de Arbóreo o Regenerativo.
-  heal: {"x": 2144, "y": 1392, "width": 52, "height": 48, "columns": 13, "rows": 1, "offsetX": 0, "offsetY": 0},
+  heal: {"x": 2144, "y": 1392, "width": 52, "height": 48, "columns": 13, "rows": 1, "offsetX": 0, "offsetY": -16},
   // Hoja de heal_aura
   heal_aura: {"x": 0, "y": 1440, "width": 72, "height": 64, "columns": 35, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Hoja de hydro_burst
@@ -122,7 +122,7 @@ export const effectSheets = {
   // Hoja de smoke_explosion
   smoke_explosion: {"offsetX": 0, "offsetY": 0, "x": 0, "y": 3528, "width": 80, "height": 72, "columns": 37, "rows": 1},
   // Espiga direccional y descarga de espinas.
-  spine: {"x": 2960, "y": 3528, "width": 16, "height": 16, "columns": 2, "rows": 4, "offsetX": 0, "offsetY": 0},
+  spine: {"x": 2960, "y": 3528, "width": 16, "height": 16, "columns": 2, "rows": 4, "offsetX": 0, "offsetY": 4},
   // Hoja de star_aura
   star_aura: {"x": 0, "y": 3600, "width": 56, "height": 56, "columns": 48, "rows": 1, "offsetX": 0, "offsetY": 0},
   // Hoja de tornado

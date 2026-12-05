@@ -296,7 +296,7 @@ function collectionMenu(back) {
       : lockedCard(icon(item.image.replace('assets/','')))),
     Beneficios:[...game.benefits].map(([id,benefit])=>()=>{
       if (!data.starterBenefits.includes(id)) return lockedCard(icon(benefit.image.replace('assets/','')));
-      return catalogCard(id,benefit,()=>{
+      const card=catalogCard(id,benefit,()=>{
         const active=data.starterBenefit===id;
         const select=()=>button(active?'Desactivar beneficio inicial':'Activar como beneficio inicial',()=>{
           data.starterBenefit=active?null:id;saveCollection();open('Beneficios');
@@ -307,6 +307,11 @@ function collectionMenu(back) {
         });
         listPage(benefit.name,[()=>element('p',benefit.description),select,...benefitSynergies(id).map(text=>()=>element('p',text)),...donors],0,()=>open('Beneficios'));
       });
+      if (data.starterBenefit===id) {
+        const marker=icon('effects/selected.png');
+        marker.className='benefit-selected';card.classList.add('badge-host');card.append(marker);
+      }
+      return card;
     }),
     Reliquias:Object.entries(relics).map(([id,relic])=>()=>{
       const image=icon(relic.image??'relics/'+id+'.png');

@@ -284,11 +284,11 @@
     "description": "{stats}",
     "image": "assets/items/kings_rock.png",
     "stats": {
-      "attack": 2,
-      "defense": 2,
-      "speed": 2,
-      "attackSpeed": 2,
-      "range": 2
+      "attack": 10,
+      "defense": 10,
+      "speed": 10,
+      "attackSpeed": 10,
+      "range": 10
     }
   },
   "lost_map": {

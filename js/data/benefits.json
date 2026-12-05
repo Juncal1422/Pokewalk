@@ -255,7 +255,7 @@
     "id": "mamoswine_fang",
     "alternate": { "kind": "ice_spike", "range": 2, "types": ["ice"] },
     "name": "Colmillo de Mamoswine",
-    "description": "{slot} Gira dos vueltas y golpea a los enemigos a tu alrededor. {cooldown}",
+    "description": "{slot} Gira dos vueltas sin desplazarte y golpea a los enemigos cercanos. Eres invulnerable durante el giro y 0,1 s más. {cooldown}",
     "image": "assets/benefits/mamoswine_fang.png",
     "active": true,
     "amount": 30,
@@ -373,7 +373,7 @@
   {
     "id": "blooming",
     "name": "Floreciente",
-    "description": "Las esencias de agua curan 1 PV por unidad mientras falten PV.",
+    "description": "Al recoger esencias de Agua, consumes una por cada HP recuperado y conservas las sobrantes.",
     "image": "assets/benefits/blooming.png",
     "active": false,
     "amount": 0,
@@ -446,12 +446,11 @@
       "Tauros",
       "Sentret",
       "Furret",
-      "Zigzagoon",
-      "Linoone",
       "Bidoof",
       "Bibarel",
       "Buizel",
-      "Floatzel"
+      "Floatzel",
+      "Zangoose"
     ],
     "stats": {
       "defense": -15,
@@ -562,7 +561,6 @@
     "active": true,
     "amount": 120,
     "pokemon": [
-      "Larvitar",
       "Pupitar",
       "Tyranitar",
       "Aerodactyl",
@@ -781,7 +779,16 @@
       "lootCost": 40
     },
     "active": true,
-    "pokemon": ["Skitty", "Delcatty", "Buneary", "Lopunny", "Aipom", "Ambipom"],
+    "pokemon": [
+      "Skitty",
+      "Delcatty",
+      "Buneary",
+      "Lopunny",
+      "Aipom",
+      "Ambipom",
+      "Zigzagoon",
+      "Linoone"
+    ],
     "slot": "q",
     "amount": 0
   },
@@ -1361,7 +1368,8 @@
       "Wailmer",
       "Wailord",
       "Jirachi",
-      "Bonsly"
+      "Bonsly",
+      "Larvitar"
     ],
     "stats": {}
   },
@@ -1406,7 +1414,7 @@
     ],
     "stats": {},
     "rules": {
-      "floatHeight": 7
+      "floatHeight": 3.5
     }
   },
   {
@@ -1439,7 +1447,7 @@
     "alternate": { "kind": "fireball", "range": 2, "types": ["fire"] },
     "name": "Ígneo",
     "image": "assets/benefits/igneous.png",
-    "description": "Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%.",
+    "description": "Ataque +{lowHPAttack} mientras tus HP estén por debajo del 25%. Al recoger esencias de Fuego, consumes una por cada HP recuperado y conservas las sobrantes.",
     "active": false,
     "amount": 0,
     "element": "fire",
@@ -1513,7 +1521,7 @@
     "alternate": { "kind": "electric_ball", "range": 2, "types": ["electric"] },
     "name": "Estático",
     "image": "assets/benefits/static.png",
-    "description": "Al recibir un ataque crítico, paralizas al atacante durante 1 s.",
+    "description": "Al recibir un ataque crítico, paralizas al atacante durante 1 s. Al recoger esencias de Electricidad, consumes una por cada HP recuperado y conservas las sobrantes.",
     "active": false,
     "amount": 0,
     "pokemon": [
@@ -1578,7 +1586,6 @@
       "Weavile",
       "Poochyena",
       "Mightyena",
-      "Zangoose",
       "Giratina"
     ],
     "basicAttack": "una sombra de tipo Fantasma"

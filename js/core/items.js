@@ -4,6 +4,7 @@ import { assetUrl } from './asset-url.js';
 import { showWorldNotice } from './world-notices.js';
 import {discover,checkpoint,unlockRelic,checkRelicThresholds} from './collection.js';
 import {playSound} from './audio.js';
+import { applyLiveStats, updateHealthForMax } from './stats.js';
 import { levelUp } from './experience.js';
 import { effect, pickupEffect } from './abilities.js';
 import { gameTime } from './clock.js';
@@ -40,7 +41,7 @@ export function refreshEssenceAttack() {
   checkRelicThresholds();
   const player=game.player;
   if (player && [...game.inventory].some(id=>game.items?.[id]?.attackEssence))
-    player.stats=settleStats(game.pokemon.get(player.dex),game.progress,player.bonuses,player.stats);
+    applyLiveStats(player,settleStats(game.pokemon.get(player.dex),game.progress,player.bonuses,player.stats));
 }
 
 const images = new Map();
@@ -95,7 +96,9 @@ export function spawnFloorItems() {
     const item=game.items[itemId];
     return !(itemId==='revive' && (game.reviveSpent || game.drops.some(drop=>drop.id==='revive'))) && (item.consumable || game.inventory.size < 75) && !item.berry && !item.objective && !game.inventory.has(itemId) && !(item.oncePerMission && mission.candyPlaced);
   });
-  if (sites.length && available.length && mission.itemsPlaced < 3 && Math.random() < (.10 + rule('itemChance'))) {
+  const guaranteed = game.floor === 1 && mission.number === 1 && !game.chronicle?.missions.length &&
+    ['gifted','treasure_finder','linoone_loot'].some(id=>game.held.has(id));
+  if (sites.length && available.length && mission.itemsPlaced < 3 && (guaranteed || Math.random() < .10 + rule('itemChance'))) {
     const itemId=available[Math.floor(Math.random() * available.length)];
     place(itemId);
     if (game.items[itemId].oncePerMission) mission.candyPlaced=true;
@@ -120,10 +123,10 @@ function collectEssence(player,drop,type,units){
   if(type==='water' && game.inventory.has('seed') && synergyActive('waterGrowth')){
     player.bonuses.size+=quantity;
     player.bonuses.attack+=quantity;
-    player.stats=settleStats(game.pokemon.get(player.dex),game.progress,player.bonuses,player.stats);
+    applyLiveStats(player,settleStats(game.pokemon.get(player.dex),game.progress,player.bonuses,player.stats));
   }
-  if(type==='water' && game.held.has('blooming')){
-    effect('grow',drop.x,drop.y,350).visualOwner=player;
+  if(game.held.has(({water:'blooming',fire:'igneous',electric:'static'})[type])){
+    if (player.hp<player.stats.hpMax) effect('grow',player.x,player.y,350).follow=player;
     const healed=Math.min(quantity,player.stats.hpMax-player.hp);
     player.hp+=healed; quantity-=healed;
     if(healed)showWorldNotice(player,healed,'HP');
@@ -183,6 +186,7 @@ export function collectItems(player, strike = null) {
       if (!freePosition) { player.stats = oldStats; if(!item.consumable)game.inventory.delete(drop.id); return true; }
       Object.assign(player, freePosition);
     }
+    updateHealthForMax(player,oldStats.hpMax);
     player.bonuses = bonuses;
     if (item.frameColor) {
       game.frameColor=item.frameColor;
