@@ -3,9 +3,8 @@ import {attackReach} from './stats.js';
 import {actorRule} from './modifiers.js';
 import { assetUrl } from './asset-url.js';
 import { drawWorldNotices } from './world-notices.js';
-import { synergyActive } from './benefits.js';
 import { gameTime } from './clock.js';
-import { drawEffects, drawFang, attackTint } from './abilities.js';
+import { drawEffects, attackTint } from './abilities.js';
 import { attackMotion } from './attack-motion.js';
 import { drawItems } from './items.js';
 import { drawHud } from './hud.js';
@@ -187,7 +186,6 @@ export function draw() {
     drawingContext.ellipse(screenX, groundY + 7, 15, 7, 0, 0, Math.PI * 2);
     drawingContext.fill();
 
-    const usesWeaponEffect = entity.state === 'Attack' && entity.fangStrike;
     const animation = entity.state === 'Attack' ? entity.attackAnimation ?? entity.anims.Attack : entity.anims[entity.state] || entity.anims.Idle;
     const offset = entity.state === 'Attack' ? attackMotion(entity, animation) : { x: 0, y: 0 };
     const scale = ZOOM * entity.stats.size / 100;
@@ -245,12 +243,6 @@ export function draw() {
     );
 
     drawingContext.restore();
-    if (usesWeaponEffect) {
-      const horn = entity.basicMove.id === 'rhyhorn_horn';
-      const gold = entity.isPlayer && synergyActive(horn?'goldHorn':'goldSpike');
-      drawFang(drawingContext,entity.dir,screenX+(offset.x+(!horn && [2,6].includes(entity.dir)?(entity.dir===2?1:-1)*8:0))*ZOOM,screenY+offset.y*ZOOM,
-        ZOOM,offset.opacity,actorRule(entity,'fireAttack')?'fire_spike':horn?'fang':'spine',attackTint(element) ?? (gold?theme.goldenWeaponFilter:'none'));
-    }
     if (!entity.isPlayer && gameTime() - entity.lastHit < 3000) {
       const fraction = entity.hp / entity.stats.hpMax;
       const x = screenX - 19, y = Math.round(screenY - spriteHeight / 2 - 7);

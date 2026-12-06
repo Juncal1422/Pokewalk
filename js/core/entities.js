@@ -14,6 +14,8 @@ import {
   releaseSpines,
   effect,
   elementalHit,
+  attackElement,
+  attackTint,
   launchWeapon,
   featherStun,
 } from './abilities.js';
@@ -240,8 +242,7 @@ export function triggerAttack(attacker, moveOverride = null) {
   attacker.relicWeapon = [...held]
     .map((id) => game.benefits.get(id)?.weapon)
     .find(Boolean);
-  attacker.fangStrike =
-    !attacker.relicWeapon && (held.has('rhyhorn_horn') || held.has('spiky'));
+  attacker.fangStrike = !attacker.relicWeapon && (held.has("rhyhorn_horn") || held.has("spiky"));
   const anims = attacker.anims;
   if (move.id === 'ancient') {
     attacker.attackAnimation =
@@ -354,12 +355,20 @@ function resolveImpact(attacker) {
 
   const move = attacker.basicMove;
   const weapons = new Set(move.legacy ? [move.id] : []);
+  if (move.legacy && attacker.fangStrike) {
+    const kind = move.id === 'rhyhorn_horn' ? 'fang' : 'spine';
+    const fx = effect(kind, attacker.x, attacker.y, 160, attacker.dir, attacker);
+    fx.spikeTravel = reach;
+    fx.filter = attackTint(attackElement(attacker)) ??
+      (attacker.isPlayer && synergyActive(kind === 'fang' ? 'goldHorn' : 'goldSpike')
+        ? game.canvasTheme.goldenWeaponFilter : 'none');
+  }
   if (move.kind) {
     if (!move.area && !move.contact) {
       launchWeapon(attacker, move.kind, move);
       return;
     }
-    const distance = move.area ? 0 : reach * 0.65;
+    const distance = move.area || move.kind === 'repeat_fang' ? 0 : reach * 0.65;
     const fx = effect(
       move.kind,
       attacker.x + directionX * distance,
@@ -369,6 +378,7 @@ function resolveImpact(attacker) {
       attacker,
     );
     fx.diameter = reach * 2;
+    if (move.kind === 'repeat_fang') fx.spikeTravel = reach;
     if (move.area && attacker.isPlayer) fx.warningRadius = reach;
     fx.row = move.row;
     fx.fixedElement = true;

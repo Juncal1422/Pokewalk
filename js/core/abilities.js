@@ -94,14 +94,14 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
               (visualEffect.reverse ? 1 - progress : progress) * count * (visualEffect.kind==='aural_sphere' ? 1.5/1.15 : 1),
             ),
           );
-    const x = (visualEffect.follow?.x ?? visualEffect.x) * renderZoom - cameraX;
+    let x = (visualEffect.follow?.x ?? visualEffect.x) * renderZoom - cameraX;
     const actor =
       visualEffect.follow ??
       visualEffect.owner ??
       visualEffect.visualOwner ??
       visualEffect.chain?.owner;
     const lift = actor ? actorRule(actor, 'floatHeight') : 0;
-    const y =
+    let y =
       ((visualEffect.follow?.y ?? visualEffect.y) - lift) * renderZoom -
       cameraY;
     const poison =
@@ -119,6 +119,16 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     const scale =
       ((renderZoom * (visualEffect.follow?.stats.size ?? 100)) / 100) *
       (visualEffect.kind === 'mine' ? 2.4 : 1);
+    if (visualEffect.spikeTravel) {
+      const [dx, dy] = DIR_VEC[visualEffect.dir];
+      const distance = visualEffect.spikeTravel * progress * renderZoom / Math.hypot(dx, dy);
+      x += dx * distance;
+      y += dy * distance;
+      if (['fang', 'spine'].includes(visualEffect.kind)) {
+        drawFang(drawingContext, visualEffect.dir, x, y, scale / 2, 1, visualEffect.kind, visualEffect.filter);
+        continue;
+      }
+    }
     if (visualEffect.kind === 'spine') {
       const fiery =
         visualEffect.owner && actorRule(visualEffect.owner, 'fireAttack');
@@ -138,10 +148,11 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       );
       continue;
     }
-    const width = visualEffect.diameter
+    const sizeFactor = ['repeat_fang', 'radiant_spike', 'ice_spike'].includes(visualEffect.kind) ? .5 : 1;
+    const width = (visualEffect.diameter
         ? visualEffect.diameter * renderZoom
-        : sheet.width * scale * (visualEffect.kind === 'bird' ? .375 : 1),
-      height = visualEffect.diameter ? width : sheet.height * scale * (visualEffect.kind === 'bird' ? .375 : 1);
+        : sheet.width * scale * (visualEffect.kind === 'bird' ? .375 : 1)) * sizeFactor,
+      height = visualEffect.diameter ? width : sheet.height * scale * (visualEffect.kind === 'bird' ? .375 : 1) * sizeFactor;
     drawingContext.save();
     if (
       visualEffect.owner &&

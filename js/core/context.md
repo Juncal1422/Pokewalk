@@ -95,3 +95,5 @@ Las misiones 25 y 50 ofrecen únicamente combates de líder. Las franjas 1–24,
 Los 72 biomas definen su pista en el campo music. El menú y los tres tramos de combate de líder tienen pistas propias. El volumen musical es independiente y se conserva en la colección. Esc suspende la simulación hasta pulsar Continuar y la música sigue sonando. La derrota vuelve al gremio tras el mensaje de rescate.
 
 Cada piso ordinario garantiza dos habitaciones como mínimo. Los avisos de área del jugador son azul claro. Los salvajes anuncian ataques ofensivos y parálisis. La cobertura por especie se resume en js/data/sin-encuentro.md.
+
+Los pinchos de Punzante, Cuerno de Rhyhorn y Doble Estocada recorren su alcance con una escala visual del 50 % y conservan sus reglas de impacto.
