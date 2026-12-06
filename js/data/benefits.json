@@ -1611,7 +1611,7 @@
   {
     "id": "manaphy_egg",
     "name": "Huevo de Manaphy",
-    "description": "Deja un huevo que explota tras 2 s e inflige el doble de tu Ataque. Su radio de 140 al tamaño 100 aumenta con tu tamaño. Recarga de 3 s, reducible hasta 1 s con Velocidad de ataque.",
+    "description": "Deja un huevo que explota tras 2 s e inflige el doble de tu Ataque. Su radio es 50 hasta tamaño 100 y aumenta proporcionalmente por encima de 100. Recarga de 3 s, reducible hasta 1 s con Velocidad de ataque.",
     "image": "assets/benefits/manaphy_egg.png",
     "active": false,
     "stats": {},

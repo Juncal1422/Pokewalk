@@ -231,10 +231,7 @@ export function triggerAttack(attacker, moveOverride = null) {
     attacker.heldAttack = { move, start: gameTime() };
     return true;
   }
-  if (attacker.isPlayer && move.area) {
-    attacker.warning = { x:attacker.x, y:attacker.y, area:true,
-      reach:move.radius ?? move.range*attackReach(attacker.stats), until:gameTime()+700 };
-  }
+  if (attacker.isPlayer && move.id !== 'manaphy_egg') warnBasic(attacker, move);
   attacker.basicImpactAt = move.windupMs ? gameTime() + move.windupMs : 0;
   const held = new Set(move.legacy ? [move.id] : []);
   attacker.impactPending = true;
@@ -275,7 +272,7 @@ export function triggerAttack(attacker, moveOverride = null) {
     animationMs +
     (recoveryMs * attackRate(60)) / attackRate(attacker.stats.attackSpeed);
   if (move.id === 'manaphy_egg') {
-    const radius = (95 * attacker.stats.size) / 100;
+    const radius = 50 * Math.max(1, attacker.stats.size / 100);
     const egg = effect('manaphyegg', attacker.x, attacker.y, 1000);
     Object.assign(egg, {
       owner: attacker,
@@ -297,8 +294,7 @@ export function triggerAttack(attacker, moveOverride = null) {
 }
 
 // La IA congela orientación y geometría al anunciar el ataque básico.
-export function warnBasic(attacker) {
-  const move = attacker.plannedAttack;
+export function warnBasic(attacker, move = attacker.plannedAttack) {
   const weapon = move.legacy && game.benefits.get(move.id)?.weapon;
   const cut = ['peck', 'double_fang'].includes(weapon);
   const shot =
@@ -313,7 +309,7 @@ export function warnBasic(attacker) {
     reach: move.radius ?? move.range * attackReach(attacker.stats),
     cut,
     width: shot ? 10 : (BODY_RADIUS * attacker.stats.size) / 100,
-    preparing: true,
+    preparing: !attacker.isPlayer,
     launchAt: gameTime() + 200,
     until: gameTime() + 700,
   };
@@ -558,8 +554,8 @@ export function inflictDamage(
   let blocked = false;
   const defendingBenefits = combatBenefits(target) ?? new Set();
   if (!exact && attacker !== target) {
-    if (!attacker.isPlayer && !attacker.ally && game.mission.number < 25)
-      incomingDamage *= 0.25 + 0.03 * (game.mission.number - 1);
+    if (!attacker.isPlayer && !attacker.ally)
+      incomingDamage *= Math.min(1, 0.55 + 0.03 * (game.mission.number - 1));
     if (target.isPlayer && simulationTime - target.lastHit < PLAYER_GRACE_MS)
       return;
     const species = game.pokemon.get(attacker.dex),
@@ -775,6 +771,7 @@ export async function loadLevel(
     }
     if (!site) return;
     const enemy = createEntity(spriteData, site, false);
+    enemy.nextAttackAt = enemy.abilityReadyAt = gameTime() + 1500;
     enemy.boss = bossFloor && index === 0;
     const species = game.pokemon.get(spriteData.dex);
     enemy.level = levelFor(species, enemyProgress(enemyDifficulty));

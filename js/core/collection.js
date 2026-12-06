@@ -62,6 +62,7 @@ export function emptyCollection() {
     intro: false,
     volume: 0.6,
     musicVolume: 0.6,
+    showPlayerAreas: true,
     emblems: 0,
     forms: [],
     items: [],
@@ -179,6 +180,7 @@ export function parseCollection(text) {
       !data.encounters || typeof data.encounters !== 'object' || Array.isArray(data.encounters) ||
       !Object.values(data.encounters).every(row=>row && list(row.wild,count) && list(row.leaders,count)))
     throw Error('Registro de descubrimientos inválido.');
+  data.showPlayerAreas = data.showPlayerAreas !== false;
   data.musicVolume ??= data.volume;
   return data;
 }

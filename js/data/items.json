@@ -461,7 +461,7 @@
     "berry": true,
     "thresholdStat": {
       "key": "size",
-      "threshold": 160,
+      "threshold": 120,
       "delta": -5
     }
   },

@@ -387,7 +387,15 @@ function settings(back) {
   music.type='range'; music.min=0; music.max=100; music.value=Math.round(game.collection.musicVolume*100);
   music.oninput=()=>{game.collection.musicVolume=Number(music.value)/100;updateMusicVolume();saveCollection()};
   musicLabel.append(music);
-  dialog.append(label,musicLabel,button('Exportar partida guardada',()=>{
+  const areaLabel = () => 'Áreas de ataque del jugador · ' + (game.collection.showPlayerAreas ? 'activadas' : 'desactivadas');
+  const areas = button(areaLabel(), () => {
+    game.collection.showPlayerAreas = !game.collection.showPlayerAreas;
+    areas.textContent = areaLabel();
+    areas.setAttribute('aria-pressed', String(game.collection.showPlayerAreas));
+    saveCollection();
+  });
+  areas.setAttribute('aria-pressed', String(game.collection.showPlayerAreas));
+  dialog.append(label,musicLabel,areas,button('Exportar partida guardada',()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(game.collection,null,2)],{type:'application/json'}));
     const link=element('a');link.href=url;link.download='Pommedew.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }),file,button('Importar partida guardada',()=>file.click()),button('Eliminar partida guardada',()=>{

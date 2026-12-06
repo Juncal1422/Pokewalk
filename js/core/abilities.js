@@ -125,7 +125,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       x += dx * distance;
       y += dy * distance;
       if (['fang', 'spine'].includes(visualEffect.kind)) {
-        drawFang(drawingContext, visualEffect.dir, x, y, scale / 2, 1, visualEffect.kind, visualEffect.filter);
+        drawFang(drawingContext, visualEffect.dir, x, y, scale, 1, visualEffect.kind, visualEffect.filter);
         continue;
       }
     }
@@ -148,7 +148,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
       );
       continue;
     }
-    const sizeFactor = ['repeat_fang', 'radiant_spike', 'ice_spike'].includes(visualEffect.kind) ? .5 : 1;
+    const sizeFactor = (visualEffect.kind === 'repeat_fang') ? .5 : 1;
     const width = (visualEffect.diameter
         ? visualEffect.diameter * renderZoom
         : sheet.width * scale * (visualEffect.kind === 'bird' ? .375 : 1)) * sizeFactor,
@@ -1525,8 +1525,7 @@ export function tickAbilities() {
           );
           return false;
         }
-        visualEffect.finishedImpact = true;
-        return lifetimeFraction < 1;
+        return false;
       }
       if (closestTarget) {
         visualEffect.hit?.add(closestTarget);

@@ -64,7 +64,7 @@ El básico sigue la dirección de la forma. El jugador puede elegir entre modifi
 
 Los básicos modificados usan Shoot y recurren a Charge. Ancestral mantiene Strike/Charge y Luchador mantiene Strike/Attack. Con Herencia de Tierra o Fuego, soltar antes de 300 ms hace placaje. Una carga incompleta se cancela. Las completas se liberan al soltar tras 1250 o 700 ms respectivamente.
 
-Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 25 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 25. Fuera de los encargos de papel rojo, un básico salvaje puede quitar hasta el 65 % de los HP máximos y uno de líder hasta el 75 %. Las activas tienen un tope del 80 %. El rescate también protege al aliado y respeta el máximo del jugador.
+Las habilidades y los alternativos salvajes alcanzan a otros salvajes en su trayectoria o área. El daño base salvaje parte del 55 %, sube tres puntos por misión exitosa y alcanza el 100 % en la misión 16. Fuera de los encargos de papel rojo, un básico salvaje puede quitar hasta el 65 % de los HP máximos y uno de líder hasta el 75 %. Las activas tienen un tope del 80 %. El rescate también protege al aliado y respeta el máximo del jugador.
 
 ## Ajustes de la 1.1
 
@@ -84,7 +84,7 @@ El mando se consulta al comienzo del fotograma. El stick izquierdo y la cruceta 
 
 El inventario conserva copias individuales de boosts y tótems hasta 75 plazas. Los tótems afectan a los salvajes presentes y a los nuevos con los mínimos habituales. Las espadas consultan el resto del equipo para su bono secundario. El guante registra una vez cada enemigo atravesado por dash. Los discos levantan la restricción de tipo y el dorado reduce a la mitad la recarga de las tres teclas.
 
-El Huevo de Manaphy se compra directamente por 200 emblemas. Cada huevo conserva posición, daño y tamaño al colocarse. Tras dos segundos alcanza un radio de 140 al tamaño 100. La recarga inicial de tres segundos se reduce hasta uno con Velocidad de ataque. El atlas conserva sus 27 fotogramas y centra las cinco primeras celdas. La Esfera Aural y Umbrío usan impactos ligados al blanco.
+El Huevo de Manaphy se compra directamente por 200 emblemas. Cada huevo conserva posición, daño y tamaño al colocarse. Tras dos segundos alcanza un radio de 50 hasta tamaño 100, proporcional por encima de ese tamaño. La recarga inicial de tres segundos se reduce hasta uno con Velocidad de ataque. El atlas conserva sus 27 fotogramas y centra las cinco primeras celdas. La Esfera Aural y Umbrío usan impactos ligados al blanco.
 
 Los filtros del sprite y de los efectos mezclan el 50 % del color filtrado con la imagen original. El atlas editable usa magenta y las siluetas de colección siguen siendo negras.
 
@@ -96,5 +96,6 @@ Los 72 biomas definen su pista en el campo music. El menú y los tres tramos de 
 
 Cada piso ordinario garantiza dos habitaciones como mínimo. Los avisos de área del jugador son azul claro. Los salvajes anuncian ataques ofensivos y parálisis. La cobertura por especie se resume en js/data/sin-encuentro.md.
 
-Los pinchos de Punzante, Cuerno de Rhyhorn y Doble Estocada recorren su alcance con una escala visual del 50 % y conservan sus reglas de impacto.
+Punzante y Cuerno de Rhyhorn recorren su alcance a tamaño completo. Doble Estocada usa media escala.
 Ofidio proyecta sus dos colmillos desde el atacante hasta el alcance de su golpe, a media escala. Manglar Abisal combina especies de sotobosque y pantano en sus cinco franjas.
+Los salvajes disponen de 1,5 s de movimiento antes de atacar al entrar en un piso. Los avisos azules del jugador se configuran en Ajustes.

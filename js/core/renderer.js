@@ -117,9 +117,11 @@ export function draw() {
       drawTerrainChunk(drawingContext,cx,cy,palettePhase,sparklePhase,cameraX,cameraY);
   // Los avisos se dibujan sobre el suelo, detrás de todos los cuerpos y objetos.
   drawingContext.save();
-  const friendlyArea = 'rgba(115,210,255,.32)';
+  const showAreas = game.collection?.showPlayerAreas !== false;
+  const friendlyArea = 'rgba(115,210,255,.42)';
   for (const entity of game.entities) {
     drawingContext.fillStyle = entity.isPlayer ? friendlyArea : 'rgba(255,60,55,.23)';
+    if (entity.isPlayer && !showAreas) continue;
     const w = entity.warning;
     if (!w || !entity.hp || gameTime() >= w.until) continue;
     if (w.projectile) {
@@ -152,7 +154,7 @@ export function draw() {
   }
   drawingContext.fillStyle = friendlyArea;
   for (const fx of game.effects) {
-    if (!(fx.owner ?? fx.visualOwner)?.isPlayer || fx.cancelled || fx.finishedImpact) continue;
+    if (!showAreas || !(fx.owner ?? fx.visualOwner)?.isPlayer || fx.cancelled || fx.finishedImpact) continue;
     const radius = fx.warningRadius;
     if (!radius) continue;
     const origin = fx.follow ?? fx;
@@ -161,7 +163,7 @@ export function draw() {
     drawingContext.fill();
   }
   const charge=player.heldAttack;
-  if (charge && gameTime()-charge.start>=charge.move.holdMs) {
+  if (showAreas && charge && gameTime()-charge.start>=charge.move.holdMs) {
     drawingContext.beginPath();
     drawingContext.arc(player.x*ZOOM-cameraX,player.y*ZOOM-cameraY,attackReach(player.stats)*charge.move.range*ZOOM,0,Math.PI*2);
     drawingContext.fill();
