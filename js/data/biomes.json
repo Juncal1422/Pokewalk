@@ -981,14 +981,14 @@
       "cruces": -1
     },
     "wild": {
-      "1-8": ["Cacnea"],
+      "1-8": ["Cacnea", "Oddish", "Shroomish", "Paras", "Spinarak", "Seedot"],
       "9-16": ["Nuzleaf", "Exeggutor", "Sunflora", "Tangrowth", "Leafeon"],
       "17-25": ["Weepinbell", "Roselia", "Ivysaur", "Parasect"],
-      "26-36": ["Cherrim", "Shiftry"],
-      "37-50": ["Victreebel"]
+      "26-36": ["Cherrim", "Shiftry", "Ariados", "Gloom", "Carnivine"],
+      "37-50": ["Victreebel", "Vileplume", "Venusaur", "Breloom", "Yanmega"]
     },
     "leaders": {
-      "1-8": ["Cacturne"],
+      "1-8": ["Cacturne", "Carnivine", "Ariados"],
       "9-16": ["Ivysaur", "Gloom", "Parasect", "Weepinbell"],
       "17-25": ["Roserade", "Venusaur"],
       "26-36": ["Celebi"],
@@ -1001,7 +1001,7 @@
       "26-36": "1.623%",
       "37-50": "0.644%"
     },
-    "encounterTypes": ["water", "grass"],
+    "encounterTypes": ["grass", "bug", "poison"],
     "music": "Mystery Jungle.ogg"
   },
   {

@@ -97,3 +97,4 @@ Los 72 biomas definen su pista en el campo music. El menú y los tres tramos de 
 Cada piso ordinario garantiza dos habitaciones como mínimo. Los avisos de área del jugador son azul claro. Los salvajes anuncian ataques ofensivos y parálisis. La cobertura por especie se resume en js/data/sin-encuentro.md.
 
 Los pinchos de Punzante, Cuerno de Rhyhorn y Doble Estocada recorren su alcance con una escala visual del 50 % y conservan sus reglas de impacto.
+Ofidio proyecta sus dos colmillos desde el atacante hasta el alcance de su golpe, a media escala. Manglar Abisal combina especies de sotobosque y pantano en sus cinco franjas.

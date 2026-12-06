@@ -186,6 +186,7 @@ export function draw() {
     drawingContext.ellipse(screenX, groundY + 7, 15, 7, 0, 0, Math.PI * 2);
     drawingContext.fill();
 
+    const usesWeaponEffect = entity.state === 'Attack' && entity.fangStrike;
     const animation = entity.state === 'Attack' ? entity.attackAnimation ?? entity.anims.Attack : entity.anims[entity.state] || entity.anims.Idle;
     const offset = entity.state === 'Attack' ? attackMotion(entity, animation) : { x: 0, y: 0 };
     const scale = ZOOM * entity.stats.size / 100;

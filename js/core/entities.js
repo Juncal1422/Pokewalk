@@ -407,6 +407,10 @@ function resolveImpact(attacker) {
       attacker.dir,
       attacker,
     ).shadowReach = reach;
+  } else if (replacement === 'double_fang') {
+    const fangs = effect(replacement, attacker.x, attacker.y, 200, attacker.dir, attacker);
+    fangs.spikeTravel = reach;
+    fangs.diameter = reach;
   } else if (cut) {
     effect(
       replacement,
