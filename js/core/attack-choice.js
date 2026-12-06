@@ -14,7 +14,7 @@ export function benefitAttack(owner, id) {
     const held = combatBenefits(owner);
     const element = attackElement(owner) ?? (types.includes('ice') ? 'ice' : null);
     if (held.has('rhyhorn_horn') && held.has('spiky'))
-      return {id, kind:'repeat_fang', range:1, element, power:1.5, contact:true, tint:true};
+      return {id, kind:'repeat_fang', range:1, element, power:1.5, tint:true};
     if (element === 'ice') return {id, kind:'ice_spike', range:2, element};
     if (element) return {id, kind:'radiant_spike', range:1, element, tint:true};
   }
@@ -22,10 +22,11 @@ export function benefitAttack(owner, id) {
   if (spec && (!spec.holdMs || owner.isPlayer)) {
     const addedTypes = [...(combatBenefits(owner) ?? [])].map(other=>{
       const donor=game.benefits.get(other);
-      return donor?.element ?? donor?.attackType;
+      return donor?.element ?? donor?.attackType ?? donor?.grantedType;
     });
     const element = spec.element ?? [...types,...addedTypes].find(type => spec.types.includes(type));
     const granted=owner.isPlayer && (game.inventory.has('disc') || game.inventory.has('golden_disk'));
+    if (spec.types && !granted && ![...types,...addedTypes].some(type=>spec.types.includes(type))) return;
     if (element || granted) return {...spec, id, element:element??spec.types[0]};
   }
   if (benefit?.basicAttack)

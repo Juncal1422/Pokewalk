@@ -225,13 +225,13 @@ export function draw() {
         game.held.has('golden')?theme.goldenFilter:''].filter(Boolean).join(' ');
       drawingContext.filter=tint || 'none';
     }
-    const element = entity.state === 'Attack' && !entity.basicMove?.tackle ? entity.basicMove?.element : null;
+    const element = entity.state === 'Attack' ? entity.basicMove?.element : null;
     if ((entity.state==='Spin' || entity.state==='Charge') && actorRule(entity,'poisonAttack'))
       drawingContext.filter=attackTint('poison');
     const hasWeapon = entity.basicMove?.kind || entity.relicWeapon || usesWeaponEffect ||
       ['ancient','acuatic','rock_thrower'].includes(entity.basicMove?.id);
     if(entity.shockUntil>now)drawingContext.filter='sepia(1) saturate(8) brightness(1.25)';
-    if (element && !hasWeapon) drawingContext.filter=attackTint(element);
+    if (element && (!hasWeapon || entity.basicMove?.tint && element === 'poison')) drawingContext.filter=attackTint(element);
     if ((entity.isPlayer ? game.amuletUntil : entity.buffUntil) > now) drawingContext.filter = theme.amuletFilter;
     drawTintedSprite(drawingContext,
       animation.img,

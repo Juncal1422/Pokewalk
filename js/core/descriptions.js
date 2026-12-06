@@ -21,5 +21,8 @@ export function formatDescription(record){
     const required=record.alternate?.types;
     text+=' '+(required?.length?'La forma debe ser tipo '+required.map(t=>types[t]).join(' o ')+' para modificar el ataque básico.':'Modifica el ataque básico.');
   }
+  const damageTypes=record.alternate?.element ?? record.alternate?.types ?? record.attackType ?? record.element ??
+    ({peck:'flying',shadow_tag:'ghost',bone_throw:'ground',iron_bomb:'steel'})[record.weapon];
+  if (damageTypes) text+=' El ataque inflige daño de tipo '+[damageTypes].flat().map(t=>types[t]).join(' o ')+'.';
   return text.trim();
 }

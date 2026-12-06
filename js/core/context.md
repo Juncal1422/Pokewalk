@@ -1,4 +1,4 @@
-# Pokewalk 1.3 · guía de continuidad
+# Pokewalk 1.4 · guía de continuidad
 
 ## Arranque y publicación
 
@@ -26,7 +26,7 @@ Antes de publicar, parte del último commit remoto, conserva las ediciones manua
 | `forms` | Formas adoptadas en aventuras. Son independientes de los encuentros de la Pokédex. |
 | `items`, `discover` | Una recogida efectiva, incluidos los consumibles, descubre el objeto permanentemente. |
 | `benefits` | Beneficios conocidos por transformación y disponibles para comprar en el gremio. |
-| `starterBenefits`, `starterBenefit` | Cada compra ordinaria cuesta 20 emblemas, abre la ficha de colección y permite equipar ese beneficio al inicio de una aventura. |
+| `starterBenefits`, `starterBenefit` | Cada compra ordinaria cuesta 50 emblemas, abre la ficha de colección y permite equipar ese beneficio al inicio de una aventura. |
 | `relics`, `unreadRelics`, `enabled` | Reliquias ganadas, novedades pendientes de lectura y selección para la próxima aventura. |
 | `checkRelicThresholds`, `unlockRelic` | Comprueban velocidad, nivel y esencias o registran premios por inicio, curación, cambio de color y objetos perdidos. Cada premio se añade una sola vez. |
 | `settleMission`, `checkpoint` | Registran pagos, resultado, instantánea y permisos permanentes. Los seis objetos perdidos conservan su correspondencia individual al ganar. |
@@ -84,7 +84,7 @@ El mando se consulta al comienzo del fotograma. El stick izquierdo y la cruceta 
 
 El inventario conserva copias individuales de boosts y tótems hasta 75 plazas. Los tótems afectan a los salvajes presentes y a los nuevos con los mínimos habituales. Las espadas consultan el resto del equipo para su bono secundario. El guante registra una vez cada enemigo atravesado por dash. Los discos levantan la restricción de tipo y el dorado reduce a la mitad la recarga de las tres teclas.
 
-El Huevo de Manaphy se compra directamente por 200 emblemas. Cada huevo conserva posición, daño y tamaño al colocarse. Tras dos segundos alcanza un radio de 50 hasta tamaño 100, proporcional por encima de ese tamaño. La recarga inicial de tres segundos se reduce hasta uno con Velocidad de ataque. El atlas conserva sus 27 fotogramas y centra las cinco primeras celdas. La Esfera Aural y Umbrío usan impactos ligados al blanco.
+El Huevo de Manaphy se compra directamente por 500 emblemas. Cada huevo conserva posición, daño y tamaño al colocarse. Tras dos segundos alcanza un radio de 50 hasta tamaño 100, proporcional por encima de ese tamaño. La recarga inicial de tres segundos se reduce hasta uno con Velocidad de ataque. El atlas conserva sus 27 fotogramas y centra las cinco primeras celdas. La Esfera Aural y Umbrío usan impactos ligados al blanco.
 
 Los filtros del sprite y de los efectos mezclan el 50 % del color filtrado con la imagen original. El atlas editable usa magenta y las siluetas de colección siguen siendo negras.
 
@@ -99,3 +99,5 @@ Cada piso ordinario garantiza dos habitaciones como mínimo. Los avisos de área
 Punzante y Cuerno de Rhyhorn recorren su alcance a tamaño completo. Doble Estocada usa media escala.
 Ofidio proyecta sus dos colmillos desde el atacante hasta el alcance de su golpe, a media escala. Manglar Abisal combina especies de sotobosque y pantano en sus cinco franjas.
 Los salvajes disponen de 1,5 s de movimiento antes de atacar al entrar en un piso. Los avisos azules del jugador se configuran en Ajustes.
+
+En la 1.4 los pinchazos y Triple Puñetazo atraviesan enemigos y resuelven un impacto por blanco durante el recorrido. Tóxico añade Veneno y los ataques sin elemento lo heredan. Imantado admite Acero, Roca y Eléctrico.

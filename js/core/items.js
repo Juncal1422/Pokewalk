@@ -52,7 +52,7 @@ export function refreshEssenceAttack() {
   checkRelicThresholds();
   const player=game.player;
   if (player && [...game.inventory].some(id=>game.items?.[id]?.attackEssence))
-    applyLiveStats(player,settleStats(game.pokemon.get(player.dex),game.progress,player.bonuses,player.stats));
+    applyLiveStats(player,playerStats(game.pokemon.get(player.dex),game.progress,player.bonuses,game.held,game.essences));
 }
 
 const images = new Map();
@@ -245,7 +245,7 @@ export function collectItems(player, strike = null) {
 // Proyecta las posiciones de los objetos y las esencias del suelo respecto de la cámara.
 export function drawItems(drawingContext, renderZoom, cameraX, cameraY) {
   for (const { id: itemId, essence, x, y } of game.drops) {
-    const iconSize = essence ? 20 : 24;
+    const iconSize = essence ? 20 : itemId?.startsWith('boost_') ? 24 * .9 : 24;
     drawingContext.drawImage(essence ? essenceIcon(essence) : images.get(itemId), Math.round((x - iconSize / 2) * renderZoom - cameraX),
       Math.round((y - iconSize / 2) * renderZoom - cameraY), iconSize * renderZoom, iconSize * renderZoom);
   }

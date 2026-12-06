@@ -31,7 +31,7 @@ import { attachInput,pollGamepad } from './core/input.js';
 import { changeBiome, draw, preparePortal } from './core/renderer.js';
 import { game, resetGameState } from './core/state.js';
 
-const GAME_VERSION = '1.3';
+const GAME_VERSION = '1.4';
 const EMBEDDED_APP = `
   <div id="poke-walk-app">
     <svg aria-hidden="true" width="0" height="0" style="position:absolute">

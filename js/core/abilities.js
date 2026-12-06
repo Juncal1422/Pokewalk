@@ -85,7 +85,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     );
     const count = visualEffect.frameCount ?? sheet.columns;
     const frame =
-      visualEffect.kind === 'bone_throw'
+      visualEffect.kind === 'triple_punch' ? Math.floor((simulationTime-visualEffect.start)*count*1.5/440)%count : visualEffect.kind === 'bone_throw'
         ? Math.floor((simulationTime - visualEffect.spinStart) / 45) % count
         : (visualEffect.firstFrame ?? 0) +
           Math.min(
@@ -94,14 +94,14 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
               (visualEffect.reverse ? 1 - progress : progress) * count * (visualEffect.kind==='aural_sphere' ? 1.5/1.15 : 1),
             ),
           );
-    let x = (visualEffect.follow?.x ?? visualEffect.x) * renderZoom - cameraX;
+    const x = (visualEffect.follow?.x ?? visualEffect.x) * renderZoom - cameraX;
     const actor =
       visualEffect.follow ??
       visualEffect.owner ??
       visualEffect.visualOwner ??
       visualEffect.chain?.owner;
     const lift = actor ? actorRule(actor, 'floatHeight') : 0;
-    let y =
+    const y =
       ((visualEffect.follow?.y ?? visualEffect.y) - lift) * renderZoom -
       cameraY;
     const poison =
@@ -119,17 +119,7 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
     const scale =
       ((renderZoom * (visualEffect.follow?.stats.size ?? 100)) / 100) *
       (visualEffect.kind === 'mine' ? 2.4 : 1);
-    if (visualEffect.spikeTravel) {
-      const [dx, dy] = DIR_VEC[visualEffect.dir];
-      const distance = visualEffect.spikeTravel * progress * renderZoom / Math.hypot(dx, dy);
-      x += dx * distance;
-      y += dy * distance;
-      if (['fang', 'spine'].includes(visualEffect.kind)) {
-        drawFang(drawingContext, visualEffect.dir, x, y, scale, 1, visualEffect.kind, visualEffect.filter);
-        continue;
-      }
-    }
-    if (visualEffect.kind === 'spine') {
+    if (['spine','fang'].includes(visualEffect.kind)) {
       const fiery =
         visualEffect.owner && actorRule(visualEffect.owner, 'fireAttack');
       drawFang(
@@ -138,13 +128,13 @@ export function drawEffects(drawingContext, renderZoom, cameraX, cameraY) {
         x,
         y,
         scale,
-        1 - progress,
-        fiery ? 'fire_spike' : 'spine',
-        poison
+        visualEffect.weapon ? 1 : 1 - progress,
+        fiery ? 'fire_spike' : visualEffect.kind,
+        visualEffect.filter ?? (poison
           ? attackTint('poison')
           : fiery
             ? 'none'
-            : 'sepia(1) saturate(6) hue-rotate(65deg)',
+            : 'sepia(1) saturate(6) hue-rotate(65deg)'),
       );
       continue;
     }
@@ -718,9 +708,7 @@ export function elementalHit(
   if (!ownerAbility && !fixedElement) element = attackElement(owner) ?? element;
   const factor =
     affinity(element, target) *
-    game.pokemon
-      .get(target.dex)
-      .types.reduce((value, type) => value * (chart[element]?.[type] ?? 1), 1);
+    [...new Set([...game.pokemon.get(target.dex).types,...(actorRule(target,'poisonAttack')?['poison']:[])])].reduce((value, type) => value * (chart[element]?.[type] ?? 1), 1);
   const damage = inflictDamage(
     owner,
     target,
@@ -872,6 +860,11 @@ export function launchWeapon(owner, kind, move = null) {
     weapon: true,
     relicShot,
   });
+  if (['fighter','spiky','rhyhorn_horn','ofidio'].includes(move?.id)) {
+    projectile.hit = new Set();
+    projectile.power = move.power ?? 1;
+    if (kind === 'repeat_fang') projectile.diameter = 2 * projectile.reach;
+  }
   if (move) projectile.attackTint = move.tint ? move.element : null;
   if (kind === 'fireball') projectile.frameCount = 2;
   setProjectileTravel(projectile, owner);
@@ -885,7 +878,8 @@ export function launchWeapon(owner, kind, move = null) {
     projectile.attackTint = null;
   }
   if (kind === 'iron_bomb') projectile.frameCount = 9;
-  if (!owner.isPlayer && owner.warning) owner.warning.projectile = projectile;
+  if (owner.warning) owner.warning.projectile = projectile;
+  return projectile;
 }
 
 // Cada tramo tiene su propio registro de impactos. El regreso persigue al lanzador.
@@ -1372,7 +1366,7 @@ export function tickAbilities() {
       for (const target of game.entities) {
         if (target.isPlayer || target.ally || !target.hp) continue;
         if (Math.hypot(target.x-visualEffect.x,target.y-visualEffect.y)<=visualEffect.radius+bodyRadius(target))
-          inflictDamage(visualEffect.owner,target,visualEffect.damage);
+          elementalHit(visualEffect.owner,target,visualEffect.damage,visualEffect.element,false,false,true);
       }
       Object.assign(visualEffect,{exploded:true,firstFrame:5,frameCount:effectSheets.manaphyegg.columns-5,
         diameter:visualEffect.radius*2,start:simulationTime,ms:600});
@@ -1478,6 +1472,7 @@ export function tickAbilities() {
       visualEffect.y =
         visualEffect.originY + (deltaY / directionLength) * travel;
       // Colisión continua del proyectil aunque un fotograma tarde en llegar.
+      const contacts = [];
       let closestTarget,
         nearestDistance = Infinity;
       for (const enemy of game.entities) {
@@ -1503,14 +1498,15 @@ export function tickAbilities() {
             y - (closestDistance * deltaY) / directionLength,
           ) <=
             10 + bodyRadius(enemy) &&
-          along < nearestDistance
+          (visualEffect.hit || along < nearestDistance)
         ) {
+          contacts.push({enemy, along});
           closestTarget = enemy;
           nearestDistance = along;
         }
       }
       if (
-        !hasSight(
+        !visualEffect.hit && !hasSight(
           { x: visualEffect.originX, y: visualEffect.originY },
           closestTarget ?? visualEffect,
         )
@@ -1527,28 +1523,30 @@ export function tickAbilities() {
         }
         return false;
       }
-      if (closestTarget) {
-        visualEffect.hit?.add(closestTarget);
+      const targets = visualEffect.hit ? contacts.sort((a,b)=>a.along-b.along).map(c=>c.enemy) : [closestTarget].filter(Boolean);
+      for (const target of targets) {
+        if (!hasSight({x:visualEffect.originX,y:visualEffect.originY},target)) return false;
+        visualEffect.hit?.add(target);
         visualEffect.travel = travel;
-        projectileImpact(visualEffect, closestTarget.x, closestTarget.y,closestTarget);
-        if (visualEffect.weapon && Math.random() < dodgeChance(closestTarget)) {
-          closestTarget.missUntil = simulationTime + 750;
+        projectileImpact(visualEffect, target.x, target.y,target);
+        if (visualEffect.weapon && Math.random() < dodgeChance(target)) {
+          target.missUntil = simulationTime + 750;
           playSound('miss');
-          if (visualEffect.hit) return lifetimeFraction < 1;
+          if (visualEffect.hit) continue;
           visualEffect.finishedImpact = true;
           return !effectSheets[visualEffect.kind+'_impact'] && visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
         }
         const critical =
-          visualEffect.weapon && criticalHit(visualEffect.owner, closestTarget);
+          visualEffect.weapon && criticalHit(visualEffect.owner, target);
         const power =
           (visualEffect.weapon
-            ? damageFor(visualEffect.owner, closestTarget, critical)
+            ? damageFor(visualEffect.owner, target, critical)
             : visualEffect.damage) *
-          (1 + actorRule(visualEffect.owner, 'projectileBonus'));
+          (visualEffect.power ?? 1) * (1 + actorRule(visualEffect.owner, 'projectileBonus'));
         if (
           elementalHit(
             visualEffect.owner,
-            closestTarget,
+            target,
             power,
             visualEffect.element,
             !visualEffect.weapon,
@@ -1559,14 +1557,15 @@ export function tickAbilities() {
         ) {
           knockback(
             visualEffect.owner,
-            closestTarget,
+            target,
             visualEffect.kind === 'rock_throw' ? 20 : 10,
           );
         }
-        if (visualEffect.hit) return lifetimeFraction < 1;
+        if (visualEffect.hit) continue;
         visualEffect.finishedImpact = true;
         return !effectSheets[visualEffect.kind+'_impact'] && visualEffect.kind !== 'fireball' && !visualEffect.relicShot && lifetimeFraction < 1;
       }
+      if (visualEffect.hit && !hasSight({x:visualEffect.originX,y:visualEffect.originY},visualEffect)) return false;
       visualEffect.travel = travel;
     }
     return lifetimeFraction < 1;

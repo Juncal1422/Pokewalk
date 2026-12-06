@@ -923,8 +923,7 @@
     "alternate": {
       "kind": "triple_punch",
       "range": 1,
-      "types": ["fighting"],
-      "contact": true
+      "types": ["fighting"]
     }
   },
   {
@@ -1372,7 +1371,7 @@
   {
     "id": "toxic",
     "name": "Tóxico",
-    "description": "Al recoger una baya, cada enemigo del piso recibe tanto daño como HP recuperes.",
+    "description": "Otorga el tipo Veneno a la forma y a sus ataques sin tipo. Al recoger una baya, cada enemigo del piso recibe tanto daño como HP recuperes.",
     "image": "assets/benefits/toxic.png",
     "active": false,
     "pokemon": [
@@ -1392,7 +1391,7 @@
       "poisonAttack": 1,
       "berryPulse": 1
     },
-    "attackType": "poison"
+    "grantedType": "poison"
   },
   {
     "id": "levitating",
@@ -1560,10 +1559,10 @@
     "description": "{halfGain}",
     "active": false,
     "amount": 0,
-    "weapon": "iron_bomb",
+    "alternate": {"kind":"iron_bomb","range":2,"element":"steel","types":["steel","rock","electric"]},
     "halve": "attackSpeed",
     "pokemon": ["Magnemite", "Magneton", "Magnezone", "Nosepass", "Probopass"],
-    "basicAttack": "una bomba de Acero al doble de rango"
+    "damageType": "steel"
   },
   {
     "id": "occult_powder",
@@ -1616,7 +1615,7 @@
     "active": false,
     "stats": {},
     "pokemon": [],
-    "price": 200,
+    "price": 500,
     "basicAttack": "un huevo explosivo"
   }
 ]

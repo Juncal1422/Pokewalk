@@ -224,7 +224,10 @@ export function triggerAttack(attacker, moveOverride = null) {
     return;
   if (attacker.boneInFlight || gameTime() < (attacker.nextAttackAt ?? 0))
     return false;
-  const move = moveOverride ?? attacker.plannedAttack ?? chooseBasic(attacker);
+  let move = moveOverride ?? attacker.plannedAttack ?? chooseBasic(attacker);
+  const legacyElement = {peck:'flying',shadow_tag:'ghost',bone_throw:'ground',iron_bomb:'steel'}[game.benefits.get(move.id)?.weapon];
+  if (!move.element && !legacyElement && combatBenefits(attacker)?.has('toxic'))
+    move = {...move, element:'poison', tint:true};
   attacker.plannedAttack = null;
   attacker.basicMove = move;
   if (move.holdMs) {
@@ -244,7 +247,7 @@ export function triggerAttack(attacker, moveOverride = null) {
   if (move.id === 'ancient') {
     attacker.attackAnimation =
       (anims.Strike?.sourceAction !== 'Attack' && anims.Strike) || anims.Charge;
-  } else if (move.id === 'fighter' || move.id === 'toxic') {
+  } else if (move.id === 'fighter' || (move.tackle && move.element === 'poison')) {
     attacker.attackAnimation = anims.Strike ?? anims.Attack;
   } else if (move.id || move.kind || move.area) {
     // Algunas formas declaran Shoot como una copia del golpe físico.
@@ -279,6 +282,8 @@ export function triggerAttack(attacker, moveOverride = null) {
       radius,
       warningRadius: radius,
       damage: 2 * attacker.stats.attack,
+      element: move.element,
+      attackTint: move.element,
       frameCount: 5,
       diameter: (88 * attacker.stats.size) / 100,
       fixedElement: true,
@@ -353,11 +358,11 @@ function resolveImpact(attacker) {
   const weapons = new Set(move.legacy ? [move.id] : []);
   if (move.legacy && attacker.fangStrike) {
     const kind = move.id === 'rhyhorn_horn' ? 'fang' : 'spine';
-    const fx = effect(kind, attacker.x, attacker.y, 160, attacker.dir, attacker);
-    fx.spikeTravel = reach;
+    const fx = launchWeapon(attacker, kind, move);
     fx.filter = attackTint(attackElement(attacker)) ??
       (attacker.isPlayer && synergyActive(kind === 'fang' ? 'goldHorn' : 'goldSpike')
         ? game.canvasTheme.goldenWeaponFilter : 'none');
+    return;
   }
   if (move.kind) {
     if (!move.area && !move.contact) {
@@ -374,7 +379,6 @@ function resolveImpact(attacker) {
       attacker,
     );
     fx.diameter = reach * 2;
-    if (move.kind === 'repeat_fang') fx.spikeTravel = reach;
     if (move.area && attacker.isPlayer) fx.warningRadius = reach;
     fx.row = move.row;
     fx.fixedElement = true;
@@ -404,9 +408,9 @@ function resolveImpact(attacker) {
       attacker,
     ).shadowReach = reach;
   } else if (replacement === 'double_fang') {
-    const fangs = effect(replacement, attacker.x, attacker.y, 200, attacker.dir, attacker);
-    fangs.spikeTravel = reach;
+    const fangs = launchWeapon(attacker, replacement, move);
     fangs.diameter = reach;
+    return;
   } else if (cut) {
     effect(
       replacement,

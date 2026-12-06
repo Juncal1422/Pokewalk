@@ -354,7 +354,7 @@ function shop(back) {
   const entries=[...game.benefits].map(([id,benefit])=>()=>{
     const owned=data.starterBenefits.includes(id);
     const image=icon(benefit.image.replace('assets/',''));
-    const price=benefit.price??20;
+    const price=benefit.price??50;
     if (!owned && !benefit.price && !data.benefits.includes(id)) return lockedCard(image);
     const card=button(benefit.name,()=>{
       if (data.starterBenefits.includes(id) || data.emblems<price) return;
